@@ -1,0 +1,239 @@
+package plotto
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"regexp"
+	"slices"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// DB is the parsed Plotto corpus: every conflict with its permutations and the
+// links that chain conflicts into a plot.
+type DB struct {
+	Meta             Meta              `json:"meta"`
+	Masterplot       Masterplot        `json:"masterplot"`
+	CharacterSymbols []CharacterSymbol `json:"characterSymbols"`
+	Conflicts        []Conflict        `json:"conflicts"`
+
+	byID     map[string]*Conflict
+	byGroup  map[string][]*Conflict
+	bClauses map[int]string
+}
+
+type Meta struct {
+	Source      string         `json:"source"`
+	SourceNote  string         `json:"sourceNote"`
+	GeneratedAt string         `json:"generatedAt"`
+	Counts      map[string]int `json:"counts"`
+}
+
+type Clause struct {
+	Number int    `json:"number"`
+	Text   string `json:"text"`
+}
+
+type Masterplot struct {
+	AClauses []Clause `json:"aClauses"`
+	BClauses []Clause `json:"bClauses"`
+	CClauses []Clause `json:"cClauses"`
+}
+
+type CharacterSymbol struct {
+	Symbol      string  `json:"symbol"`
+	Description string  `json:"description"`
+	Gender      string  `json:"gender"`
+	RelationOf  *string `json:"relationOf"`
+}
+
+// Link points from one permutation to a follow-up conflict. Kind is "ref" for a
+// single conflict and "sequence" for a run of them. Transform and Phase describe
+// how Plotto rewrites the characters and which of the two variants of the text
+// is meant; both are carried but not applied.
+type Link struct {
+	Raw                string   `json:"raw"`
+	Kind               string   `json:"kind"`
+	TargetConflict     string   `json:"targetConflict"`
+	TargetPermutations []string `json:"targetPermutations"`
+	Phase              *string  `json:"phase"`
+	Transform          *string  `json:"transform"`
+	// Sequence holds the refs of a link of kind "sequence": one entry such as
+	// "318; 236; 267" names three conflicts in a row. Such a link carries no
+	// targetConflict of its own.
+	Sequence []Link `json:"sequence"`
+}
+
+type Permutation struct {
+	Letter   string `json:"letter"`
+	Text     string `json:"text"`
+	LeadUps  []Link `json:"leadUps"`
+	CarryOns []Link `json:"carryOns"`
+}
+
+type Conflict struct {
+	ID           string        `json:"id"`
+	Group        string        `json:"group"`
+	Subgroup     *string       `json:"subgroup"`
+	BClause      int           `json:"bClause"`
+	Characters   []string      `json:"characters"`
+	Permutations []Permutation `json:"permutations"`
+	LeadUps      []string      `json:"leadUps"`
+	CarryOns     []string      `json:"carryOns"`
+}
+
+// Load reads the JSON export of the Plotto text and builds the lookup tables.
+func Load(path string) (*DB, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", path, err)
+	}
+	var db DB
+	if err := json.Unmarshal(raw, &db); err != nil {
+		return nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	if len(db.Conflicts) == 0 {
+		return nil, fmt.Errorf("%s holds no conflicts", path)
+	}
+	db.build()
+	return &db, nil
+}
+
+func (db *DB) build() {
+	db.byID = make(map[string]*Conflict, len(db.Conflicts))
+	db.byGroup = make(map[string][]*Conflict)
+	db.bClauses = make(map[int]string, len(db.Masterplot.BClauses))
+	for i := range db.Conflicts {
+		c := &db.Conflicts[i]
+		db.byID[c.ID] = c
+		db.byGroup[c.Group] = append(db.byGroup[c.Group], c)
+	}
+	for _, b := range db.Masterplot.BClauses {
+		db.bClauses[b.Number] = b.Text
+	}
+	// A link of kind "sequence" names several conflicts in one entry. Expand it
+	// into plain refs so that walking the corpus needs one case only.
+	for i := range db.Conflicts {
+		for j := range db.Conflicts[i].Permutations {
+			p := &db.Conflicts[i].Permutations[j]
+			p.LeadUps = expandSequences(p.LeadUps)
+			p.CarryOns = expandSequences(p.CarryOns)
+		}
+	}
+}
+
+func expandSequences(links []Link) []Link {
+	out := make([]Link, 0, len(links))
+	for _, l := range links {
+		if len(l.Sequence) > 0 {
+			out = append(out, expandSequences(l.Sequence)...)
+			continue
+		}
+		if l.Kind == "alt" && l.TargetConflict == "" {
+			out = append(out, alternatives(l.Raw)...)
+			continue
+		}
+		// The export holds 51 empty placeholders: raw "", targetConflict null.
+		// They name nothing and would read as a broken reference.
+		if l.Raw == "" && l.TargetConflict == "" {
+			continue
+		}
+		out = append(out, l)
+	}
+	return out
+}
+
+// alternatives turns a link of kind "alt" into its single refs. The raw text
+// reads "1177 or 1178 or 1185"; a segment may carry a character transform
+// ("197 ch B to B-3"), so only the leading number is the target.
+func alternatives(raw string) []Link {
+	var out []Link
+	for _, segment := range strings.Split(raw, " or ") {
+		fields := strings.Fields(segment)
+		if len(fields) == 0 {
+			continue
+		}
+		number := strings.TrimRight(fields[0], ",;")
+		if _, err := strconv.Atoi(number); err != nil {
+			continue
+		}
+		out = append(out, Link{Raw: segment, Kind: "ref", TargetConflict: number})
+	}
+	return out
+}
+
+// Conflict returns the conflict with the given id.
+func (db *DB) Conflict(id string) (*Conflict, bool) {
+	c, ok := db.byID[id]
+	return c, ok
+}
+
+// Groups returns the three plot groups with their conflict counts, sorted by name.
+func (db *DB) Groups() []string {
+	names := make([]string, 0, len(db.byGroup))
+	for name := range db.byGroup {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
+}
+
+// InGroup returns every conflict of one group.
+func (db *DB) InGroup(group string) []*Conflict {
+	return db.byGroup[group]
+}
+
+// BClause returns the text of a masterplot b-clause, the general situation a
+// conflict belongs to.
+func (db *DB) BClause(n int) string {
+	return db.bClauses[n]
+}
+
+// Subgroups returns the subgroup names of a group, sorted.
+func (db *DB) Subgroups(group string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, c := range db.byGroup[group] {
+		if c.Subgroup != nil && !seen[*c.Subgroup] {
+			seen[*c.Subgroup] = true
+			out = append(out, *c.Subgroup)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// Symbol returns the character symbol entry for a letter such as "A" or "A-3".
+func (db *DB) Symbol(name string) (CharacterSymbol, bool) {
+	i := slices.IndexFunc(db.CharacterSymbols, func(s CharacterSymbol) bool {
+		return s.Symbol == name
+	})
+	if i < 0 {
+		return CharacterSymbol{}, false
+	}
+	return db.CharacterSymbols[i], true
+}
+
+// Variants splits a permutation text into the male and the female wording. In
+// the source a single asterisk separates them; "**" marks the end of the last one.
+func Variants(text string) []string {
+	parts := strings.Split(text, " * ")
+	for i, p := range parts {
+		parts[i] = strings.TrimSpace(strings.TrimRight(p, "*"))
+	}
+	return parts
+}
+
+var reAnnotation = regexp.MustCompile(`\s*\(\s*\d[^)]*\)`)
+
+// Clean removes Plotto's parenthetical annotations, the "(130 ch A to A-2)" hints
+// that name alternatives and character transforms. The wording stays untouched.
+func Clean(text string) string {
+	out := reAnnotation.ReplaceAllString(text, "")
+	out = strings.Join(strings.Fields(out), " ")
+	out = strings.ReplaceAll(out, " .", ".")
+	out = strings.ReplaceAll(out, " ,", ",")
+	return strings.TrimSpace(out)
+}

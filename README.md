@@ -1,0 +1,67 @@
+# plotergeist
+
+Draws plots from Plotto, the plot catalogue W. W. Cook published in 1928.
+
+Plotto does not invent stories. It lists 1462 conflicts, each with one or more
+wordings and with links to the conflicts that can follow. A plot is a chain
+through that catalogue: the tool draws a start, follows the links and stops when
+the chain ends or the step limit is reached. Nothing is written by a model, the
+text is always the corpus.
+
+## Usage
+
+    go build -o plotergeist .
+
+    ./plotergeist stats
+    ./plotergeist groups
+    ./plotergeist show 214
+    ./plotergeist plot -group "Love and Courtship" -steps 4 -seed 42 -clean -neutral
+
+`plot` flags:
+
+- `-group NAME` starting group: "Love and Courtship", "Married Life" or "Enterprise".
+- `-steps N` conflicts per plot, default 4.
+- `-seed N` fixes the draw; the same seed and group give the same plot.
+- `-clean` drops Plotto's annotations such as `(130 ch A to A-2)`.
+- `-neutral` rewrites the 1928 wording into they/them.
+
+Example output:
+
+    plot in "Love and Courtship", 3 step(s), seed 42
+
+    [1] conflict 168 (start) - Love and Courtship
+        subgroup: Love's Misadventures
+        situation: Becoming involved in a hopeless love affair, and seeking to make
+                   the best of a disheartening situation
+        A, and their friend, A-2, traveling together, meet with a tragic accident
+        in which A-2 is killed. Before they die, A-2 requests A to carry the news
+        of their death to their sweetheart, B. A proceeds with their mission
+        characters: A, A-2, A-3, B
+
+## Neutral wording
+
+The corpus is gendered: 4278 occurrences of he, she, his, her, wife, husband,
+son, daughter and the like. `-neutral` rewrites them to they/them, fixes the verb
+that follows (`they give`, not `they gives`) and swaps roles for neutral words
+(spouse, child, parent, sibling). `stats` reports the number left over, which is
+zero.
+
+The cost: with "they" the text no longer says which character is meant. In a
+conflict with A and B both are "they". The raw wording stays available without
+the flag.
+
+## Data
+
+`data/plotto.json` - 1462 conflicts, 1852 permutations, 62 b-clauses, 54 character
+symbols. Taken from miguelur83/plotto-builder (`public/plotto.json`), which parses
+garykac/plotto's `plotto.txt`. The underlying text is public domain (Cook, 1928).
+
+## Limits
+
+- Character transforms are loaded but not applied. Plotto rewrites the characters
+  when it follows a link (`ch A to A-2`); applying them would change a whole chain
+  and is not implemented.
+- The corpus is a product of 1928 and carries its prejudices, including dated and
+  racist descriptions of people. `-neutral` changes the gendering, nothing else.
+- One reference is broken in the source: conflict 214 points at 3633, the corpus
+  ends at 1462.

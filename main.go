@@ -1,0 +1,234 @@
+// Command plotergeist draws plots from the Plotto corpus (W. W. Cook, 1928).
+package main
+
+import (
+	"flag"
+	"fmt"
+	"math/rand/v2"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"plotergeist/internal/plotto"
+)
+
+const defaultData = "data/plotto.json"
+
+func main() {
+	if len(os.Args) < 2 {
+		usage()
+		os.Exit(2)
+	}
+	var err error
+	switch os.Args[1] {
+	case "stats":
+		err = runStats(os.Args[2:])
+	case "groups":
+		err = runGroups(os.Args[2:])
+	case "show":
+		err = runShow(os.Args[2:])
+	case "plot":
+		err = runPlot(os.Args[2:])
+	case "-h", "--help", "help":
+		usage()
+	default:
+		err = fmt.Errorf("unknown command %q", os.Args[1])
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "plotergeist:", err)
+		os.Exit(1)
+	}
+}
+
+func usage() {
+	fmt.Fprint(os.Stderr, `plotergeist - plots from the Plotto corpus
+
+  plotergeist stats              corpus counts
+  plotergeist groups             the three plot groups
+  plotergeist show <id>          one conflict with all permutations
+  plotergeist plot [flags]       draw a plot
+
+plot flags:
+  -group NAME    starting group (default "Love and Courtship")
+  -steps N       conflicts per plot (default 4)
+  -seed N        fixed seed for a repeatable plot (default: current time)
+  -clean         drop the annotations like "(130 ch A to A-2)" from the text
+  -neutral       rewrite he/she and roles into they/them
+  -data PATH     corpus file (default data/plotto.json)
+`)
+}
+
+func load(path string) (*plotto.DB, error) {
+	db, err := plotto.Load(resolveData(path))
+	if err != nil {
+		return nil, err
+	}
+	return db, nil
+}
+
+func dataFlag(fs *flag.FlagSet) *string {
+	return fs.String("data", defaultData, "corpus file")
+}
+
+func runStats(args []string) error {
+	fs := flag.NewFlagSet("stats", flag.ExitOnError)
+	data := dataFlag(fs)
+	fs.Parse(args)
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("source: %s\n", db.Meta.Source)
+	fmt.Printf("conflicts: %d\n", len(db.Conflicts))
+	perms := 0
+	for _, c := range db.Conflicts {
+		perms += len(c.Permutations)
+	}
+	fmt.Printf("permutations: %d\n", perms)
+	fmt.Printf("b-clauses: %d\n", len(db.Masterplot.BClauses))
+	fmt.Printf("character symbols: %d\n", len(db.CharacterSymbols))
+	for _, g := range db.Groups() {
+		fmt.Printf("group %q: %d conflicts, subgroups: %s\n",
+			g, len(db.InGroup(g)), strings.Join(db.Subgroups(g), ", "))
+	}
+
+	total, rest := 0, 0
+	for _, c := range db.Conflicts {
+		for _, p := range c.Permutations {
+			for _, variant := range plotto.Variants(p.Text) {
+				for _, n := range plotto.CountGendered(variant) {
+					total += n
+				}
+				for _, n := range plotto.CountGendered(plotto.Neutralize(variant)) {
+					rest += n
+				}
+			}
+		}
+	}
+	fmt.Printf("gendered words in the corpus: %d, after -neutral: %d\n", total, rest)
+	return nil
+}
+
+func runGroups(args []string) error {
+	fs := flag.NewFlagSet("groups", flag.ExitOnError)
+	data := dataFlag(fs)
+	fs.Parse(args)
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	for _, g := range db.Groups() {
+		fmt.Printf("%-20s %4d conflicts\n", g, len(db.InGroup(g)))
+	}
+	return nil
+}
+
+func runShow(args []string) error {
+	fs := flag.NewFlagSet("show", flag.ExitOnError)
+	data := dataFlag(fs)
+	fs.Parse(args)
+	if fs.NArg() != 1 {
+		return fmt.Errorf("usage: plotergeist show <id>")
+	}
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	c, ok := db.Conflict(fs.Arg(0))
+	if !ok {
+		return fmt.Errorf("no conflict with id %q", fs.Arg(0))
+	}
+	fmt.Printf("conflict %s - %s", c.ID, c.Group)
+	if c.Subgroup != nil {
+		fmt.Printf(" / %s", *c.Subgroup)
+	}
+	fmt.Printf("\ncharacters: %s\n", strings.Join(c.Characters, ", "))
+	fmt.Printf("b-clause %d: %s\n", c.BClause, db.BClause(c.BClause))
+	for _, p := range c.Permutations {
+		fmt.Printf("\n(%s) %s\n", p.Letter, p.Text)
+		fmt.Printf("    lead-ups: %s\n", linkTargets(p.LeadUps))
+		fmt.Printf("    carry-ons: %s\n", linkTargets(p.CarryOns))
+	}
+	return nil
+}
+
+func linkTargets(links []plotto.Link) string {
+	if len(links) == 0 {
+		return "none"
+	}
+	parts := make([]string, 0, len(links))
+	for _, l := range links {
+		parts = append(parts, l.Raw)
+	}
+	return strings.Join(parts, " ")
+}
+
+func runPlot(args []string) error {
+	fs := flag.NewFlagSet("plot", flag.ExitOnError)
+	data := dataFlag(fs)
+	group := fs.String("group", "Love and Courtship", "starting group")
+	steps := fs.Int("steps", 4, "conflicts per plot")
+	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "random seed")
+	clean := fs.Bool("clean", false, "drop Plotto's parenthetical annotations")
+	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
+	fs.Parse(args)
+
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	rnd := rand.New(rand.NewPCG(*seed, *seed^0x9e3779b97f4a7c15))
+	gen := plotto.NewGenerator(db, rnd, *steps)
+	chain, err := gen.Chain(*group)
+	if err != nil {
+		return fmt.Errorf("%w (known: %s)", err, strings.Join(db.Groups(), ", "))
+	}
+
+	fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
+	for i, s := range chain.Steps {
+		fmt.Printf("\n[%d] conflict %s (%s) - %s\n", i+1, s.ConflictID, s.Via, s.Group)
+		if s.Subgroup != "" {
+			fmt.Printf("    subgroup: %s\n", s.Subgroup)
+		}
+		fmt.Printf("    situation: %s\n", s.BClauseText)
+		variants := plotto.Variants(s.Text)
+		if *neutral {
+			// With they/them both wordings say the same thing, so one is enough.
+			variants = variants[:1]
+		}
+		for _, variant := range variants {
+			if *clean {
+				variant = plotto.Clean(variant)
+			}
+			if *neutral {
+				variant = plotto.Neutralize(variant)
+			}
+			fmt.Printf("    %s\n", variant)
+		}
+		fmt.Printf("    characters: %s\n", strings.Join(s.Characters, ", "))
+	}
+	if chain.Terminal {
+		fmt.Printf("\nend of the chain: this atmosphere has no follow-up in the corpus.\n")
+	} else {
+		fmt.Printf("\nstopped at the step limit; the corpus would carry on.\n")
+	}
+	return nil
+}
+
+// resolveData turns a relative corpus path into one next to the binary when the
+// working directory has none.
+func resolveData(path string) string {
+	if path == defaultData {
+		if _, err := os.Stat(path); err == nil {
+			return path
+		}
+		if exe, err := os.Executable(); err == nil {
+			candidate := filepath.Join(filepath.Dir(exe), defaultData)
+			if _, err := os.Stat(candidate); err == nil {
+				return candidate
+			}
+		}
+	}
+	return path
+}
