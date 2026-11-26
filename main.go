@@ -237,6 +237,12 @@ func runPlot(args []string) error {
 	if *neutral && db.Language != "en" {
 		return fmt.Errorf("-neutral applies to an English corpus only; this one is %q", db.Language)
 	}
+	if *clues < 0 {
+		return fmt.Errorf("-clues cannot be negative")
+	}
+	if *clues > 0 && len(db.Clues) == 0 {
+		return fmt.Errorf("this corpus has no clue layer, so -clues would draw nothing")
+	}
 	if *clean && db.IsPack() {
 		return fmt.Errorf("-clean removes Plotto's annotations; a pack has none (and a year in brackets would go with them)")
 	}
@@ -320,12 +326,6 @@ func runPlot(args []string) error {
 		fmt.Printf("end of the chain: this %s has no follow-up in the corpus.\n", item)
 	} else {
 		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
-	}
-	if *clues < 0 {
-		return fmt.Errorf("-clues cannot be negative")
-	}
-	if *clues > 0 && len(db.Clues) == 0 {
-		return fmt.Errorf("this corpus has no clue layer, so -clues would draw nothing")
 	}
 	if *clues > 0 {
 		// The clues come from their own source, like the background, so the same
