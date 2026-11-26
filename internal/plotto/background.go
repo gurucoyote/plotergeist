@@ -131,6 +131,13 @@ func (r *Resolver) Text(s string) string {
 			v = upperFirst(v)
 		}
 		b.WriteString(v)
+		// A value that carries a comma carries a clause, and a clause has to be
+		// closed before the sentence goes on: "eine Kündigung, die in der Schublade
+		// liegt, ist nicht das". Without this the deck would have to know which of
+		// its values have clauses - one value per token, one rule instead.
+		if strings.Contains(v, ",") && continuesClause(s, m[1]) {
+			b.WriteString(",")
+		}
 		last = m[1]
 	}
 	b.WriteString(s[last:])
@@ -149,6 +156,21 @@ func startsSentence(s string, i int) bool {
 	}
 	switch s[j] {
 	case '.', ':', '?', '!':
+		return true
+	}
+	return false
+}
+
+// continuesClause reports whether the text after a placeholder goes on with words
+// rather than punctuation.
+func continuesClause(s string, i int) bool {
+	for ; i < len(s); i++ {
+		switch s[i] {
+		case ' ':
+			continue
+		case '.', ',', ';', ':', '!', '?', ')', ']', '"', '\'':
+			return false
+		}
 		return true
 	}
 	return false

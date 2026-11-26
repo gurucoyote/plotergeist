@@ -136,6 +136,7 @@ func (p *Pack) DrawMany(rng *rand.Rand, n int) []string {
 	out := make([]string, 0, n)
 	seen := map[string]bool{}
 	usedGiven := map[string]bool{}
+	usedFamily := map[string]bool{}
 	// A given name repeats only when its list is exhausted: four Idas in eight
 	// names reads like a fault, even though every full name is distinct.
 	budget := n*8 + 16
@@ -143,7 +144,8 @@ func (p *Pack) DrawMany(rng *rand.Rand, n int) []string {
 		given, family := p.parts(rng)
 		name := join(given, family)
 		full := len(usedGiven) >= count(p.Given)
-		if seen[name] || (!full && usedGiven[given]) {
+		fullFamily := len(usedFamily) >= count(p.Family)
+		if seen[name] || (!full && usedGiven[given]) || (!fullFamily && usedFamily[family]) {
 			if budget--; budget <= 0 {
 				out = append(out, name)
 			}
@@ -151,6 +153,7 @@ func (p *Pack) DrawMany(rng *rand.Rand, n int) []string {
 		}
 		seen[name] = true
 		usedGiven[given] = true
+		usedFamily[family] = true
 		out = append(out, name)
 	}
 	return out

@@ -71,6 +71,9 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   loader defaults nothing for packs on purpose, so `validate` catches a missing one.
 - `-neutral` and `-clean` are English-only: `plot` refuses them on a non-English
   corpus (`-neutral` would be a silent no-op, `-clean` would eat a bracketed year).
+- A value that carries a comma carries a clause, and the resolver closes it with a
+  comma when words follow ("eine Kündigung, die in der Schublade liegt, ist nicht
+  das"). Values with relative clauses are therefore allowed anywhere in a sentence.
 - A background supplies the case; the layer never declines German. One grammatical
   role per token: ORT is a "where" phrase with its preposition, ANLASS a
   "wann/wobei" phrase, DING an accusative object, PFLICHT a nominative noun phrase.

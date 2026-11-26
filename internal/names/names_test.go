@@ -94,6 +94,24 @@ func TestAGivenNameRepeatsOnlyWhenItsListIsSpent(t *testing.T) {
 	}
 }
 
+// Two figures sharing a surname read like a family, not like a cast.
+func TestAFamilyNameRepeatsOnlyWhenItsListIsSpent(t *testing.T) {
+	pack := shipped(t)["kleinstadt.json"]
+	for seed := uint64(0); seed < 20; seed++ {
+		seen := map[string]bool{}
+		for _, n := range pack.DrawMany(rand.New(rand.NewPCG(seed, seed)), 10) {
+			_, family, ok := strings.Cut(n, " ")
+			if !ok {
+				t.Fatalf("%q has no family name", n)
+			}
+			if seen[family] {
+				t.Fatalf("seed %d: %q came twice while its list was not spent", seed, family)
+			}
+			seen[family] = true
+		}
+	}
+}
+
 func TestAGivenOnlyStyleHasOneWord(t *testing.T) {
 	pack := shipped(t)["vornamen.json"]
 	if pack == nil {

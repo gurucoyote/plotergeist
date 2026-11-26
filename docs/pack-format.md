@@ -129,9 +129,13 @@ How the layer behaves:
   A deck must not put its own preposition in front of a token, or the cases clash.
 - The core vocabulary, shared by every deck: `ORT`, `ANLASS`, `DING`. Deck-own
   tokens come on top: `PFLICHT` for romance, `ZIEL` for heist, `FUND` for mystery.
-- A value with a relative clause ("einen Handschuh, der zu keiner Person passt")
-  must sit at a place in the sentence where nothing follows it immediately, or the
-  clause swallows the next word.
+- A value may carry a relative clause ("einen Handschuh, der zu keiner Person
+  passt"). When such a value is followed by more words, the resolver closes the
+  clause with the missing comma: "eine Kündigung, die in der Schublade liegt, ist
+  nicht das" . That is one rule instead of a rule per card, and it is why values
+  with clauses are allowed anywhere in a sentence now. It does not fix a clause that
+  ends mid-main-clause in a way German would not close; the author still has to
+  place the token where a comma belongs.
 - A value at the start of a sentence is capitalised automatically.
 - A placeholder no background defines stays visible as {{X}}, and `validate` reports
   it. Nothing is silently blanked.
