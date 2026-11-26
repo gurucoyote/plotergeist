@@ -102,12 +102,20 @@ because city names come from many languages). `-list` prints a style's header an
 combinations. The format, including why a part may not be both prefix and ending,
 is in docs/name-format.md.
 
-With `-cast -names PATH` the figures of a plot get their names:
+With `-cast -names PATH` the figures of a plot get their names, and the names go
+into the cards, so nobody has to replace A and B by hand:
 
     $ ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 3 -seed 8 \
         -cast -names packs/names/nordisch.json
+    setting: packs/backgrounds/heist-kleinstadt.json, scene 3
+      ORT: im Vereinsheim hinter der Turnhalle
+      DING: einen Schlüssel zum Bootshaus
+
+    [1] be6 start - Begegnung: Die Berührung
+        Rosi legt die Hand auf Christas Arm, um etwas zu zeigen, und lässt die Hand dort.
+
     cast (5 figures):
-      A - die planende Person: Ulfrik Lundvik, die ruhige Planerin mit dem Notizbuch
+      Ulfrik Lundvik (die planende Person): die ruhige Planerin mit dem Notizbuch
         Eigenschaft: ist freundlich, bis es teuer wird
     ...
 

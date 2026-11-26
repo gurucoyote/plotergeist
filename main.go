@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+	"unicode"
 
 	"plotergeist/internal/names"
 	"plotergeist/internal/plotto"
@@ -297,6 +298,7 @@ func runPlot(args []string) error {
 	}
 	rnd := rand.New(rand.NewPCG(*seed, *seed^0x9e3779b97f4a7c15))
 	var resolve func(string) string
+	var res *plotto.Resolver
 	if *background != "" {
 		bg, err := plotto.LoadBackground(*background)
 		if err != nil {
@@ -308,7 +310,7 @@ func runPlot(args []string) error {
 		// The background draws from its own source, so the same seed gives the
 		// same plot whatever setting it is played in.
 		bgRand := rand.New(rand.NewPCG(*seed, *seed^0x517cc1b727220a95))
-		res := plotto.NewResolver(bg, bgRand)
+		res = plotto.NewResolver(bg, bgRand)
 		resolve = res.Text
 	} else {
 		resolve = func(s string) string { return s }
@@ -319,7 +321,44 @@ func runPlot(args []string) error {
 		return fmt.Errorf("%w (known: %s)", err, strings.Join(db.Groups(), ", "))
 	}
 
+	// The cast is drawn before anything is printed, so the cards can carry the
+	// names instead of the letters. Nobody should have to replace A and B by hand.
+	var figures []plotto.Figure
+	var drawn []string
+	if *cast {
+		if db.Cast == nil {
+			return fmt.Errorf("this deck carries no cast, so -cast would draw nothing")
+		}
+		figures = plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3)))
+		if *nameFile != "" {
+			pack, err := names.Load(*nameFile)
+			if err != nil {
+				return err
+			}
+			drawn = pack.DrawMany(rand.New(rand.NewPCG(*seed, *seed^0x4f1bbcdc3b4c3b21)), len(figures))
+		}
+	} else if *nameFile != "" {
+		return fmt.Errorf("-names gives the figures their names, so it needs -cast")
+	}
+	roster := plotto.NewRoster(figures, drawn)
+	say := func(s string) string { return roster.Apply(resolve(s)) }
+
+	// Resolving up front fills the scene row, so the setting block shows what the
+	// whole plot uses before the first card names it.
+	resolve(chain.Climax.Text)
+	for _, s := range chain.Steps {
+		resolve(s.Text)
+	}
+
 	fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
+	if res != nil {
+		// Printed once, so a reader sees why the same prop or place comes back in a
+		// later card: the whole plot plays in one scene.
+		fmt.Printf("setting: %s, scene %d\n", *background, res.Scene())
+		for _, v := range res.Values(db) {
+			fmt.Printf("  %s: %s\n", v.Token, v.Value)
+		}
+	}
 	var ops []plotto.Transform
 	item, ending := "conflict", "climax"
 	if db.IsPack() {
@@ -329,11 +368,17 @@ func runPlot(args []string) error {
 		if *applyTransform {
 			ops = append(ops, plotto.ParseTransform(s.Transform)...)
 		}
-		fmt.Printf("\n[%d] %s %s (%s) - %s\n", i+1, item, s.ConflictID, s.Via, s.Group)
+		label := s.Group
 		if s.Subgroup != "" {
-			fmt.Printf("    subgroup: %s\n", s.Subgroup)
+			label += ": " + s.Subgroup
 		}
-		fmt.Printf("    situation: %s\n", resolve(s.BClauseText))
+		fmt.Printf("\n[%d] %s %s - %s\n", i+1, s.ConflictID, s.Via, label)
+		// The situation is the line above the wording. When it only paraphrases the
+		// wording, printing both reads like a stutter, so it is skipped then.
+		situation := say(s.BClauseText)
+		if !saysTheSame(situation, say(s.Text)) {
+			fmt.Printf("    situation: %s\n", situation)
+		}
 		text, characters := resolve(s.Text), s.Characters
 		if *applyTransform {
 			text = plotto.ApplyTransform(text, ops)
@@ -351,14 +396,17 @@ func runPlot(args []string) error {
 			if *neutral {
 				variant = plotto.Neutralize(variant)
 			}
-			fmt.Printf("    %s\n", variant)
+			fmt.Printf("    %s\n", roster.Apply(variant))
 		}
-		fmt.Printf("    characters: %s\n", strings.Join(characters, ", "))
+		// With names on the cards the letter list says nothing new.
+		if roster.Empty() {
+			fmt.Printf("    characters: %s\n", strings.Join(characters, ", "))
+		}
 		if *applyTransform && s.Transform != "" {
 			fmt.Printf("    transform: %s\n", s.Transform)
 		}
 	}
-	climax := resolve(chain.Climax.Text)
+	climax := say(chain.Climax.Text)
 	if *neutral {
 		climax = plotto.Neutralize(climax)
 	}
@@ -376,18 +424,7 @@ func runPlot(args []string) error {
 	} else {
 		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
 	}
-	var drawn []string
-	if *nameFile != "" {
-		pack, err := names.Load(*nameFile)
-		if err != nil {
-			return err
-		}
-		if !*cast {
-			return fmt.Errorf("-names gives the figures their names, so it needs -cast")
-		}
-		drawn = pack.DrawMany(rand.New(rand.NewPCG(*seed, *seed^0x4f1bbcdc3b4c3b21)), len(db.Cast.Archetypes))
-	}
-	if figures := plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3))); len(figures) > 0 && *cast {
+	if len(figures) > 0 {
 		fmt.Printf("\ncast (%d figures):\n", len(figures))
 		for i, f := range figures {
 			role := f.Role
@@ -395,33 +432,30 @@ func runPlot(args []string) error {
 				role = "figure"
 			}
 			if i < len(drawn) {
-				fmt.Printf("  %s - %s: %s, %s\n", f.Symbol, role, drawn[i], f.Archetype)
+				fmt.Printf("  %s (%s): %s\n", drawn[i], role, f.Archetype)
 			} else {
-				fmt.Printf("  %s - %s: %s\n", f.Symbol, role, f.Archetype)
+				fmt.Printf("  %s (%s): %s\n", f.Symbol, role, f.Archetype)
 			}
 			for _, t := range f.Traits {
 				fmt.Printf("    %s: %s\n", t.Label, t.Value)
 			}
 		}
 	}
-	if *cast && db.Cast == nil {
-		return fmt.Errorf("this deck carries no cast, so -cast would draw nothing")
-	}
 	if *clues > 0 {
 		// The clues come from their own source, like the background, so the same
 		// seed gives the same case.
 		clueRand := rand.New(rand.NewPCG(*seed, *seed^0x2545f4914f6cdd1d))
-		drawn := plotto.DrawClues(db, clueRand, *clues)
-		fmt.Printf("\nclues (%d of %d, laid open):\n", len(drawn), len(db.Clues))
+		cluesDrawn := plotto.DrawClues(db, clueRand, *clues)
+		fmt.Printf("\nclues (%d of %d, laid open):\n", len(cluesDrawn), len(db.Clues))
 		hard, soft := 0, 0
-		for _, c := range drawn {
+		for _, c := range cluesDrawn {
 			if c.Weight == "hard" {
 				hard++
 			} else {
 				soft++
 			}
 			fmt.Printf("  [%s %d] %s -> %s: %s\n", c.Weight, c.Value(), c.ID,
-				strings.Join(c.PointsTo, ", "), resolve(c.Text))
+				strings.Join(c.PointsTo, ", "), say(c.Text))
 			if c.Stage != "" {
 				fmt.Printf("           stage: %s\n", c.Stage)
 			}
@@ -430,13 +464,45 @@ func runPlot(args []string) error {
 		for _, s := range db.Suspects {
 			fmt.Printf("  %s - %s\n", s.Symbol, s.Name)
 			for _, st := range s.Statements {
-				fmt.Printf("    - %s\n", resolve(st))
+				fmt.Printf("    - %s\n", say(st))
 			}
 		}
 		fmt.Printf("\nthe theory: %d hard x2 + %d soft x1 = %d. Roll 2d10 and stay at or below %d\n",
-			hard, soft, plotto.TheoryValue(drawn), plotto.TheoryValue(drawn))
+			hard, soft, plotto.TheoryValue(cluesDrawn), plotto.TheoryValue(cluesDrawn))
 	}
 	return nil
+}
+
+// saysTheSame reports whether the summary only repeats the wording. Word overlap
+// is a blunt measure on purpose: a summary that says something else keeps four of
+// ten words different, a paraphrase keeps almost none.
+func saysTheSame(summary, text string) bool {
+	words := func(s string) map[string]bool {
+		out := map[string]bool{}
+		for _, w := range strings.FieldsFunc(strings.ToLower(s), func(r rune) bool {
+			return !unicode.IsLetter(r)
+		}) {
+			if len(w) > 2 {
+				out[w] = true
+			}
+		}
+		return out
+	}
+	a, b := words(summary), words(text)
+	if len(a) == 0 || len(b) == 0 {
+		return false
+	}
+	small := len(a)
+	if len(b) < small {
+		small = len(b)
+	}
+	shared := 0
+	for w := range a {
+		if b[w] {
+			shared++
+		}
+	}
+	return float64(shared)/float64(small) > 0.7
 }
 
 // resolveData turns a relative corpus path into one next to the binary when the

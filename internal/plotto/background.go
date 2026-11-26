@@ -144,6 +144,30 @@ func (r *Resolver) Text(s string) string {
 	return b.String()
 }
 
+// Values returns the value each token took in this plot, in the order the deck
+// asked for them. The output prints them once, so a reader sees why "Bootshaus"
+// comes back in a later card.
+func (r *Resolver) Values(db *DB) []struct{ Token, Value string } {
+	if r == nil || r.bg == nil {
+		return nil
+	}
+	var out []struct{ Token, Value string }
+	for _, tok := range UsedTokens(db) {
+		if v, ok := r.values[tok]; ok {
+			out = append(out, struct{ Token, Value string }{tok, v})
+		}
+	}
+	return out
+}
+
+// Scene is the index of the scene row this plot draws from, one based for people.
+func (r *Resolver) Scene() int {
+	if r == nil || r.scene < 0 {
+		return 0
+	}
+	return r.scene + 1
+}
+
 // startsSentence reports whether position i begins a sentence: the text start, or
 // after a full stop, a colon, a question or an exclamation mark.
 func startsSentence(s string, i int) bool {

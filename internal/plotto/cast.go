@@ -3,6 +3,7 @@ package plotto
 import (
 	"fmt"
 	"math/rand/v2"
+	"regexp"
 	"strings"
 )
 
@@ -46,7 +47,80 @@ type FigureTrait struct {
 	Value string
 }
 
-// DrawCast fills every role of the deck with a figure. Values are drawn per
+// Roster puts the drawn names into the card texts, so nobody has to replace A and B
+// by hand at the table.
+type Roster struct {
+	bySymbol map[string]string
+	patterns []struct {
+		re   *regexp.Regexp
+		name string
+	}
+}
+
+// skipWords are words a symbol would otherwise eat. "Es" is the German word for
+// "it" and looks exactly like the symbol E with a genitive s.
+var skipWords = map[string]bool{"Es": true}
+
+// NewRoster pairs the figures of a cast with drawn names. Fewer names than figures
+// is allowed: the last ones keep their letter instead of getting a wrong name.
+func NewRoster(figures []Figure, names []string) *Roster {
+	r := &Roster{bySymbol: map[string]string{}}
+	for i, f := range figures {
+		if i >= len(names) || f.Symbol == "" || names[i] == "" {
+			continue
+		}
+		r.bySymbol[f.Symbol] = names[i]
+		// The cards use the given name only: "Rosi legt die Hand auf Christas Arm"
+		// reads as play, while the full name belongs in the cast list.
+		short := names[i]
+		if cut, _, ok := strings.Cut(short, " "); ok {
+			short = cut
+		}
+		// A symbol appears as "A" and as "As" (the genitive the deck writes without
+		// an apostrophe), so both have to be caught in one pattern.
+		re := regexp.MustCompile(`\b` + regexp.QuoteMeta(f.Symbol) + `(s?)\b`)
+		r.patterns = append(r.patterns, struct {
+			re   *regexp.Regexp
+			name string
+		}{re, short})
+	}
+	return r
+}
+
+// Name is the full name of a symbol, or the symbol itself when it has none.
+func (r *Roster) Name(symbol string) string {
+	if r == nil {
+		return symbol
+	}
+	if name, ok := r.bySymbol[symbol]; ok {
+		return name
+	}
+	return symbol
+}
+
+// Empty reports whether the roster would change nothing.
+func (r *Roster) Empty() bool { return r == nil || len(r.patterns) == 0 }
+
+// Apply replaces the figure letters with their names.
+func (r *Roster) Apply(s string) string {
+	if r.Empty() {
+		return s
+	}
+	for _, p := range r.patterns {
+		s = p.re.ReplaceAllStringFunc(s, func(m string) string {
+			if skipWords[m] {
+				return m
+			}
+			if strings.HasSuffix(m, "s") {
+				return p.name + "s"
+			}
+			return p.name
+		})
+	}
+	return s
+}
+
+// DrawnCast fills every role of the deck with a figure. Values are drawn per
 // figure, not per deck: the archetypes and the traits of A and B are independent,
 // which is what makes the cast feel assembled rather than repeated.
 func DrawCast(db *DB, rng *rand.Rand) []Figure {

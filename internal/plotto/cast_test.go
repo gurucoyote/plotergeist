@@ -105,6 +105,40 @@ func TestTwoSeedsDrawDifferentFigures(t *testing.T) {
 	}
 }
 
+// Nobody should have to replace A and B by hand at the table.
+func TestTheRosterPutsTheNamesIntoTheText(t *testing.T) {
+	figures := []Figure{{Symbol: "A"}, {Symbol: "B"}, {Symbol: "C"}}
+	roster := NewRoster(figures, []string{"Rosi Drescher", "Christa Bacher", "Liesel Steiner"})
+	cases := []struct{ in, want string }{
+		{"A legt die Hand auf Bs Arm.", "Rosi legt die Hand auf Christas Arm."},
+		{"C sagt die andere Hälfte.", "Liesel sagt die andere Hälfte."},
+		{"Was A gesagt hat, war die halbe Wahrheit.", "Was Rosi gesagt hat, war die halbe Wahrheit."},
+		{"Es regnet, und D ist nicht da.", "Es regnet, und D ist nicht da."},
+		{"Am Abend", "Am Abend"},
+	}
+	for _, c := range cases {
+		if got := roster.Apply(c.in); got != c.want {
+			t.Errorf("%q\n got: %q\nwant: %q", c.in, got, c.want)
+		}
+	}
+	if roster.Name("B") != "Christa Bacher" {
+		t.Errorf("full name missing: %q", roster.Name("B"))
+	}
+	if roster.Name("Z") != "Z" {
+		t.Errorf("unknown symbol should stay: %q", roster.Name("Z"))
+	}
+}
+
+func TestARosterWithoutNamesChangesNothing(t *testing.T) {
+	roster := NewRoster([]Figure{{Symbol: "A"}}, nil)
+	if !roster.Empty() {
+		t.Fatal("a roster without names should be empty")
+	}
+	if got := roster.Apply("A geht"); got != "A geht" {
+		t.Errorf("unexpected change: %q", got)
+	}
+}
+
 func TestCastCheckCatchesShapeErrors(t *testing.T) {
 	db := &DB{
 		CharacterSymbols: []CharacterSymbol{{Symbol: "A"}, {Symbol: "B"}},

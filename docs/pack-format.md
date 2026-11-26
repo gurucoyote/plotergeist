@@ -230,6 +230,19 @@ Drawing:
   the table, not in the tool, is on purpose: the theory is told by the players.
 - A deck without a clue layer refuses `-clues` instead of drawing nothing.
 
+## How a plot is printed
+
+- The setting block comes first and prints the scene row once (place, occasion,
+  prop, obligation). Every card of the plot uses the same row, which is why the same
+  prop comes back in a later card.
+- The situation line is printed only when it says more than the wording. A pack's
+  situation is often a paraphrase of its own card, and printing both reads like a
+  stutter; word overlap above seventy percent suppresses it.
+- With `-cast -names PATH` the letters on the cards are replaced by the given names
+  ("Rosi legt die Hand auf Christas Arm"). The cast list below keeps the full names.
+  A symbol the roster does not know stays a letter, and the words "Es" and "Am" are
+  left alone - they look like the symbol E or A with a genitive s.
+
 ## What is not in the format yet
 
 - Rules that decide which card may follow which. Today the links decide, and the

@@ -1607,7 +1607,7 @@
       ],
       "variants": [
         {
-          "text": "Was {{PFLICHT}} bedeutet, macht das, was A und B gebaut haben, entweder größer oder unmöglich."
+          "text": "{{PFLICHT}} entscheidet, ob alles, was A und B gebaut haben, größer wird oder unmöglich."
         },
         {
           "text": "C sagt die Wahrheit nicht, und A und B leben weiter mit der Version, die beide kennen."
