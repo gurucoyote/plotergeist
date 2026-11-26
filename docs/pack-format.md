@@ -119,8 +119,8 @@ How the layer behaves:
   - `DING` is an accusative object: "einen Schlüssel ohne Anhänger".
   - `PFLICHT` is a nominative noun phrase: "ein Haus, das verkauft werden soll".
   - `ZIEL` is an accusative object: "den Tresor hinter der Stahltür".
-  A deck must not put its own preposition in front of a token, or the cases clash.
   - `FUND` is an accusative object: "einen Handschuh, der zu keiner Person passt".
+  A deck must not put its own preposition in front of a token, or the cases clash.
 - The core vocabulary, shared by every deck: `ORT`, `ANLASS`, `DING`. Deck-own
   tokens come on top: `PFLICHT` for romance, `ZIEL` for heist, `FUND` for mystery.
 - A value with a relative clause ("einen Handschuh, der zu keiner Person passt")
