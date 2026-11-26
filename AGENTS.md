@@ -42,6 +42,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   background for a deck that asks for no placeholder is an error.
 - `packs/heist.json` carries `{{ORT}}`, `{{ANLASS}}`, `{{ZIEL}}`, `{{DING}}` on
   nineteen of its cards, so the same job can be planned in a city or a small town.
+- `packs/adventure.json` is a German adventure deck of 67 cards in nine stages,
+  shaped after the nine slots of the 1931 Action-Adventure volume (own wording,
+  never its text), with `{{ORT}}`, `{{ANLASS}}`, `{{DING}}`, `{{ZIEL}}` on 45 cards
+  and two settings (`adventure-wildnis`, `adventure-hafenstadt`).
 - `packs/mystery.json` is a German mystery deck, 53 cards, twelve endings, seven
   stages from Der Fund to Auflösung, with `{{ORT}}`, `{{ANLASS}}`, `{{DING}}`,
   `{{FUND}}` on 28 cards and two settings (`mystery-*`). It also carries the clue

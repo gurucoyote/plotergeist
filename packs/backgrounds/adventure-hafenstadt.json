@@ -1,0 +1,34 @@
+{
+  "format": "plotgen-background/1",
+  "name": "Adventure Hafenstadt",
+  "tokens": {
+    "ORT": [
+      "im Hafenbüro am Kai",
+      "am Kran zwei",
+      "in einem Lager an der Fischstraße",
+      "auf dem Schiff im Dock",
+      "im Tunnel unter dem Bahndamm"
+    ],
+    "ANLASS": [
+      "kurz vor der Schicht",
+      "am Abend der Ankunft",
+      "als der Regen die Werft überschwemmt",
+      "in der Nacht vor dem Fest",
+      "kurz nach Sonnenaufgang"
+    ],
+    "DING": [
+      "eine Frachtliste ohne letzte Seite",
+      "einen Schlüssel mit fremdem Namen",
+      "einen Umschlag ohne Absender",
+      "ein Funkgerät mit leerem Akku",
+      "ein Foto von der Wand"
+    ],
+    "ZIEL": [
+      "die Kiste aus Container neun",
+      "das Buch aus dem Hafenbüro",
+      "den Kutter am Steg drei",
+      "die Akte aus dem Büro am Kai",
+      "das Geld aus dem Safe der Werft"
+    ]
+  }
+}

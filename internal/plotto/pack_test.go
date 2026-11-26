@@ -28,6 +28,8 @@ var packCases = []packCase{
 		backgrounds: "../../packs/backgrounds/romance-*.json"},
 	{name: "mystery", file: "../../packs/mystery.json", start: "Der Fund", last: "Auflösung", steps: 9,
 		backgrounds: "../../packs/backgrounds/mystery-*.json"},
+	{name: "adventure", file: "../../packs/adventure.json", start: "Der Aufbruch", last: "Der Höhepunkt", steps: 9,
+		backgrounds: "../../packs/backgrounds/adventure-*.json"},
 }
 
 func loadPackFile(t *testing.T, path string) *DB {

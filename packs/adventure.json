@@ -1,0 +1,2196 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Adventure Pack",
+  "language": "de",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "die Hauptfigur"
+    },
+    {
+      "symbol": "B",
+      "description": "die Begleitung"
+    },
+    {
+      "symbol": "C",
+      "description": "der Gegenspieler"
+    },
+    {
+      "symbol": "D",
+      "description": "die ortskundige Person"
+    }
+  ],
+  "cards": [
+    {
+      "id": "auf1",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Jemand hat einen Auftrag, der zu groß ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ANLASS}} kommt der Auftrag: A soll {{ZIEL}} holen, und niemand sagt, wie."
+        },
+        {
+          "text": "A hat den Auftrag seit Wochen und schiebt ihn vor sich her, bis C auftaucht."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf2"
+        },
+        {
+          "to": "ab3"
+        }
+      ],
+      "subgroup": "Der Auftrag"
+    },
+    {
+      "id": "auf2",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Der Aufbruch beginnt mit einer Absage.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B sagt ab, weil B nicht an den Auftrag glaubt, und steht dann eine Stunde zu spät vor der Tür."
+        },
+        {
+          "text": "Die Ausrüstung fehlt, und D verkauft sie nur gegen einen Gefallen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf3"
+        },
+        {
+          "to": "ab4"
+        }
+      ],
+      "subgroup": "Die Absage"
+    },
+    {
+      "id": "auf3",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Jemand warnt vor dem Weg.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D sagt, niemand sei je {{ORT}} zurückgekehrt, und D sagt es ohne Dramatik."
+        },
+        {
+          "text": "C schickt eine Nachricht, die freundlich beginnt und in einer Drohung endet."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf4"
+        },
+        {
+          "to": "ab5"
+        }
+      ],
+      "subgroup": "Die Warnung"
+    },
+    {
+      "id": "auf4",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Das Ziel wird zum ersten Mal genau benannt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Zwischen zwei Sätzen sagt A, wo es hingeht: {{ZIEL}}."
+        },
+        {
+          "text": "Der Auftrag hat einen Namen, und der Name steht auf einer Karte, die D auseinanderfaltet."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf5"
+        },
+        {
+          "to": "ab6"
+        }
+      ],
+      "subgroup": "Das Ziel"
+    },
+    {
+      "id": "auf5",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Jemand kommt mit, den niemand eingeladen hat.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B bringt eine Begleitung mit, und A merkt zu spät, dass es sich dabei um C handelt."
+        },
+        {
+          "text": "D fragt, ob D mitkommen darf, und niemand sagt nein, weil niemand es über sich bringt."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf6"
+        },
+        {
+          "to": "ab7"
+        }
+      ],
+      "subgroup": "Die Begleitung"
+    },
+    {
+      "id": "auf6",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Ein Versprechen bindet A.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A verspricht etwas, das A nicht halten kann, und D merkt es sofort."
+        },
+        {
+          "text": "Der Auftrag verlangt {{DING}}, und A sagt zu, bevor A weiß, wo so etwas zu finden ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf7"
+        },
+        {
+          "to": "ab7"
+        }
+      ],
+      "subgroup": "Das Versprechen"
+    },
+    {
+      "id": "auf7",
+      "group": "Der Aufbruch",
+      "tags": [],
+      "situation": "Der Abend vor dem Aufbruch.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A schläft nicht, und {{ANLASS}} steht B vor der Tür, mit gepackten Sachen."
+        },
+        {
+          "text": "{{ORT}} ist es still, und genau das ist der Grund, wach zu bleiben."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ab7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab1"
+        },
+        {
+          "to": "ab7"
+        }
+      ],
+      "subgroup": "Der letzte Abend"
+    },
+    {
+      "id": "ab1",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Der Weg beginnt unauffällig.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die ersten Stunden sind langweilig, und B sagt es laut."
+        },
+        {
+          "text": "A findet am Weg {{DING}}, das niemandem gehört."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab2"
+        },
+        {
+          "to": "hin3"
+        }
+      ],
+      "subgroup": "Der Anfang"
+    },
+    {
+      "id": "ab2",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Die Landschaft wird zum Gegner.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ORT}} ist der Weg gesperrt, und das ist erst der Anfang."
+        },
+        {
+          "text": "Der Weg ist länger als die Karte sagt, und die Karte ist von D."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab3"
+        },
+        {
+          "to": "hin4"
+        }
+      ],
+      "subgroup": "Der Weg"
+    },
+    {
+      "id": "ab3",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Eine Begegnung ändert das Tempo.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D schließt sich an, ohne zu fragen, und kennt den Weg."
+        },
+        {
+          "text": "A trifft jemanden, der {{ZIEL}} schon gesehen hat, und der nicht sagen will, wo."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab4"
+        },
+        {
+          "to": "hin5"
+        }
+      ],
+      "subgroup": "Die Begegnung"
+    },
+    {
+      "id": "ab4",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Das erste Hindernis kostet etwas.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Es kostet Zeit, und Zeit ist das Einzige, was A nicht nachkaufen kann."
+        },
+        {
+          "text": "Es kostet Geld, und B hatte das Geld ohnehin nicht."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab5"
+        },
+        {
+          "to": "hin6"
+        }
+      ],
+      "subgroup": "Der erste Preis"
+    },
+    {
+      "id": "ab5",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Der Auftrag zeigt seinen ersten Riss.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A merkt, dass der Auftrag nicht ganz der ist, den C genannt hat."
+        },
+        {
+          "text": "D sagt einen Satz, der eine Bedingung enthält, die A nicht kannte."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab6"
+        },
+        {
+          "to": "hin7"
+        }
+      ],
+      "subgroup": "Der Riss"
+    },
+    {
+      "id": "ab6",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Jemand wird verletzt.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B humpelt, und A tut so, als wäre es harmlos."
+        },
+        {
+          "text": "D wird krank, und der Weg kennt keine Umwege."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ab7"
+        },
+        {
+          "to": "hin8"
+        }
+      ],
+      "subgroup": "Die Verletzung"
+    },
+    {
+      "id": "ab7",
+      "group": "Das Abenteuer",
+      "tags": [],
+      "situation": "Das Ziel ist zu sehen, und es wehrt sich.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sieht {{ZIEL}} schon von weitem, und dazwischen liegt etwas, das niemand im Plan hatte."
+        },
+        {
+          "text": "A weiß jetzt, dass der Weg zurück länger ist als der Weg hin."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hin7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin1"
+        },
+        {
+          "to": "hin8"
+        }
+      ],
+      "subgroup": "In Sicht"
+    },
+    {
+      "id": "hin1",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Ein Weg, der nicht offen ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Weg ist {{ORT}} versperrt, und niemand darf sagen, von wem."
+        },
+        {
+          "text": "Der einzige Zugang {{ORT}} ist bewacht, und die Wache hat Begleitung."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin2"
+        },
+        {
+          "to": "tat3"
+        }
+      ],
+      "subgroup": "Der Sperrweg"
+    },
+    {
+      "id": "hin2",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Jemand verlangt mehr als vereinbart.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D will {{DING}} als Anteil, bevor D weiterhilft."
+        },
+        {
+          "text": "C verlangt, dass A etwas tut, das nicht im Auftrag steht."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin3"
+        },
+        {
+          "to": "tat4"
+        }
+      ],
+      "subgroup": "Die Forderung"
+    },
+    {
+      "id": "hin3",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Der Weg hat eine Regel.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Wer {{ORT}} weiter will, muss etwas zurücklassen, und niemand sagt, was."
+        },
+        {
+          "text": "Die Regel gilt seit Jahren, und D hält sich daran, obwohl D sonst nichts hält."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin4"
+        },
+        {
+          "to": "tat5"
+        }
+      ],
+      "subgroup": "Die Regel"
+    },
+    {
+      "id": "hin4",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Das Geld geht aus.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Für {{DING}} zahlt A mehr, als A hat, und B merkt es zuerst."
+        },
+        {
+          "text": "Niemand hat mehr Bargeld, und der nächste Ort ist zwei Tage weg."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin5"
+        },
+        {
+          "to": "tat6"
+        }
+      ],
+      "subgroup": "Das Geld"
+    },
+    {
+      "id": "hin5",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Das Wetter macht den Plan zunichte.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ANLASS}} kommt nichts mehr durch, und A sitzt fest."
+        },
+        {
+          "text": "Der Regen hat {{DING}} verdorben, und B sagt es erst, als es zu spät ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin6"
+        },
+        {
+          "to": "tat7"
+        }
+      ],
+      "subgroup": "Das Wetter"
+    },
+    {
+      "id": "hin6",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Eine Person verweigert die Auskunft.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D sagt, {{ORT}} solle niemand länger bleiben, und weigert sich, mehr zu sagen."
+        },
+        {
+          "text": "Auf Fragen antwortet jemand mit einer anderen Frage, und zwar mit derselben."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin7"
+        },
+        {
+          "to": "tat8"
+        }
+      ],
+      "subgroup": "Die Auskunft"
+    },
+    {
+      "id": "hin7",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Ein Tier ist im Weg.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Etwas hält A auf, und A weiß nicht, ob es Beute sucht oder nur dasitzen will."
+        },
+        {
+          "text": "Die Tiere {{ORT}} gehören jemandem, und dieser jemand kommt gerade."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hin8"
+        },
+        {
+          "to": "tat8"
+        }
+      ],
+      "subgroup": "Das Tier"
+    },
+    {
+      "id": "hin8",
+      "group": "Hindernisse",
+      "tags": [],
+      "situation": "Eine falsche Spur kostet einen Tag.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A folgt dem Weg, den D gezeigt hat, und er endet {{ORT}}, wo es nicht weitergeht."
+        },
+        {
+          "text": "Der Hinweis war richtig, aber er ist zwei Jahre alt."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "tat8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat1"
+        },
+        {
+          "to": "tat8"
+        }
+      ],
+      "subgroup": "Die falsche Spur"
+    },
+    {
+      "id": "tat1",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Etwas Geräuschvolles, das niemand geplant hat.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Wagen rutscht {{ORT}} in den Graben, und alle sehen zu."
+        },
+        {
+          "text": "Ein Gegenstand fällt, und was danach kommt, hat niemand geplant."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat2"
+        },
+        {
+          "to": "ver3"
+        }
+      ],
+      "subgroup": "Der Lärm"
+    },
+    {
+      "id": "tat2",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Ein Fest, das eine Rolle spielt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ANLASS}} ist jeder abgelenkt, und genau das ist die Gelegenheit."
+        },
+        {
+          "text": "Jemand hält eine Rede, und A muss während der Rede etwas tun, das man nicht tun sollte."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat3"
+        },
+        {
+          "to": "ver4"
+        }
+      ],
+      "subgroup": "Das Fest"
+    },
+    {
+      "id": "tat3",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Ein Missverständnis mit Folgen.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A wird für jemanden gehalten, und A spielt mit, bis es zu spät ist."
+        },
+        {
+          "text": "D versteht etwas falsch, und der Fehler bringt A weiter als der Plan."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat4"
+        },
+        {
+          "to": "ver5"
+        }
+      ],
+      "subgroup": "Das Missverständnis"
+    },
+    {
+      "id": "tat4",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Ein Gegenstand wird wichtiger als geplant.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{DING}} ist plötzlich das Einzige, worum es noch geht."
+        },
+        {
+          "text": "Wer {{DING}} hat, hat für heute gewonnen, und beide wissen es."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat5"
+        },
+        {
+          "to": "ver6"
+        }
+      ],
+      "subgroup": "Der Gegenstand"
+    },
+    {
+      "id": "tat5",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Jemand singt, und niemand weiß warum.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B fängt an, und D stimmt ein, und A fragt nicht nach dem Grund."
+        },
+        {
+          "text": "Auf dem Platz {{ORT}} singt jemand, und die Menge steht still."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat6"
+        },
+        {
+          "to": "ver7"
+        }
+      ],
+      "subgroup": "Das Lied"
+    },
+    {
+      "id": "tat6",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Ein Sprung ins Unbekannte, aus einem Impuls.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A springt, bevor B fragen kann, und landet besser als gedacht."
+        },
+        {
+          "text": "B klettert, obwohl A es verboten hat, und findet dabei einen Weg."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat7"
+        },
+        {
+          "to": "ver7"
+        }
+      ],
+      "subgroup": "Der Sprung"
+    },
+    {
+      "id": "tat7",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Ein Trick, der beinahe schiefgeht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Trick funktioniert, und A verrät ihn, indem A zu laut atmet."
+        },
+        {
+          "text": "Der Trick funktioniert zu gut, und jetzt will ihn jemand wiederholt sehen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat8"
+        },
+        {
+          "to": "ver7"
+        }
+      ],
+      "subgroup": "Der Trick"
+    },
+    {
+      "id": "tat8",
+      "group": "Die bunte Tat",
+      "tags": [],
+      "situation": "Ein Unfall, der die Richtung ändert.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D stürzt, und A entscheidet in zwei Sekunden, was A sonst in zwei Tagen entschieden hätte."
+        },
+        {
+          "text": "Ein Rad bricht, ein Laster hält, und A hat einen Vorteil, den es vorher nicht gab."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "ver7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver1"
+        },
+        {
+          "to": "ver7"
+        }
+      ],
+      "subgroup": "Der Unfall"
+    },
+    {
+      "id": "ver1",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Der Auftrag wird ein anderer.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Was A sucht, ist plötzlich nicht mehr {{ZIEL}}, sondern etwas, das damit zusammenhängt."
+        },
+        {
+          "text": "C ändert die Aufgabe, und A ist schon zu weit gegangen, um nein zu sagen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver2"
+        },
+        {
+          "to": "wid3"
+        }
+      ],
+      "subgroup": "Der neue Auftrag"
+    },
+    {
+      "id": "ver2",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Jemand wird festgehalten.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D ist weg, und die Tür, hinter der D sitzt, öffnet sich nur auf ein Wort."
+        },
+        {
+          "text": "B wird mitgenommen, und der Preis für die Rückkehr ist {{DING}}."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver3"
+        },
+        {
+          "to": "wid4"
+        }
+      ],
+      "subgroup": "Die Geisel"
+    },
+    {
+      "id": "ver3",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Ein Bündnis mit einem Risiko.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A braucht C, und C weiß das, und deswegen ist A jetzt freundlich."
+        },
+        {
+          "text": "D bietet Hilfe an, die A nicht prüfen kann."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver4"
+        },
+        {
+          "to": "wid5"
+        }
+      ],
+      "subgroup": "Das Bündnis"
+    },
+    {
+      "id": "ver4",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Ein Geheimnis, das A nicht mehr tragen kann.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sagt es B, und danach ist alles anders, aber nicht schlechter."
+        },
+        {
+          "text": "A sagt es niemandem, und {{ANLASS}} wird das zum Problem."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver5"
+        },
+        {
+          "to": "wid6"
+        }
+      ],
+      "subgroup": "Das Geheimnis"
+    },
+    {
+      "id": "ver5",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Der Weg führt zurück.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A muss an eine Stelle, an die A nie wieder wollte: {{ORT}}."
+        },
+        {
+          "text": "Um weiterzukommen, muss A etwas zurückgeben, das A schon verloren glaubte."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver6"
+        },
+        {
+          "to": "wid7"
+        }
+      ],
+      "subgroup": "Der Rückweg"
+    },
+    {
+      "id": "ver6",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Jemand stirbt, und es ist nicht der Gegenspieler.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Es ist D, und niemand hat es kommen sehen, auch nicht A."
+        },
+        {
+          "text": "Es ist jemand, den A nicht kannte, und das macht es schlimmer."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ver7"
+        },
+        {
+          "to": "wid7"
+        }
+      ],
+      "subgroup": "Der Tod"
+    },
+    {
+      "id": "ver7",
+      "group": "Weitere Verwicklung",
+      "tags": [],
+      "situation": "Zwei Aufträge widersprechen sich.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Der eine verlangt {{ZIEL}}, der andere, dass es bleibt, wo es ist."
+        },
+        {
+          "text": "A hat zwei Aufgaben angenommen, und beide sind morgen fällig."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wid7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid1"
+        },
+        {
+          "to": "wid7"
+        }
+      ],
+      "subgroup": "Zwei Aufträge"
+    },
+    {
+      "id": "wid1",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Der Gegenspieler macht den ersten Zug.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C schickt jemanden, und es ist nicht B, obwohl es wie B aussieht."
+        },
+        {
+          "text": "C kauft, was A braucht, und lässt es liegen, damit A es sieht."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid2"
+        },
+        {
+          "to": "gef3"
+        }
+      ],
+      "subgroup": "Der erste Zug"
+    },
+    {
+      "id": "wid2",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Ein Weg wird geschlossen.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ORT}} steht auf einmal Wache, und das schon am Abend."
+        },
+        {
+          "text": "Der Weg, den D kennt, gehört jetzt jemand anderem."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid3"
+        },
+        {
+          "to": "gef4"
+        }
+      ],
+      "subgroup": "Die Wache"
+    },
+    {
+      "id": "wid3",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Jemand ist vor A am Ziel.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Die Spuren sind frisch, und A ist nicht die erste Person hier."
+        },
+        {
+          "text": "A findet {{ZIEL}} nicht mehr, und A weiß, wer es war, und es ist nicht C."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid4"
+        },
+        {
+          "to": "gef5"
+        }
+      ],
+      "subgroup": "Zu spät"
+    },
+    {
+      "id": "wid4",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Erpressung, mit einem kleinen Fehler.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Jemand will {{DING}}, oder eine Information geht weiter."
+        },
+        {
+          "text": "Die Forderung ist so klein, dass A sie beinahe annimmt, und das ist der Plan."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid5"
+        },
+        {
+          "to": "gef6"
+        }
+      ],
+      "subgroup": "Die Erpressung"
+    },
+    {
+      "id": "wid5",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Die Gruppe bricht beinahe.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B will umkehren, und A kann es nicht widersprechen."
+        },
+        {
+          "text": "D hat gelogen, und niemand weiß mehr, wem D gehört."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid6"
+        },
+        {
+          "to": "gef7"
+        }
+      ],
+      "subgroup": "Der Bruch"
+    },
+    {
+      "id": "wid6",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Geld kauft einen Menschen.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Jemand, der bisher half, hilft jetzt nur noch gegen Rechnung."
+        },
+        {
+          "text": "B bekommt ein Angebot, und B sagt A nichts davon."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wid7"
+        },
+        {
+          "to": "gef8"
+        }
+      ],
+      "subgroup": "Der Kauf"
+    },
+    {
+      "id": "wid7",
+      "group": "Der Widerstand",
+      "tags": [],
+      "situation": "Der Gegenspieler zeigt sich.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C steht plötzlich neben A, ohne Anstrengung, und grüßt zuerst."
+        },
+        {
+          "text": "A sieht C an einer Stelle, an der C nicht sein dürfte."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "gef7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef1"
+        },
+        {
+          "to": "gef8"
+        }
+      ],
+      "subgroup": "Der Gegenspieler"
+    },
+    {
+      "id": "gef1",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Ein Sturz, der nah geht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Boden {{ORT}} gibt nach, und A hält sich an etwas fest, das nicht hält."
+        },
+        {
+          "text": "B hängt an einem Griff, der alt ist, und niemand sagt das Wort."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef2"
+        },
+        {
+          "to": "wag3"
+        }
+      ],
+      "subgroup": "Der Sturz"
+    },
+    {
+      "id": "gef2",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Die Zeit läuft gegen A.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Wenn {{ANLASS}} vorbei ist, ist der Weg zu."
+        },
+        {
+          "text": "Es bleibt eine Stunde, und D schläft, und B will essen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef3"
+        },
+        {
+          "to": "wag4"
+        }
+      ],
+      "subgroup": "Die Frist"
+    },
+    {
+      "id": "gef3",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Jemand zielt, und nicht auf den Boden.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Schuss geht nah vorbei, und A merkt erst danach, dass A die Augen zu hatte."
+        },
+        {
+          "text": "B wird getroffen, und es ist nur das Bein."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef4"
+        },
+        {
+          "to": "wag5"
+        }
+      ],
+      "subgroup": "Der Schuss"
+    },
+    {
+      "id": "gef4",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Gefahr durch Wasser, Feuer oder Dunkelheit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ORT}} wird es dunkel, und Dunkelheit ist hier kein Zustand, sondern eine Warnung."
+        },
+        {
+          "text": "Das Feuer frisst den Weg zurück, und A muss die Richtung wählen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef5"
+        },
+        {
+          "to": "wag6"
+        }
+      ],
+      "subgroup": "Dunkelheit"
+    },
+    {
+      "id": "gef5",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Eine Falle, die für jemand anderen gedacht war.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Die Falle {{ORT}} hätte D erwischt, wenn D schneller gewesen wäre."
+        },
+        {
+          "text": "A merkt es früh genug, um es zu sehen, und spät genug, um es nicht zu vermeiden."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef6"
+        },
+        {
+          "to": "wag7"
+        }
+      ],
+      "subgroup": "Die Falle"
+    },
+    {
+      "id": "gef6",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "A muss gegen die eigenen Regeln handeln.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A lässt {{DING}} liegen, um weiterzukommen, und schwört, es wiederzuholen."
+        },
+        {
+          "text": "A verrät D, um sich zu retten, und D weiß es."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef7"
+        },
+        {
+          "to": "wag7"
+        }
+      ],
+      "subgroup": "Die Regel"
+    },
+    {
+      "id": "gef7",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Ein Fehler von B.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B hat die Karte verkehrt herum gehalten, und niemand merkte es früher."
+        },
+        {
+          "text": "B hat etwas gesagt, und jetzt weiß C, wo A ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "gef8"
+        },
+        {
+          "to": "wag7"
+        }
+      ],
+      "subgroup": "Der Fehler"
+    },
+    {
+      "id": "gef8",
+      "group": "Gefahr",
+      "tags": [],
+      "situation": "Hinter A ist der Weg zu.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Weg zurück ist {{ORT}} nicht mehr da, und niemand hat es kommen sehen."
+        },
+        {
+          "text": "Zurück ist es weiter als vorwärts, und A wählt vorwärts."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "wag7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag1"
+        },
+        {
+          "to": "wag7"
+        }
+      ],
+      "subgroup": "Kein Weg zurück"
+    },
+    {
+      "id": "wag1",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Der Plan ist erlaubt, aber nicht sicher.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A macht es trotzdem, und zwar weil B nicht fragt."
+        },
+        {
+          "text": "Was jetzt kommt, ist eine Handlung ohne Probe, und A weiß es."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag2"
+        },
+        {
+          "to": "hoe3"
+        }
+      ],
+      "subgroup": "Der Plan"
+    },
+    {
+      "id": "wag2",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Eine Kletterei, eine Fahrt, ein Sprung.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Es ist einfach, solange es geht, und dann ist es nicht mehr einfach."
+        },
+        {
+          "text": "D schaut zu, und A tut es beim zweiten Mal schneller."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag3"
+        },
+        {
+          "to": "hoe4"
+        }
+      ],
+      "subgroup": "Die Kletterei"
+    },
+    {
+      "id": "wag3",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Ein Trick, der nur einmal funktioniert.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A benutzt ihn, und er funktioniert, und jetzt kennt jemand den Preis."
+        },
+        {
+          "text": "Der Trick braucht {{DING}}, und A hat so etwas nur noch einmal."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag4"
+        },
+        {
+          "to": "hoe5"
+        }
+      ],
+      "subgroup": "Der Trick"
+    },
+    {
+      "id": "wag4",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Der Gegenspieler nimmt es persönlich.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C lässt den Vorteil liegen, um A nicht entkommen zu lassen."
+        },
+        {
+          "text": "Das ist nicht mehr der Auftrag, und beide wissen es."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag5"
+        },
+        {
+          "to": "hoe6"
+        }
+      ],
+      "subgroup": "Persönlich"
+    },
+    {
+      "id": "wag5",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Ein Ort, an dem niemand bleiben darf.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A muss länger {{ORT}} bleiben, als A bleiben wollte."
+        },
+        {
+          "text": "Wer {{ORT}} zu lange ist, wird gesehen, und A kennt die Zeit."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag6"
+        },
+        {
+          "to": "hoe7"
+        }
+      ],
+      "subgroup": "Der Ort"
+    },
+    {
+      "id": "wag6",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Ein Versprechen wird eingelöst.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A gibt {{DING}} zurück, obwohl es A weiterbringen könnte."
+        },
+        {
+          "text": "A hält etwas, das A schuldet, und hält es in dem Moment, in dem es teuer ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "wag7"
+        },
+        {
+          "to": "hoe8"
+        }
+      ],
+      "subgroup": "Das Versprechen"
+    },
+    {
+      "id": "wag7",
+      "group": "Der wagende Versuch",
+      "tags": [],
+      "situation": "Ein Opfer, das niemand verlangt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A lässt {{ZIEL}} zurück, und der Weg geht trotzdem weiter."
+        },
+        {
+          "text": "A gibt auf, und B übernimmt, und genau das war der Plan."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "hoe7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hoe1"
+        },
+        {
+          "to": "hoe8"
+        }
+      ],
+      "subgroup": "Das Opfer"
+    },
+    {
+      "id": "hoe1",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Der Höhepunkt hat eine eigene Bühne.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Alles landet {{ORT}}, und alles gleichzeitig."
+        },
+        {
+          "text": "Es sind nur noch A und C, und der Rest ist Kulisse."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Die Bühne"
+    },
+    {
+      "id": "hoe2",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Der Gegenspieler ist am Ziel.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C hält {{ZIEL}} in der Hand, als hätte C es schon immer gehabt."
+        },
+        {
+          "text": "Es bleibt keine Frist, und C hat Zeit."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Am Ziel"
+    },
+    {
+      "id": "hoe3",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Das letzte Angebot.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C bietet an, was C immer hätte haben wollen: {{DING}} und ein Stillhalten."
+        },
+        {
+          "text": "C will {{ZIEL}} und dafür niemanden verletzen, und A glaubt C zum ersten Mal."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Das Angebot"
+    },
+    {
+      "id": "hoe4",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Jemand wird geopfert, und es muss nicht A sein.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A kann gehen, wenn jemand anders bleibt, und B sagt, dass A gehen soll."
+        },
+        {
+          "text": "D tritt vor, und A lässt es zu, und beide wissen, was das heißt."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Das Opfer"
+    },
+    {
+      "id": "hoe5",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Ein Aufstieg, der zurückführt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A muss nach oben, um nach unten zu kommen, und {{ORT}} ist nur ein Fluchtweg."
+        },
+        {
+          "text": "Der Weg {{ORT}} hinaus ist kürzer, aber er ist bewacht."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Der Aufstieg"
+    },
+    {
+      "id": "hoe6",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Eine Erkenntnis, die das Ziel ändert.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "A sieht {{ZIEL}} und begreift, dass es nie darum ging."
+        },
+        {
+          "text": "A versteht im letzten Moment, dass der Auftrag ein Vorwand war."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Die Erkenntnis"
+    },
+    {
+      "id": "hoe7",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Der Höhepunkt ist leise.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Es fällt kein Wort, und keiner der beiden weicht zuerst."
+        },
+        {
+          "text": "A steht still, und das ist die Handlung."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Die Stille"
+    },
+    {
+      "id": "hoe8",
+      "group": "Der Höhepunkt",
+      "tags": [],
+      "situation": "Nach dem Höhepunkt, vor dem Ende.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A hält {{DING}} und wagt nicht, es zu zeigen."
+        },
+        {
+          "text": "Alle sind noch da, und das ist mehr, als A geplant hatte."
+        }
+      ],
+      "leadUps": [],
+      "carryOns": [],
+      "subgroup": "Danach"
+    }
+  ],
+  "endings": [
+    {
+      "number": 1,
+      "text": "Der Einsatz ist eingelöst, und niemand erfährt, was er gekostet hat.",
+      "cards": [
+        "hoe1",
+        "hoe8"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "A kommt zurück, was gesucht war bleibt zurück, und B geht.",
+      "cards": [
+        "hoe1",
+        "hoe3"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "A kommt mit leeren Händen zurück und mit sich selbst im Reinen.",
+      "cards": [
+        "hoe6",
+        "hoe8"
+      ]
+    },
+    {
+      "number": 4,
+      "text": "Das Ziel war es nicht wert, und A sagt das offen.",
+      "cards": [
+        "hoe6",
+        "hoe4"
+      ]
+    },
+    {
+      "number": 5,
+      "text": "Der Gegenspieler gewinnt, und A kennt jetzt seinen Namen.",
+      "cards": [
+        "hoe2",
+        "hoe7"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "Jemand stirbt, und die Geschichte wird weitererzählt.",
+      "cards": [
+        "hoe4",
+        "hoe7"
+      ]
+    },
+    {
+      "number": 7,
+      "text": "Alles bleibt beim Alten, und das ist die Überraschung.",
+      "cards": [
+        "hoe7",
+        "hoe8"
+      ]
+    },
+    {
+      "number": 8,
+      "text": "A hat einen Feind, und der Feind hat ein Gesicht.",
+      "cards": [
+        "hoe2",
+        "hoe5"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "Ein Ort verliert seine Grenze, und A ist daran schuld.",
+      "cards": [
+        "hoe5",
+        "hoe1"
+      ]
+    },
+    {
+      "number": 10,
+      "text": "A und B gehen weiter, in die entgegengesetzte Richtung.",
+      "cards": [
+        "hoe8",
+        "hoe3"
+      ]
+    },
+    {
+      "number": 11,
+      "text": "Der Auftrag ist erfüllt, und niemand will ihn noch.",
+      "cards": [
+        "hoe3",
+        "hoe5"
+      ]
+    },
+    {
+      "number": 12,
+      "text": "A bleibt, wo A nie bleiben wollte.",
+      "cards": [
+        "hoe4",
+        "hoe6"
+      ]
+    }
+  ]
+}

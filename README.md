@@ -83,6 +83,28 @@ plan, complication, betrayal and the squeeze, and ends on a finale card. The
 tests pin that every card is reachable from the first stage, that 300 seeds all
 reach a finale, and that at least eight of the twelve endings show up.
 
+## The adventure pack
+
+`packs/adventure.json` follows the skeleton of the 1931 Action-Adventure volume:
+nine stages, and a middle stage that carries five parallel decks. Our wording is
+our own - the volume is OCR of a 1931 printing and supplies the shape, not a
+sentence.
+
+    67 cards: Der Aufbruch (7), Das Abenteuer (7), Hindernisse (8), Die bunte Tat (8),
+    Weitere Verwicklung (7), Der Widerstand (7), Gefahr (8), Der wagende Versuch (7),
+    Der Höhepunkt (8). 134 wordings, twelve endings.
+
+45 of the cards carry `{{ORT}}`, `{{ANLASS}}`, `{{DING}}` and `{{ZIEL}}`, and two
+settings ship with it:
+
+    ./plotergeist plot -data packs/adventure.json -background packs/backgrounds/adventure-wildnis.json \
+        -group "Der Aufbruch" -steps 9 -seed 21
+
+The nine stages are the volume's ladder, read from its own captions: the
+protagonist, the adventure, obstacles, the colorful action, a further
+complication, the effort to block the protagonist, jeopardy, the daring effort,
+the thrilling climax.
+
 ## The mystery pack
 
 `packs/mystery.json` is a German mystery deck: 53 cards in seven stages (Der Fund,
