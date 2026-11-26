@@ -35,6 +35,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   third-party notice). Keep its links a single graph: every card reachable from
   the first stage, every non-finale card with a way forward, or a chain dies
   before its ending.
+- `packs/names/*.json` are naming styles (`plotgen-names/1`): a `style` header in
+  prose, a `mode` (full or given), and parts (prefix, stem, ending, or a fixed
+  list). `plotergeist name` draws from them; `plot -cast -names PATH` names the
+  figures. A part that is both prefix and ending is refused - it builds "Bergberg".
 - Every deck carries a `cast`: one archetype list per character symbol plus trait
   columns, drawn per figure and without repetition inside a column. `-cast` prints
   the figures. Traits are printed as labelled lines on purpose - a sentence built

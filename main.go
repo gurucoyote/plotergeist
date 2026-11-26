@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"plotergeist/internal/names"
 	"plotergeist/internal/plotto"
 )
 
@@ -32,6 +33,8 @@ func main() {
 		err = runShow(os.Args[2:])
 	case "plot":
 		err = runPlot(os.Args[2:])
+	case "name":
+		err = runName(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 	default:
@@ -51,6 +54,13 @@ func usage() {
   plotergeist validate           check a corpus for shape errors
   plotergeist show <id>          one conflict with all permutations
   plotergeist plot [flags]       draw a plot
+  plotergeist name [flags]       draw person names from a style
+
+name flags:
+  -names PATH    name file (default packs/names/kurz.json)
+  -n N           how many names (default 8)
+  -seed N        fixed seed for repeatable names
+  -list          only print the header and what the file can build
 
 plot flags:
   -group NAME    starting group (default "Love and Courtship")
@@ -61,6 +71,7 @@ plot flags:
   -transform     apply the character operations (ch A to A-2, tr A & B) along the chain
   -clues N       draw N clue cards from a deck that has a clue layer
   -cast          print the figures, one archetype plus traits per role
+  -names PATH    name file that names the figures (needs -cast)
   -cross         accept a background written for another genre
   -data PATH     corpus file (default data/plotto.json)
 `)
@@ -218,6 +229,37 @@ func linkTargets(links []plotto.Link) string {
 	return strings.Join(parts, " ")
 }
 
+func runName(args []string) error {
+	fs := flag.NewFlagSet("name", flag.ExitOnError)
+	path := fs.String("names", "packs/names/kurz.json", "name file")
+	n := fs.Int("n", 8, "how many names")
+	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "random seed")
+	list := fs.Bool("list", false, "only print the header and the counts")
+	fs.Parse(args)
+	if *n < 0 {
+		return fmt.Errorf("-n cannot be negative")
+	}
+	pack, err := names.Load(*path)
+	if err != nil {
+		return err
+	}
+	counts := pack.Combinations()
+	if *list {
+		fmt.Printf("%s (%s, mode %s)\n", pack.Name, *path, pack.Mode)
+		fmt.Printf("style: %s\n", pack.Style)
+		fmt.Printf("combinations: %d full, %d given, %d family\n",
+			counts["full"], counts["given"], counts["family"])
+		return nil
+	}
+	rng := rand.New(rand.NewPCG(*seed, *seed^0x2545f4914f6cdd1d))
+	fmt.Printf("names from %q (%d of %d combinations, seed %d)\n\n", pack.Name, *n, counts["full"], *seed)
+	for i, name := range pack.DrawMany(rng, *n) {
+		fmt.Printf("%2d. %s\n", i+1, name)
+	}
+	fmt.Printf("\nstyle: %s\n", pack.Style)
+	return nil
+}
+
 func runPlot(args []string) error {
 	fs := flag.NewFlagSet("plot", flag.ExitOnError)
 	data := dataFlag(fs)
@@ -231,6 +273,7 @@ func runPlot(args []string) error {
 	background := fs.String("background", "", "background file that fills the pack's {{TOKENS}}")
 	clues := fs.Int("clues", 0, "draw N clue cards (decks with a clue layer only)")
 	cast := fs.Bool("cast", false, "print the figures the deck's cast draws")
+	nameFile := fs.String("names", "", "name file that gives the figures their names")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -333,14 +376,29 @@ func runPlot(args []string) error {
 	} else {
 		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
 	}
+	var drawn []string
+	if *nameFile != "" {
+		pack, err := names.Load(*nameFile)
+		if err != nil {
+			return err
+		}
+		if !*cast {
+			return fmt.Errorf("-names gives the figures their names, so it needs -cast")
+		}
+		drawn = pack.DrawMany(rand.New(rand.NewPCG(*seed, *seed^0x4f1bbcdc3b4c3b21)), len(db.Cast.Archetypes))
+	}
 	if figures := plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3))); len(figures) > 0 && *cast {
 		fmt.Printf("\ncast (%d figures):\n", len(figures))
-		for _, f := range figures {
+		for i, f := range figures {
 			role := f.Role
 			if role == "" {
 				role = "figure"
 			}
-			fmt.Printf("  %s - %s: %s\n", f.Symbol, role, f.Archetype)
+			if i < len(drawn) {
+				fmt.Printf("  %s - %s: %s, %s\n", f.Symbol, role, drawn[i], f.Archetype)
+			} else {
+				fmt.Printf("  %s - %s: %s\n", f.Symbol, role, f.Archetype)
+			}
 			for _, t := range f.Traits {
 				fmt.Printf("    %s: %s\n", t.Label, t.Value)
 			}

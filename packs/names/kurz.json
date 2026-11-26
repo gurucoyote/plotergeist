@@ -1,0 +1,32 @@
+{
+  "format": "plotgen-names/1",
+  "name": "Kurz und prägnant",
+  "mode": "full",
+  "style": "Kurze Namen mit einem harten Schluss. Keine Bestandteile, sondern fertige Listen: einsilbige Vornamen und Nachnamen, die man am Telefon nicht buchstabieren muss. Gut für moderne Settings, für Krimi und für jede Runde, in der Namen schnell fallen sollen.",
+  "given": {
+    "fixed": [
+      "Kai",
+      "Nils",
+      "Ida",
+      "Mira",
+      "Ruf",
+      "Oda",
+      "Jori",
+      "Ben",
+      "Tove",
+      "Siv"
+    ]
+  },
+  "family": {
+    "fixed": [
+      "Wiek",
+      "Falk",
+      "Rost",
+      "Belz",
+      "Kürs",
+      "Halm",
+      "Deit",
+      "Stolp"
+    ]
+  }
+}

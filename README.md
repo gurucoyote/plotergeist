@@ -83,6 +83,32 @@ plan, complication, betrayal and the squeeze, and ends on a finale card. The
 tests pin that every card is reachable from the first stage, that 300 seeds all
 reach a finale, and that at least eight of the twelve endings show up.
 
+### Names
+
+Names are built from parts, and the file that holds the parts carries a header
+saying what the names should sound like:
+
+    $ ./plotergeist name -names packs/names/nordisch.json -n 6 -seed 5
+    1. Asborg Steinvik
+    2. Birstein Lundsen
+    3. Asveig Lundvik
+    ...
+    style: Lange Vornamen mit hartem Klang ...
+
+Three styles ship: `nordisch` (components, 1920 names), `kurz` (finished short
+names), `vornamen` (first names only). `-list` prints a style's header and its
+combinations. The format, including why a part may not be both prefix and ending,
+is in docs/name-format.md.
+
+With `-cast -names PATH` the figures of a plot get their names:
+
+    $ ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 3 -seed 8 \
+        -cast -names packs/names/nordisch.json
+    cast (5 figures):
+      A - die planende Person: Ulfrik Lundvik, die ruhige Planerin mit dem Notizbuch
+        Eigenschaft: ist freundlich, bis es teuer wird
+    ...
+
 ### Figures
 
 Every deck carries a cast: an archetype list per letter plus trait columns

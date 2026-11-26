@@ -1,0 +1,50 @@
+{
+  "format": "plotgen-names/1",
+  "name": "Nordisch klingend",
+  "mode": "full",
+  "style": "Lange Vornamen mit hartem Klang: Anlaut und Stammsilbe werden zusammengesetzt, deshalb klingen die Namen nach Saga und nicht nach Telefonbuch. Nachnamen entstehen aus einem Landschaftswort und der Endung sen oder vik. Gut für Küsten, Berge und alles, was nach Norden zeigt.",
+  "given": {
+    "prefix": [
+      "Sig",
+      "Hal",
+      "Thor",
+      "Ket",
+      "Bir",
+      "Rag",
+      "Sve",
+      "Ing",
+      "Ulf",
+      "As",
+      "Gunn",
+      "Hild"
+    ],
+    "stem": [
+      "vald",
+      "grim",
+      "hild",
+      "mund",
+      "rik",
+      "vard",
+      "veig",
+      "stein",
+      "frid",
+      "borg"
+    ]
+  },
+  "family": {
+    "prefix": [
+      "Berg",
+      "Fjord",
+      "Holm",
+      "Lund",
+      "Sund",
+      "Stein",
+      "Norr",
+      "Dal"
+    ],
+    "ending": [
+      "sen",
+      "vik"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format": "plotgen-names/1",
+  "name": "Nur Vornamen",
+  "mode": "given",
+  "style": "Nur Vornamen, gemischt und heutig. Gedacht fuer Settings, in denen Nachnamen nichts sagen, etwa fuer eine Kleinstadt, in der alle nur den Vornamen benutzen, oder fuer Figuren, deren Herkunft offenbleiben soll.",
+  "given": {
+    "fixed": [
+      "Alina",
+      "Jonas",
+      "Lea",
+      "Milan",
+      "Sina",
+      "Emil",
+      "Nora",
+      "Timo",
+      "Elif",
+      "Mats",
+      "Rojin",
+      "Anton",
+      "Frieda",
+      "Kenan",
+      "Jule",
+      "Oskar"
+    ]
+  },
+  "family": {}
+}
