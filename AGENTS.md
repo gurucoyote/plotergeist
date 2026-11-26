@@ -49,8 +49,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   Plotto export reports exactly one, the 3633 typo of 1928 - that is expected, a
   pack has to report none.
 - Rules (weights, forbidden transitions, per-genre constraints) are NOT part of
-  the format yet. Do not invent them ad hoc; bookcraft's project profiles and
-  colliope's knowledge-base formats are the models to consult.
+  the format yet. Do not invent them ad hoc; bookcraft's project profiles
+  (project.txt plus config.yaml) are the model to consult. colliope's `.kb` files
+  are deprecated and must never be used as a model - colliope itself moved to
+  SQLite with FTS5 and JSONL schemas.
 
 ## Design
 

@@ -67,7 +67,8 @@ does not exist. That is a typo of 1928, kept as it stands.
 
 - Rules that decide which card may follow which. Today the links decide, and the
   draw is uniform over the links of a card. Weights, forbidden transitions,
-  per-genre constraints and turn libraries are a later layer; bookcraft's
-  project profiles and colliope's knowledge-base formats are the models to look
-  at when it is built.
+  per-genre constraints and turn libraries are a later layer; bookcraft's project
+  profiles are the model to look at when it is built.
+- Note for that later layer: colliope's `.kb` files are deprecated and must not be
+  used as a model. colliope moved to SQLite with FTS5 and JSONL schemas.
 - Tags are carried but unused. They are the hook for that layer.
