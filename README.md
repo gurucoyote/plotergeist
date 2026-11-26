@@ -58,6 +58,7 @@ garykac/plotto's `plotto.txt`. The underlying text is public domain (Cook, 1928)
 
 ## Licence
 
+- The code of this repository: MIT, Copyright (c) 2026 Guru Coyote. See LICENSE.
 - The text (Cook, 1928) is public domain: 1928 works entered the U.S. public
   domain on 1 January 2024, and the author died in 1933.
 - `data/plotto.json` comes from miguelur83/plotto-builder and is MIT licensed.

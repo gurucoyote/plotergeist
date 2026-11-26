@@ -85,6 +85,8 @@ it honest:
 
 ## Licence
 
+- The code is MIT, Copyright (c) 2026 Guru Coyote (LICENSE). New files carry the
+  same terms, no per-file header needed.
 - The corpus text is public domain (Cook 1928; U.S. term ran out on 1 January
   2024, the author died in 1933).
 - `data/plotto.json` is MIT licensed, from miguelur83/plotto-builder.
