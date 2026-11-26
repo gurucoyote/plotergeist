@@ -170,6 +170,16 @@ func UsedTokens(db *DB) []string {
 	for _, n := range db.CClauseNumbers() {
 		collectTokens(db.CClause(n), seen)
 	}
+	// The clue layer may use the same placeholders, so a background has to fill
+	// them as well - otherwise a clue shows {{ORT}} at the table.
+	for _, c := range db.Clues {
+		collectTokens(c.Text, seen)
+	}
+	for _, s := range db.Suspects {
+		for _, st := range s.Statements {
+			collectTokens(st, seen)
+		}
+	}
 	out := make([]string, 0, len(seen))
 	for name := range seen {
 		out = append(out, name)

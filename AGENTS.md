@@ -44,7 +44,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   nineteen of its cards, so the same job can be planned in a city or a small town.
 - `packs/mystery.json` is a German mystery deck, 53 cards, twelve endings, seven
   stages from Der Fund to Auflösung, with `{{ORT}}`, `{{ANLASS}}`, `{{DING}}`,
-  `{{FUND}}` on 28 cards and two settings (`mystery-*`).
+  `{{FUND}}` on 28 cards and two settings (`mystery-*`). It also carries the clue
+  layer: 21 clues (hard counts two, soft one) and three suspects with three
+  statements each. `-clues N` draws N clues and guarantees that every suspect is
+  touched; the tool prints the theory arithmetic and never decides the case.
 - `packs/romance.json` is a modern romance deck, 52 cards, twelve endings, figures
   named only A/B/C/D and no gendered word anywhere (a test walks every card and
   ending). Its setting lives in `packs/backgrounds/*.json`: cards carry

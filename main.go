@@ -59,6 +59,7 @@ plot flags:
   -clean         drop the annotations like "(130 ch A to A-2)" from the text
   -neutral       rewrite he/she and roles into they/them
   -transform     apply the character operations (ch A to A-2, tr A & B) along the chain
+  -clues N       draw N clue cards from a deck that has a clue layer
   -data PATH     corpus file (default data/plotto.json)
 `)
 }
@@ -223,6 +224,7 @@ func runPlot(args []string) error {
 	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
 	applyTransform := fs.Bool("transform", false, "apply Plotto's character operations along the chain")
 	background := fs.String("background", "", "background file that fills the pack's {{TOKENS}}")
+	clues := fs.Int("clues", 0, "draw N clue cards (decks with a clue layer only)")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -318,6 +320,41 @@ func runPlot(args []string) error {
 		fmt.Printf("end of the chain: this %s has no follow-up in the corpus.\n", item)
 	} else {
 		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
+	}
+	if *clues < 0 {
+		return fmt.Errorf("-clues cannot be negative")
+	}
+	if *clues > 0 && len(db.Clues) == 0 {
+		return fmt.Errorf("this corpus has no clue layer, so -clues would draw nothing")
+	}
+	if *clues > 0 {
+		// The clues come from their own source, like the background, so the same
+		// seed gives the same case.
+		clueRand := rand.New(rand.NewPCG(*seed, *seed^0x2545f4914f6cdd1d))
+		drawn := plotto.DrawClues(db, clueRand, *clues)
+		fmt.Printf("\nclues (%d of %d, laid open):\n", len(drawn), len(db.Clues))
+		hard, soft := 0, 0
+		for _, c := range drawn {
+			if c.Weight == "hard" {
+				hard++
+			} else {
+				soft++
+			}
+			fmt.Printf("  [%s %d] %s -> %s: %s\n", c.Weight, c.Value(), c.ID,
+				strings.Join(c.PointsTo, ", "), resolve(c.Text))
+			if c.Stage != "" {
+				fmt.Printf("           stage: %s\n", c.Stage)
+			}
+		}
+		fmt.Printf("\nsuspects:\n")
+		for _, s := range db.Suspects {
+			fmt.Printf("  %s - %s\n", s.Symbol, s.Name)
+			for _, st := range s.Statements {
+				fmt.Printf("    - %s\n", resolve(st))
+			}
+		}
+		fmt.Printf("\nthe theory: %d hard x2 + %d soft x1 = %d. Roll 2d10 and stay at or below %d\n",
+			hard, soft, plotto.TheoryValue(drawn), plotto.TheoryValue(drawn))
 	}
 	return nil
 }

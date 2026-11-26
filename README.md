@@ -100,6 +100,26 @@ suspicion, the detail that does not fit, and a resolution. The tests pin reachab
 that every seed arrives at a resolution card, and that the settings never change the
 beats.
 
+### Clues and suspects
+
+The mystery deck carries a clue layer: 21 clues and three suspects, laid open on
+the table. Nothing in the file says who did it - the table tells the theory at the
+end and rolls for it, loose Brindlewood Bay.
+
+    ./plotergeist plot -data packs/mystery.json -background packs/backgrounds/mystery-kleinstadt.json \
+        -group "Der Fund" -steps 7 -seed 12 -clues 6
+
+    clues (6 of 21, laid open):
+      [hard 2] clue19 -> E: E hat beim Neujahrsempfang der Gemeinde einen Anruf gemacht, ...
+      [soft 1] clue12 -> D: D hat gelogen, aber über etwas, das nichts mit dem Fall zu tun hat.
+      ...
+
+    the theory: 3 hard x2 + 3 soft x1 = 9. Roll 2d10 and stay at or below 9
+
+Hard clues count two, soft ones one, and every clue draw touches each suspect at
+least once. The roll happens at the table by design; the tool only does the
+arithmetic. The rules for writing clues are in docs/pack-format.md.
+
 ## The romance pack and the background layer
 
 `packs/romance.json` is a modern romance deck of 52 cards and twelve endings. It

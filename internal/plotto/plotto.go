@@ -16,6 +16,10 @@ type DB struct {
 	Masterplot       Masterplot        `json:"masterplot"`
 	CharacterSymbols []CharacterSymbol `json:"characterSymbols"`
 	Conflicts        []Conflict        `json:"conflicts"`
+	// Clues and Suspects belong to the mystery layer. A deck without them is
+	// simply a deck, so both stay optional.
+	Clues    []Clue    `json:"clues"`
+	Suspects []Suspect `json:"suspects"`
 
 	byID        map[string]*Conflict
 	byGroup     map[string][]*Conflict

@@ -18,6 +18,8 @@ type payload struct {
 	Conflicts  []Conflict
 	Masterplot Masterplot
 	Symbols    []CharacterSymbol
+	Clues      []Clue
+	Suspects   []Suspect
 }
 
 // loader reads one file format. Adding a format means adding a loader, not
@@ -67,6 +69,8 @@ func load(raw []byte, path string) (*DB, error) {
 			Masterplot:       p.Masterplot,
 			CharacterSymbols: p.Symbols,
 			Conflicts:        p.Conflicts,
+			Clues:            p.Clues,
+			Suspects:         p.Suspects,
 		}
 		db.build()
 		return db, nil
@@ -163,6 +167,8 @@ type Pack struct {
 	Symbols  []CharacterSymbol `json:"symbols"`
 	Cards    []Card            `json:"cards"`
 	Endings  []EndCard         `json:"endings"`
+	Clues    []Clue            `json:"clues"`
+	Suspects []Suspect         `json:"suspects"`
 }
 
 func decodeCards(raw []byte) (payload, error) {
@@ -170,7 +176,8 @@ func decodeCards(raw []byte) (payload, error) {
 	if err := json.Unmarshal(raw, &p); err != nil {
 		return payload{}, err
 	}
-	out := payload{Symbols: p.Symbols, Language: p.Language, Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
+	out := payload{Symbols: p.Symbols, Language: p.Language, Clues: p.Clues, Suspects: p.Suspects,
+		Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
 	index := map[string][]string{}
 	for _, e := range p.Endings {
 		out.Masterplot.CClauses = append(out.Masterplot.CClauses, Clause{Number: e.Number, Text: e.Text})

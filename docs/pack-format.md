@@ -130,6 +130,51 @@ How the layer behaves:
 - A placeholder no background defines stays visible as {{X}}, and `validate` reports
   it. Nothing is silently blanked.
 
+## The clue layer
+
+A deck may carry a case on top of its cards: clues that are laid open on the table
+and the people one may accuse. The idea is loose Brindlewood Bay: the clues belong
+to nobody in advance and gain meaning only when the table tells its theory, so
+nothing in the file says who did it.
+
+    "suspects": [
+      {"symbol": "C", "name": "die Person, die als erste am Fund war",
+       "statements": ["C war zur Tatzeit {{ORT}}, und C sagt das selbst, bevor jemand fragt.",
+                      "C kennt das Haus besser als jede andere Person hier."]}
+    ],
+    "clues": [
+      {"id": "clue1", "text": "C beschreibt die Stelle {{ORT}} genauer als jemand, der nur einmal dort war.",
+       "weight": "hard", "pointsTo": ["C"], "stage": "Der Fund"}
+    ]
+
+Rules the loader and `validate` enforce:
+
+- `weight` is `hard` or `soft`. A hard trace cannot be explained away and counts
+  two for a theory, a soft one supports several readings and counts one.
+- `pointsTo` has to name declared suspects. A clue that points nowhere is a dead
+  card; a clue that points at an undeclared symbol is a typo that would surface as
+  a missing suspect at the table.
+- Every suspect needs at least two statements and at least two clues pointing
+  there. Otherwise the person can hardly be accused, let alone contradicted.
+- No clue may name the guilty party ("war es", "ist schuldig"). A test walks the
+  deck for those phrases.
+- Clue texts and statements may use the deck's placeholders; a background has to
+  fill them like the cards.
+
+Drawing:
+
+    ./plotergeist plot -data packs/mystery.json -background packs/backgrounds/mystery-kleinstadt.json \
+        -group "Der Fund" -steps 9 -seed 5 -clues 6
+
+- The clue draw has its own source, so the same seed gives the same case, and a
+  different number of clues does not shift the plot.
+- `-clues N` takes N distinct clues, and swaps until every suspect is touched at
+  least once, as long as N allows it.
+- The output ends with the arithmetic the table needs: hard clues times two plus
+  soft clues, and that sum is the number to roll 2d10 against or below. Rolling at
+  the table, not in the tool, is on purpose: the theory is told by the players.
+- A deck without a clue layer refuses `-clues` instead of drawing nothing.
+
 ## What is not in the format yet
 
 - Rules that decide which card may follow which. Today the links decide, and the
@@ -139,3 +184,5 @@ How the layer behaves:
 - Note for that later layer: colliope's `.kb` files are deprecated and must not be
   used as a model. colliope moved to SQLite with FTS5 and JSONL schemas.
 - Tags are carried but unused. They are the hook for that layer.
+- No clue is tied to a card, only to a stage, and nothing checks that the drawn
+  clues fit the beats actually drawn. The table connects them.

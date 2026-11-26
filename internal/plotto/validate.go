@@ -90,6 +90,7 @@ func Validate(db *DB) []Problem {
 			}
 		}
 	}
+	problems = append(problems, CheckClues(db)...)
 	return problems
 }
 

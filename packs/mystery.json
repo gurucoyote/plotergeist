@@ -1829,5 +1829,225 @@
         "auf3"
       ]
     }
+  ],
+  "suspects": [
+    {
+      "symbol": "C",
+      "name": "die Person, die als erste am Fund war",
+      "statements": [
+        "C war zur Tatzeit {{ORT}}, und C sagt das selbst, bevor jemand fragt.",
+        "C hat {{DING}} zuletzt gesehen, als das noch an seinem Platz lag.",
+        "C kennt das Haus besser als jede andere Person hier."
+      ]
+    },
+    {
+      "symbol": "D",
+      "name": "die Person, die geschwiegen hat",
+      "statements": [
+        "D hat {{ANLASS}} nichts gehört und nichts gesehen.",
+        "D war bis Mitternacht {{ORT}}, dann zu Hause.",
+        "D sagt, mit C seit Wochen nicht gesprochen zu haben."
+      ]
+    },
+    {
+      "symbol": "E",
+      "name": "die vorgesetzte Stelle",
+      "statements": [
+        "E wurde vor der Rettung verständigt.",
+        "E will den Fall bis morgen abgeschlossen sehen.",
+        "E sagt, {{DING}} nie gesehen zu haben."
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue1",
+      "weight": "hard",
+      "stage": "Der Fund",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C beschreibt die Stelle {{ORT}} genauer als jemand, der nur einmal dort war."
+    },
+    {
+      "id": "clue2",
+      "weight": "soft",
+      "stage": "Der Fund",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C kennt {{DING}} und nennt dabei einen Namen, der nie gefallen ist."
+    },
+    {
+      "id": "clue3",
+      "weight": "hard",
+      "stage": "Die Zeugen",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C war zur Tatzeit {{ORT}}, und die Aussage kam ohne Frage."
+    },
+    {
+      "id": "clue4",
+      "weight": "soft",
+      "stage": "Die Zeugen",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C erzählt die Geschichte so oft, dass sie glatt wird."
+    },
+    {
+      "id": "clue5",
+      "weight": "soft",
+      "stage": "Verdacht",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C hat einen Grund, den niemand nennen will, und der nichts mit Geld zu tun hat."
+    },
+    {
+      "id": "clue6",
+      "weight": "hard",
+      "stage": "Spuren",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "Auf dem Boden {{ORT}} liegen Spuren in den Schuhen von C, aber nur an einer Sohle."
+    },
+    {
+      "id": "clue7",
+      "weight": "soft",
+      "stage": "Spuren",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C hilft beim Suchen mehr als nötig."
+    },
+    {
+      "id": "clue8",
+      "weight": "hard",
+      "stage": "Die Tat",
+      "pointsTo": [
+        "C"
+      ],
+      "text": "C hat {{ANLASS}} das Haus verlassen und ist zurückgekommen, und niemand hat es notiert."
+    },
+    {
+      "id": "clue9",
+      "weight": "hard",
+      "stage": "Der Fund",
+      "pointsTo": [
+        "D"
+      ],
+      "text": "D hat {{ANLASS}} nichts gesehen, sagt aber, wie das Licht stand."
+    },
+    {
+      "id": "clue10",
+      "weight": "soft",
+      "stage": "Die Zeugen",
+      "pointsTo": [
+        "D"
+      ],
+      "text": "D schweigt über eine Stunde, die sich später als wichtig erweist."
+    },
+    {
+      "id": "clue11",
+      "weight": "hard",
+      "stage": "Spuren",
+      "pointsTo": [
+        "D"
+      ],
+      "text": "Der Staub {{ORT}} ist so aufgewirbelt, wie es nur ein Weg von der Tür aus tut, und D stand dort."
+    },
+    {
+      "id": "clue12",
+      "weight": "soft",
+      "stage": "Der Haken",
+      "pointsTo": [
+        "D"
+      ],
+      "text": "D hat gelogen, aber über etwas, das nichts mit dem Fall zu tun hat."
+    },
+    {
+      "id": "clue13",
+      "weight": "soft",
+      "stage": "Spuren",
+      "pointsTo": [
+        "D"
+      ],
+      "text": "D erkennt {{DING}} sofort und behauptet, das habe nie dort gelegen."
+    },
+    {
+      "id": "clue14",
+      "weight": "hard",
+      "stage": "Die Tat",
+      "pointsTo": [
+        "D"
+      ],
+      "text": "D ist {{ANLASS}} zweimal an derselben Stelle vorbeigegangen."
+    },
+    {
+      "id": "clue15",
+      "weight": "hard",
+      "stage": "Der Fund",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "E wurde vor der Rettung verständigt, und das steht im Protokoll."
+    },
+    {
+      "id": "clue16",
+      "weight": "soft",
+      "stage": "Verdacht",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "E will einen Namen, und zwar heute, und nennt selbst einen."
+    },
+    {
+      "id": "clue17",
+      "weight": "hard",
+      "stage": "Spuren",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "Der Eintrag {{ORT}} wurde nachträglich geändert, und die Handschrift ist von E."
+    },
+    {
+      "id": "clue18",
+      "weight": "soft",
+      "stage": "Verdacht",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "E kennt {{DING}} und fragt nicht, woher."
+    },
+    {
+      "id": "clue19",
+      "weight": "hard",
+      "stage": "Die Tat",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "E hat {{ANLASS}} einen Anruf gemacht, den niemand erklären kann."
+    },
+    {
+      "id": "clue20",
+      "weight": "soft",
+      "stage": "Der Haken",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "E sagt, nichts von dem Fund zu wissen, und beschreibt {{FUND}} dann genau."
+    },
+    {
+      "id": "clue21",
+      "weight": "soft",
+      "stage": "Der Fund",
+      "pointsTo": [
+        "E"
+      ],
+      "text": "E schickt jemand anderen zum Fundort, bevor jemand sonst dort war."
+    }
   ]
 }
