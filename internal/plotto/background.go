@@ -168,6 +168,21 @@ func collectTokens(s string, into map[string]bool) {
 	}
 }
 
+// CheckBackground says whether a background has anything to do for a corpus and
+// whether it can fill every placeholder. A corpus that asks for nothing makes the
+// background a silent no-op, which is an error, not a success.
+func CheckBackground(db *DB, bg *Background) error {
+	used := UsedTokens(db)
+	if len(used) == 0 {
+		return fmt.Errorf("this corpus asks for no placeholder, so a background would change nothing")
+	}
+	missing, _ := ValidateBackground(db, bg)
+	if len(missing) > 0 {
+		return fmt.Errorf("background cannot fill: %s", strings.Join(missing, ", "))
+	}
+	return nil
+}
+
 // ValidateBackground reports the placeholders a corpus uses that the background
 // cannot fill, plus the tokens the background offers that no card asks for.
 func ValidateBackground(db *DB, bg *Background) (missing, unused []string) {

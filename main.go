@@ -132,6 +132,9 @@ func runValidate(args []string) error {
 		if err != nil {
 			return err
 		}
+		if err := plotto.CheckBackground(db, bg); err != nil {
+			return err
+		}
 		missing, unused := plotto.ValidateBackground(db, bg)
 		fmt.Printf("background %q: %d tokens\n", bg.Name, len(bg.Tokens))
 		for _, name := range missing {
@@ -242,8 +245,8 @@ func runPlot(args []string) error {
 		if err != nil {
 			return err
 		}
-		if missing, _ := plotto.ValidateBackground(db, bg); len(missing) > 0 {
-			return fmt.Errorf("background %s cannot fill: %s", *background, strings.Join(missing, ", "))
+		if err := plotto.CheckBackground(db, bg); err != nil {
+			return fmt.Errorf("background %s: %w", *background, err)
 		}
 		// The background draws from its own source, so the same seed gives the
 		// same plot whatever setting it is played in.

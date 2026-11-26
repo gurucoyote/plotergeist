@@ -266,6 +266,21 @@ func TestBackgroundsFillTheDeck(t *testing.T) {
 	}
 }
 
+func TestBackgroundNeedsAPlaceholderInTheDeck(t *testing.T) {
+	bg, err := LoadBackground("../../packs/backgrounds/kleinstadt.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	romance := loadPackFile(t, "../../packs/romance.json")
+	if err := CheckBackground(romance, bg); err != nil {
+		t.Errorf("the romance deck has to accept the background: %v", err)
+	}
+	heist := loadPackFile(t, "../../packs/heist.json")
+	if err := CheckBackground(heist, bg); err == nil {
+		t.Error("the heist deck asks for no placeholder, so a background has to be refused")
+	}
+}
+
 func TestResolverKeepsOneValuePerToken(t *testing.T) {
 	bg, err := LoadBackground("../../packs/backgrounds/kleinstadt.json")
 	if err != nil {
