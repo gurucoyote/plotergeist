@@ -19,6 +19,9 @@ type DB struct {
 	Conflicts        []Conflict        `json:"conflicts"`
 	// Clues and Suspects belong to the mystery layer. A deck without them is
 	// simply a deck, so both stay optional.
+	// Cast is the figure layer: archetypes per letter and the trait columns that
+	// make two figures of the same archetype different people.
+	Cast     *Cast     `json:"cast"`
 	Clues    []Clue    `json:"clues"`
 	Suspects []Suspect `json:"suspects"`
 

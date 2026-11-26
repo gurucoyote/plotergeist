@@ -91,6 +91,7 @@ func Validate(db *DB) []Problem {
 		}
 	}
 	problems = append(problems, CheckClues(db)...)
+	problems = append(problems, CheckCast(db)...)
 	return problems
 }
 

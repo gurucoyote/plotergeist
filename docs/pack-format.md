@@ -136,6 +136,51 @@ How the layer behaves:
 - A placeholder no background defines stays visible as {{X}}, and `validate` reports
   it. Nothing is silently blanked.
 
+## The cast layer
+
+A deck can turn its letters into people. The idea comes from DiversePerspectives:
+several independent lists, one value from each, and the combination is a figure
+nobody wrote down. Two figures rarely collide, because every list multiplies the
+others.
+
+    "cast": {
+      "traits": [
+        {"label": "Schwäche", "values": ["kann nicht nein sagen, wenn jemand bittet",
+                                        "will immer das letzte Wort"]},
+        {"label": "Zug", "values": ["trägt immer denselben Ring",
+                                   "zählt beim Warten die Fliesen"]}
+      ],
+      "archetypes": [
+        {"symbol": "A", "values": ["die ruhige Planerin mit dem Notizbuch",
+                                   "der Kopf, der nie mitschreibt"]}
+      ]
+    }
+
+What we took from that system and what we left:
+
+- Taken: one value per list per figure, lists independent of each other, and the
+  idea that a figure is a dossier rather than a role. Archetypes come on top and are
+  bound to the letter the cards use.
+- Left: the sentence assembly. DiversePerspectives writes "I am extremely curious."
+  In German a list value has to be declined to fit an invented frame, and that
+  breaks the moment a value grows a relative clause. The traits therefore stay
+  labelled lines: "Schwäche: ...", read out at the table as they are.
+- Changed: a column is drawn without repetition across the figures. With five
+  figures and five weaknesses, two of them sharing one reads like a copying error.
+  Archetypes are still drawn per figure, since each letter has its own list.
+
+Rules the loader and `validate` enforce:
+
+- Every symbol of the deck needs an archetype list, and every archetype list needs
+  a symbol the deck knows. A figure without an archetype is the letter this layer
+  is meant to replace.
+- Every trait list needs a label, at least two values and no empty ones.
+- The cast is part of the pack file. `-cast` prints it:
+
+      ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 4 -seed 8 -cast
+
+- A deck without a cast refuses `-cast` instead of printing nothing.
+
 ## The clue layer
 
 A deck may carry a case on top of its cards: clues that are laid open on the table

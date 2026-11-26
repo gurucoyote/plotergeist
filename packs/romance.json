@@ -6,21 +6,99 @@
   "symbols": [
     {
       "symbol": "A",
-      "description": "the first person"
+      "description": "die erste Person"
     },
     {
       "symbol": "B",
-      "description": "the second person"
+      "description": "die zweite Person"
     },
     {
       "symbol": "C",
-      "description": "a third person"
+      "description": "eine dritte Person"
     },
     {
       "symbol": "D",
-      "description": "someone from the past"
+      "description": "eine Person aus der Vergangenheit"
     }
   ],
+  "cast": {
+    "traits": [
+      {
+        "label": "Eigenschaft",
+        "values": [
+          "merkt sich kleine Dinge",
+          "sagt Wichtiges später, aber richtig",
+          "ist früh wach und abends genervt",
+          "lacht an unpassenden Stellen",
+          "kann nicht zuhören, ohne zu unterbrechen"
+        ]
+      },
+      {
+        "label": "Haltung",
+        "values": [
+          "hält Zusagen, auch die kleinen",
+          "will geliebt werden, ohne gelobt zu werden",
+          "glaubt an zweite Versuche",
+          "fürchtet den ersten Schritt und geht trotzdem los",
+          "hält Distanz für eine Form von Höflichkeit"
+        ]
+      },
+      {
+        "label": "Schwäche",
+        "values": [
+          "schiebt Wichtiges auf",
+          "wird laut, wenn es verletzt ist",
+          "bleibt zu lange",
+          "will alles erklären",
+          "kann nicht um Hilfe bitten"
+        ]
+      },
+      {
+        "label": "Zug",
+        "values": [
+          "trägt eine Zeitschrift im Rucksack",
+          "hat einen Klingelton, der nie klingelt",
+          "geht immer denselben Weg",
+          "nennt keine Daten",
+          "schickt Nachrichten nur nach Mitternacht"
+        ]
+      }
+    ],
+    "archetypes": [
+      {
+        "symbol": "A",
+        "values": [
+          "die Person, die bleibt und es nicht sagt",
+          "die Person, die gerade erst zurückgekommen ist",
+          "die Person, die niemandem mehr etwas schuldet"
+        ]
+      },
+      {
+        "symbol": "B",
+        "values": [
+          "die zweite Person mit einer alten Zusage",
+          "die Person, die weiß, was es kostet, und es trotzdem will",
+          "die Person, die zuerst an die Arbeit denkt"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "die dritte Person, die alles richtig macht",
+          "die dritte Person, die zuerst Bescheid weiß",
+          "die dritte Person, die nichts will und deshalb ein Gespräch ist"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "die Person von früher, die nichts vorhat",
+          "die Person von früher, die noch alles weiß",
+          "die Person von früher, die einen Satz nie gesagt hat"
+        ]
+      }
+    ]
+  },
   "cards": [
     {
       "id": "be1",

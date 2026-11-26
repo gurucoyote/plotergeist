@@ -19,6 +19,7 @@ type payload struct {
 	Conflicts  []Conflict
 	Masterplot Masterplot
 	Symbols    []CharacterSymbol
+	Cast       *Cast
 	Clues      []Clue
 	Suspects   []Suspect
 }
@@ -71,6 +72,7 @@ func load(raw []byte, path string) (*DB, error) {
 			Masterplot:       p.Masterplot,
 			CharacterSymbols: p.Symbols,
 			Conflicts:        p.Conflicts,
+			Cast:             p.Cast,
 			Clues:            p.Clues,
 			Suspects:         p.Suspects,
 		}
@@ -170,6 +172,7 @@ type Pack struct {
 	Symbols  []CharacterSymbol `json:"symbols"`
 	Cards    []Card            `json:"cards"`
 	Endings  []EndCard         `json:"endings"`
+	Cast     *Cast             `json:"cast"`
 	Clues    []Clue            `json:"clues"`
 	Suspects []Suspect         `json:"suspects"`
 }
@@ -179,7 +182,8 @@ func decodeCards(raw []byte) (payload, error) {
 	if err := json.Unmarshal(raw, &p); err != nil {
 		return payload{}, err
 	}
-	out := payload{Symbols: p.Symbols, Language: p.Language, Genre: p.Genre, Clues: p.Clues, Suspects: p.Suspects,
+	out := payload{Symbols: p.Symbols, Language: p.Language, Genre: p.Genre, Cast: p.Cast,
+		Clues: p.Clues, Suspects: p.Suspects,
 		Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
 	index := map[string][]string{}
 	for _, e := range p.Endings {

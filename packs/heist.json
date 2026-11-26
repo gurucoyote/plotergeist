@@ -6,25 +6,111 @@
   "symbols": [
     {
       "symbol": "A",
-      "description": "the planner"
+      "description": "die planende Person"
     },
     {
       "symbol": "B",
-      "description": "the specialist"
+      "description": "die spezialisierte Person"
     },
     {
       "symbol": "C",
-      "description": "the client"
+      "description": "die auftraggebende Person"
     },
     {
       "symbol": "D",
-      "description": "the rival"
+      "description": "die Konkurrenz"
     },
     {
       "symbol": "E",
-      "description": "the investigator"
+      "description": "die ermittelnde Person"
     }
   ],
+  "cast": {
+    "traits": [
+      {
+        "label": "Eigenschaft",
+        "values": [
+          "redet leise, wenn es wichtig wird",
+          "rechnet immer mit dem schlechtesten Fall",
+          "merkt sich Gesichter, keine Namen",
+          "trinkt zu viel Kaffee und gibt es nicht zu",
+          "ist freundlich, bis es teuer wird"
+        ]
+      },
+      {
+        "label": "Haltung",
+        "values": [
+          "hält Absprachen für heilig",
+          "nimmt Geld persönlich",
+          "glaubt, dass Regeln für andere gelten",
+          "will einmal im Leben bewundert werden",
+          "misstraut allen, die zu schnell ja sagen"
+        ]
+      },
+      {
+        "label": "Schwäche",
+        "values": [
+          "kann nicht nein sagen, wenn jemand bittet",
+          "verliert die Nerven, wenn es still wird",
+          "will immer das letzte Wort",
+          "hat Angst vor engen Räumen",
+          "kann nicht zugeben, dass etwas schiefging"
+        ]
+      },
+      {
+        "label": "Zug",
+        "values": [
+          "trägt immer denselben Ring",
+          "sieht schlecht und sagt es niemandem",
+          "raucht nur, wenn es ernst wird",
+          "zählt beim Warten die Fliesen",
+          "sagt bei jedem Abschied dasselbe Wort"
+        ]
+      }
+    ],
+    "archetypes": [
+      {
+        "symbol": "A",
+        "values": [
+          "die ruhige Planerin mit dem Notizbuch",
+          "der Kopf, der nie mitschreibt",
+          "die Person, die zuerst fragt und zuletzt entscheidet"
+        ]
+      },
+      {
+        "symbol": "B",
+        "values": [
+          "der Spezialist mit dem eigenen Werkzeugkoffer",
+          "die Person, die etwas nur einmal erklärt",
+          "der Praktiker, der erst probiert und dann glaubt"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "der Auftraggeber, der nie selbst kommt",
+          "die Auftraggeberin mit dem guten Ruf",
+          "der Mann im Hintergrund, der immer erreichbar ist"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "die Person mit denselben Kontakten",
+          "der Rivale, der schneller ist und es zeigt",
+          "die Person, die zuerst da war"
+        ]
+      },
+      {
+        "symbol": "E",
+        "values": [
+          "die Ermittlung, die keine Akten mehr hat",
+          "der Ermittler, der zuhört und nichts notiert",
+          "die Person, die den Fall längst gelöst hat"
+        ]
+      }
+    ]
+  },
   "cards": [
     {
       "id": "job1",

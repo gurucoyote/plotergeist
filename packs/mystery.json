@@ -25,6 +25,92 @@
       "description": "die vorgesetzte Stelle"
     }
   ],
+  "cast": {
+    "traits": [
+      {
+        "label": "Eigenschaft",
+        "values": [
+          "merkt sich, wer zuerst ging",
+          "fragt nach, bis es weh tut",
+          "liest Papiere zweimal",
+          "lässt Fragen offen stehen",
+          "kennt jede Abkürzung im Ort"
+        ]
+      },
+      {
+        "label": "Haltung",
+        "values": [
+          "will die Wahrheit, nicht eine Lösung",
+          "hält Schweigen für eine Aussage",
+          "glaubt an Zufälle",
+          "traut niemandem, der zu freundlich ist",
+          "gibt zu, wenn es falsch lag"
+        ]
+      },
+      {
+        "label": "Schwäche",
+        "values": [
+          "kann nicht aufhören",
+          "wird persönlich, sobald Kinder im Spiel sind",
+          "steht nachts auf und prüft alles noch einmal",
+          "will gefallen",
+          "verliert das Gefühl für Zeit"
+        ]
+      },
+      {
+        "label": "Zug",
+        "values": [
+          "stellt sich nie selbst vor",
+          "trägt ein Notizbuch mit fehlenden Seiten",
+          "fragt dieselbe Frage dreimal",
+          "kennt die Regeln des Hauses",
+          "schweigt, wenn die Wahrheit zu nah kommt"
+        ]
+      }
+    ],
+    "archetypes": [
+      {
+        "symbol": "A",
+        "values": [
+          "die ermittelnde Person mit dem schlechten Ruf",
+          "der Beamte, der eigentlich schon weg ist",
+          "die Person, die es nur nebenbei macht"
+        ]
+      },
+      {
+        "symbol": "B",
+        "values": [
+          "die zweite Person, die zuhört und mitrechnet",
+          "der Kollege, der die Akten kennt",
+          "die Person, die aus dem Ort kommt und ihn nie verließ"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "die verdächtigte Person, die zu viel erklärt",
+          "der Nachbar, den alle mögen",
+          "die Person mit einem Grund, den niemand nennen will"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "die zeugende Person, die nichts gesehen haben will",
+          "der Hausmeister, der alles sieht",
+          "die Person, die die erste Geschichte erzählt hat"
+        ]
+      },
+      {
+        "symbol": "E",
+        "values": [
+          "die vorgesetzte Stelle mit einer Frist",
+          "der Vorgesetzte, der es für einen Unfall hält",
+          "die Person vom Kreis, die nur einmal vorbeikommt"
+        ]
+      }
+    ]
+  },
   "cards": [
     {
       "id": "fund1",

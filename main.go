@@ -60,6 +60,7 @@ plot flags:
   -neutral       rewrite he/she and roles into they/them
   -transform     apply the character operations (ch A to A-2, tr A & B) along the chain
   -clues N       draw N clue cards from a deck that has a clue layer
+  -cast          print the figures, one archetype plus traits per role
   -cross         accept a background written for another genre
   -data PATH     corpus file (default data/plotto.json)
 `)
@@ -229,6 +230,7 @@ func runPlot(args []string) error {
 	cross := fs.Bool("cross", false, "use a background written for another genre")
 	background := fs.String("background", "", "background file that fills the pack's {{TOKENS}}")
 	clues := fs.Int("clues", 0, "draw N clue cards (decks with a clue layer only)")
+	cast := fs.Bool("cast", false, "print the figures the deck's cast draws")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -330,6 +332,22 @@ func runPlot(args []string) error {
 		fmt.Printf("end of the chain: this %s has no follow-up in the corpus.\n", item)
 	} else {
 		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
+	}
+	if figures := plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3))); len(figures) > 0 && *cast {
+		fmt.Printf("\ncast (%d figures):\n", len(figures))
+		for _, f := range figures {
+			role := f.Role
+			if role == "" {
+				role = "figure"
+			}
+			fmt.Printf("  %s - %s: %s\n", f.Symbol, role, f.Archetype)
+			for _, t := range f.Traits {
+				fmt.Printf("    %s: %s\n", t.Label, t.Value)
+			}
+		}
+	}
+	if *cast && db.Cast == nil {
+		return fmt.Errorf("this deck carries no cast, so -cast would draw nothing")
 	}
 	if *clues > 0 {
 		// The clues come from their own source, like the background, so the same

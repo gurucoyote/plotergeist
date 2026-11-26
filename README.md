@@ -83,6 +83,26 @@ plan, complication, betrayal and the squeeze, and ends on a finale card. The
 tests pin that every card is reachable from the first stage, that 300 seeds all
 reach a finale, and that at least eight of the twelve endings show up.
 
+### Figures
+
+Every deck carries a cast: an archetype list per letter plus trait columns
+(weakness, bearing, tell). One value per column per figure, drawn without
+repetition inside a column, so five figures are five people:
+
+    $ ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 4 -seed 8 -cast
+    cast (5 figures):
+      A - die planende Person: die ruhige Planerin mit dem Notizbuch
+        Eigenschaft: ist freundlich, bis es teuer wird
+        Haltung: glaubt, dass Regeln für andere gelten
+        Schwäche: hat Angst vor engen Räumen
+        Zug: raucht nur, wenn es ernst wird
+      ...
+
+The layer comes from DiversePerspectives: independent lists, one value each, and
+the combination is a stranger than any single list. What it does not do is build
+sentences out of the values - German declension would break - so the traits stay
+labelled lines. The rules are in docs/pack-format.md.
+
 ### Which setting fits which deck
 
 Four decks, eight settings, and every setting belongs to one genre. `plotergeist

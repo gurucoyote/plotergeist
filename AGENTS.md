@@ -35,6 +35,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   third-party notice). Keep its links a single graph: every card reachable from
   the first stage, every non-finale card with a way forward, or a chain dies
   before its ending.
+- Every deck carries a `cast`: one archetype list per character symbol plus trait
+  columns, drawn per figure and without repetition inside a column. `-cast` prints
+  the figures. Traits are printed as labelled lines on purpose - a sentence built
+  from list values breaks on German declension.
 - Every deck and every background declares a `genre` (`heist`, `romance`,
   `mystery`, `adventure`); a mismatch is refused and `-cross` overrides it. The
   guard matters because heist and adventure ask for identical placeholders.

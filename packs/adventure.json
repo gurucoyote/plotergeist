@@ -14,13 +14,91 @@
     },
     {
       "symbol": "C",
-      "description": "der Gegenspieler"
+      "description": "die gegnerische Seite"
     },
     {
       "symbol": "D",
       "description": "die ortskundige Person"
     }
   ],
+  "cast": {
+    "traits": [
+      {
+        "label": "Eigenschaft",
+        "values": [
+          "packt, bevor es nachdenkt",
+          "rechnet mit dem Weg, nicht mit dem Wetter",
+          "redet mit Tieren",
+          "kann nicht stillsitzen",
+          "trägt zu viel mit sich herum"
+        ]
+      },
+      {
+        "label": "Haltung",
+        "values": [
+          "hält ein Versprechen auch dann",
+          "glaubt an Glück und nennt es Können",
+          "will niemandem etwas schuldig bleiben",
+          "hasst es, um Hilfe zu bitten",
+          "nimmt jede Abkürzung, auch die falsche"
+        ]
+      },
+      {
+        "label": "Schwäche",
+        "values": [
+          "kann nicht schwimmen und sagt es nicht",
+          "verliert die Orientierung, sobald es dunkel wird",
+          "nimmt Dinge persönlich",
+          "wird unvorsichtig, wenn es eilig ist",
+          "gibt zu früh auf und kommt zurück"
+        ]
+      },
+      {
+        "label": "Zug",
+        "values": [
+          "hat immer eine Karte dabei",
+          "pfeift bei Gefahr",
+          "trägt eine Narbe, die niemand erklären kann",
+          "zählt Schritte",
+          "spricht mit Fremden wie mit alten Freunden"
+        ]
+      }
+    ],
+    "archetypes": [
+      {
+        "symbol": "A",
+        "values": [
+          "die Person, die eigentlich nicht hier sein wollte",
+          "der Kopf, der zu Fuß geht",
+          "die Neugierige, die alles anfassen muss"
+        ]
+      },
+      {
+        "symbol": "B",
+        "values": [
+          "die Begleitung mit dem besseren Kartenmaterial",
+          "der Freund, der schon zweimal abgesagt hat",
+          "die Person, die mitgeht, weil niemand sonst mitgeht"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "der Gegenspieler, der es besser weiß",
+          "die Person, die dasselbe will und mehr zahlt",
+          "der alte Rivale mit einem neuen Vorsprung"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "die Person aus dem Dorf, die alles weiß",
+          "der Führer, der nichts erklärt",
+          "die Nachbarin, die zuerst von der Sache erzählt hat"
+        ]
+      }
+    ]
+  },
   "cards": [
     {
       "id": "auf1",
