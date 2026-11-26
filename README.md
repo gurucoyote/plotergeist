@@ -24,6 +24,12 @@ validate -data file.json` checks a corpus before you build on it.
     ./plotergeist validate
     ./plotergeist plot -data testdata/heist-pack.json -group Setup -steps 4 -seed 1
 
+Every corpus states its language: `"language": "de"` or `"en"` in a pack, and the
+Plotto export reads as English. The tool is otherwise language-neutral, but its two
+English-only instruments refuse to run on another language: `-neutral` (the pronoun
+and verb lists are English) and `-clean` (it strips Plotto's annotations and would
+take a bracketed year with them).
+
 `plot` flags:
 
 - `-group NAME` starting group: "Love and Courtship", "Married Life" or "Enterprise".

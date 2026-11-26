@@ -226,6 +226,15 @@ func runPlot(args []string) error {
 	if err != nil {
 		return err
 	}
+	// The neutral pass and Plotto's annotation cleaning are English-only
+	// instruments; on a corpus in another language they would either do nothing
+	// (measured on the German decks) or damage the text. Say so instead.
+	if *neutral && db.Language != "en" {
+		return fmt.Errorf("-neutral applies to an English corpus only; this one is %q", db.Language)
+	}
+	if *clean && db.IsPack() {
+		return fmt.Errorf("-clean removes Plotto's annotations; a pack has none (and a year in brackets would go with them)")
+	}
 	rnd := rand.New(rand.NewPCG(*seed, *seed^0x9e3779b97f4a7c15))
 	var resolve func(string) string
 	if *background != "" {

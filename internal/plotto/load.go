@@ -14,6 +14,7 @@ import (
 // never learns which book a corpus came from.
 type payload struct {
 	Meta       Meta
+	Language   string
 	Conflicts  []Conflict
 	Masterplot Masterplot
 	Symbols    []CharacterSymbol
@@ -56,8 +57,13 @@ func load(raw []byte, path string) (*DB, error) {
 		if p.Meta.Source == "" {
 			p.Meta.Source = l.format
 		}
+		lang := p.Language
+		if lang == "" && l.format == "plotto-json" {
+			lang = "en"
+		}
 		db := &DB{
 			Meta:             p.Meta,
+			Language:         lang,
 			Masterplot:       p.Masterplot,
 			CharacterSymbols: p.Symbols,
 			Conflicts:        p.Conflicts,
@@ -151,11 +157,12 @@ type EndCard struct {
 
 // Pack is the file shape of the general format.
 type Pack struct {
-	Format  string            `json:"format"`
-	Name    string            `json:"name"`
-	Symbols []CharacterSymbol `json:"symbols"`
-	Cards   []Card            `json:"cards"`
-	Endings []EndCard         `json:"endings"`
+	Format   string            `json:"format"`
+	Name     string            `json:"name"`
+	Language string            `json:"language"`
+	Symbols  []CharacterSymbol `json:"symbols"`
+	Cards    []Card            `json:"cards"`
+	Endings  []EndCard         `json:"endings"`
 }
 
 func decodeCards(raw []byte) (payload, error) {
@@ -163,7 +170,7 @@ func decodeCards(raw []byte) (payload, error) {
 	if err := json.Unmarshal(raw, &p); err != nil {
 		return payload{}, err
 	}
-	out := payload{Symbols: p.Symbols, Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
+	out := payload{Symbols: p.Symbols, Language: p.Language, Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
 	index := map[string][]string{}
 	for _, e := range p.Endings {
 		out.Masterplot.CClauses = append(out.Masterplot.CClauses, Clause{Number: e.Number, Text: e.Text})

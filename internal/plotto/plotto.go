@@ -12,6 +12,7 @@ import (
 // links that chain conflicts into a plot.
 type DB struct {
 	Meta             Meta              `json:"meta"`
+	Language         string            `json:"-"`
 	Masterplot       Masterplot        `json:"masterplot"`
 	CharacterSymbols []CharacterSymbol `json:"characterSymbols"`
 	Conflicts        []Conflict        `json:"conflicts"`

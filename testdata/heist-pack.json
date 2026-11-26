@@ -1,6 +1,7 @@
 {
   "format": "plotgen-cards/1",
   "name": "Test Heist Pack",
+  "language": "en",
   "symbols": [
     {"symbol": "A", "description": "the planner", "gender": "n", "relationOf": null},
     {"symbol": "B", "description": "the safecracker", "gender": "n", "relationOf": null},

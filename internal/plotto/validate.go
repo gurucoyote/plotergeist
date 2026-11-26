@@ -69,6 +69,14 @@ func Validate(db *DB) []Problem {
 		}
 	}
 
+	switch db.Language {
+	case "de", "en":
+	case "":
+		add(Problem{"corpus", "no language filed (de or en)"})
+	default:
+		add(Problem{"corpus", fmt.Sprintf("language %q is neither de nor en", db.Language)})
+	}
+
 	if len(db.CClauseNumbers()) == 0 {
 		add(Problem{"endings", "no ending defined, so every chain falls back"})
 	}
@@ -90,6 +98,7 @@ func (db *DB) Summary() string {
 	groups := db.Groups()
 	var b strings.Builder
 	fmt.Fprintf(&b, "format: %s\n", db.Meta.Source)
+	fmt.Fprintf(&b, "language: %s\n", db.Language)
 	fmt.Fprintf(&b, "items: %d in %d groups\n", len(db.Conflicts), len(groups))
 	variants := 0
 	for _, c := range db.Conflicts {

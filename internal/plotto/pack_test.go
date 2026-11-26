@@ -2,6 +2,7 @@ package plotto
 
 import (
 	"math/rand/v2"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -42,6 +43,44 @@ func TestPacksAreClean(t *testing.T) {
 				t.Errorf("only %d cards, too few for a session", len(db.Conflicts))
 			}
 		})
+	}
+}
+
+func TestPacksDeclareTheirLanguage(t *testing.T) {
+	for _, pc := range packCases {
+		t.Run(pc.name, func(t *testing.T) {
+			db := loadPackFile(t, pc.file)
+			if db.Language != "de" {
+				t.Errorf("language: got %q, want de", db.Language)
+			}
+		})
+	}
+	if db := loadReal(t); db.Language != "en" {
+		t.Errorf("the Plotto export has to read as English, got %q", db.Language)
+	}
+}
+
+func TestValidateReportsAMissingLanguage(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "no-language.json")
+	pack := `{"format":"plotgen-cards/1","cards":[
+	  {"id":"x","group":"G","situation":"s","variants":[{"text":"t"}]}
+	],"endings":[{"number":1,"text":"end","cards":["x"]}]}`
+	if err := os.WriteFile(path, []byte(pack), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	db, err := Load(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, p := range Validate(db) {
+		if strings.Contains(p.String(), "no language filed") {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("validate has to name the missing language, got %v", Validate(db))
 	}
 }
 

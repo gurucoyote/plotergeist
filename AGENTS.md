@@ -39,6 +39,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   named only A/B/C/D and no gendered word anywhere (a test walks every card and
   ending). Its setting lives in `packs/backgrounds/*.json`: cards carry
   `{{ORT}}`, `{{ANLASS}}`, `{{DING}}`, `{{PFLICHT}}`, and `-background` fills them.
+- Every pack files `"language": "de"` or `"en"`; the Plotto export is English. The
+  loader defaults nothing for packs on purpose, so `validate` catches a missing one.
+- `-neutral` and `-clean` are English-only: `plot` refuses them on a non-English
+  corpus (`-neutral` would be a silent no-op, `-clean` would eat a bracketed year).
 - A background supplies the case; the layer never declines German. One grammatical
   role per token: ORT is a "where" phrase with its preposition, ANLASS a
   "wann/wobei" phrase, DING an accusative object, PFLICHT a nominative noun phrase.

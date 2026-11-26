@@ -52,6 +52,19 @@ The loader picks the format by content, so `-data file.json` works for both.
 - `situation` is the line printed above the wording - the general case, in
   Plotto the numbered b-clause.
 
+## Language
+
+Every pack names its language:
+
+    "language": "de"
+
+`de` or `en`, nothing else. The Plotto export counts as English without the field.
+The field is not decoration: with a corpus that is not English, `plot` refuses
+`-neutral` and `-clean` instead of running an English-only instrument over German
+text. `-neutral` would do nothing (measured: identical output) and `-clean` would
+delete anything bracketed that starts with a digit, a year for instance. `validate`
+reports a missing or unknown language.
+
 ## Rules for a pack
 
 - Every id appears once.
