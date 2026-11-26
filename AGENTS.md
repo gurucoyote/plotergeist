@@ -35,6 +35,13 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   third-party notice). Keep its links a single graph: every card reachable from
   the first stage, every non-finale card with a way forward, or a chain dies
   before its ending.
+- `packs/backgrounds/` holds the settings, named after the deck they fit: `heist-*`
+  and `romance-*.json`. A background is a row of scenes: every token list has the
+  same length, value i of each token belongs to scene i, and one scene is drawn per
+  plot. Offering tokens the deck does not use is allowed and only noted; a
+  background for a deck that asks for no placeholder is an error.
+- `packs/heist.json` carries `{{ORT}}`, `{{ANLASS}}`, `{{ZIEL}}`, `{{DING}}` on
+  nineteen of its cards, so the same job can be planned in a city or a small town.
 - `packs/romance.json` is a modern romance deck, 52 cards, twelve endings, figures
   named only A/B/C/D and no gendered word anywhere (a test walks every card and
   ending). Its setting lives in `packs/backgrounds/*.json`: cards carry

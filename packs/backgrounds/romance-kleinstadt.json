@@ -1,6 +1,6 @@
 {
   "format": "plotgen-background/1",
-  "name": "Kleinstadt",
+  "name": "Romance Kleinstadt",
   "tokens": {
     "ORT": [
       "am Bahnhof mit dem einen Bahnsteig",
@@ -10,22 +10,25 @@
       "in der Werkstatt mit dem Tor, das immer offen steht"
     ],
     "ANLASS": [
-      "beim Dorffest",
       "bei einer Rückkehr nach zehn Jahren",
+      "beim Dorffest",
       "beim Neujahrsempfang der Gemeinde",
-      "bei einem Begräbnis, bei dem halb Ort dabei ist"
+      "bei einem Begräbnis, bei dem halb Ort dabei ist",
+      "beim Fischtag am See"
     ],
     "DING": [
       "einen Brief, der nie abgeschickt wurde",
-      "einen Schlüssel zum Bootshaus",
       "ein Foto von 1998",
-      "eine Kette, die seit Jahren niemand vermisst hat"
+      "einen Schlüssel zum Bootshaus",
+      "eine Kette, die seit Jahren niemand vermisst hat",
+      "einen Kuchen in einer Dose, die niemandem gehört"
     ],
     "PFLICHT": [
       "ein Haus, das verkauft werden soll",
       "eine Zusage an C",
       "eine Kündigung, die seit Monaten in der Schublade liegt",
-      "ein Kredit, der auf den Namen von B läuft"
+      "ein Kredit, der auf den Namen von B läuft",
+      "ein Garten, den niemand mehr bestellt"
     ]
   }
 }

@@ -38,10 +38,10 @@
       ],
       "variants": [
         {
-          "text": "C lässt über einen Anwalt anfragen. A soll einen Tresor öffnen, ohne zu erfahren, was darin liegt."
+          "text": "C lässt über einen Anwalt anfragen. A soll {{ZIEL}} holen, ohne zu erfahren, was damit passiert."
         },
         {
-          "text": "C schickt nur eine Nummer und einen Termin. A ruft zurück, und die Stimme am anderen Ende kennt A beim Namen."
+          "text": "C schickt nur eine Nummer und einen Termin für {{ANLASS}}. A ruft zurück, und die Stimme am anderen Ende kennt A beim Namen."
         }
       ],
       "subgroup": "Die Anfrage",
@@ -76,7 +76,7 @@
           "text": "Der Betrag ist doppelt so hoch wie üblich. A fragt nicht, warum, aber B fragt."
         },
         {
-          "text": "C zahlt die Hälfte im Voraus in bar. A nimmt das Geld und legt es nicht auf die Bank."
+          "text": "C zahlt die Hälfte im Voraus in bar, und B soll das Geld {{ORT}} abholen, ohne zu wissen, von wem es kommt."
         }
       ],
       "subgroup": "Die Anfrage",
@@ -107,10 +107,10 @@
       ],
       "variants": [
         {
-          "text": "Es geht um ein Depot, in das nur der Dienstboteneingang führt, und der ist nachts zu."
+          "text": "A soll {{ZIEL}} holen, und der einzige Zugang ist {{ANLASS}} zu."
         },
         {
-          "text": "Das Ziel ist die Privatwohnung eines Richters, und A war dort schon einmal als Gast."
+          "text": "A war schon einmal {{ORT}}, als Gast. Das macht die Sache nicht leichter."
         }
       ],
       "subgroup": "Das Ziel",
@@ -139,10 +139,10 @@
       ],
       "variants": [
         {
-          "text": "Dieselbe Halle, dasselbe Ziel, zwei Tote beim letzten Versuch."
+          "text": "Derselbe Weg zu {{ZIEL}}, zwei Tote beim letzten Versuch."
         },
         {
-          "text": "C erwähnt den letzten Versuch nicht. A kennt die Akte aus der Zeitung."
+          "text": "C erwähnt den letzten Versuch nicht. A kennt das Protokoll, und darin steht ein Name, den A kennt."
         }
       ],
       "subgroup": "Das Ziel",
@@ -174,10 +174,10 @@
       ],
       "variants": [
         {
-          "text": "Ein Anruf fragt A, ob A schon von dem Tresor gehört hat. Es ist nicht C."
+          "text": "Ein Anruf fragt A, ob A schon von {{ZIEL}} gehört hat. Es ist nicht C."
         },
         {
-          "text": "Ein Wagen steht zwei Abende hintereinander vor dem Haus, und der Motor läuft."
+          "text": "Ein Wagen steht zwei Abende hintereinander {{ORT}}, und der Motor läuft."
         }
       ],
       "subgroup": "Der Verdacht",
@@ -208,10 +208,10 @@
       ],
       "variants": [
         {
-          "text": "Der Tresor wird in neun Tagen geleert, und danach ist die Sache nichts mehr wert."
+          "text": "{{ZIEL}} ist in neun Tagen weg, und danach ist der Auftrag nichts mehr wert."
         },
         {
-          "text": "Am Montag beginnt eine Sanierung. Danach kommt niemand mehr in das Gebäude."
+          "text": "{{ANLASS}} beginnt eine Sanierung, und danach kommt niemand mehr {{ORT}}."
         }
       ],
       "subgroup": "Der Termin",
@@ -245,7 +245,7 @@
       ],
       "variants": [
         {
-          "text": "B öffnet Tresore mit dem Ohr, nicht mit dem Bohrer. Es dauert zwei Wochen, bis B zusagt."
+          "text": "B öffnet Schlösser mit dem Ohr, nicht mit dem Bohrer. Es dauert zwei Wochen, bis B zusagt."
         },
         {
           "text": "B ist Schlosser und arbeitet nur an Sonntagen, weil B unter der Woche eine Stelle hat."
@@ -282,7 +282,7 @@
           "text": "Zwei von ihnen sitzen, einer arbeitet jetzt für eine Versicherung. A ruft trotzdem an."
         },
         {
-          "text": "A trifft B in einer Bar, in der sie sich früher nie getroffen haben, und keiner sagt, warum."
+          "text": "A trifft B {{ORT}}, und keiner sagt, warum sie sich früher nie dort getroffen haben."
         }
       ],
       "subgroup": "Alte Schulden",
@@ -452,7 +452,7 @@
       ],
       "variants": [
         {
-          "text": "B fragt nach dem Inhalt des Tresors, obwohl der Plan das nicht vorsieht."
+          "text": "B will wissen, was {{ZIEL}} so wertvoll macht, obwohl der Plan das nicht vorsieht."
         },
         {
           "text": "D durchsucht nachts die Tasche von A und legt alles genau so zurück."
@@ -489,10 +489,10 @@
       ],
       "variants": [
         {
-          "text": "Die Hintertür ist verriegelt. Der Weg führt über das Nachbargebäude und ein gemeinsames Dach."
+          "text": "Der Hintereingang ist verriegelt. Der Weg führt über das Nachbargebäude und ein gemeinsames Dach."
         },
         {
-          "text": "Der Lieferanteneingang ist bewacht, aber der Müllabwurf ist es nicht."
+          "text": "A findet {{ORT}} keinen Weg, der im Plan steht."
         }
       ],
       "subgroup": "Zugang",
@@ -523,7 +523,7 @@
       ],
       "variants": [
         {
-          "text": "Ein Dienstschlüssel kostet mehr als der ganze Anteil von B."
+          "text": "Für {{DING}} zahlt A mehr, als Bs ganzer Anteil hergibt."
         },
         {
           "text": "Der Kopierer der Verwaltung ist zwei Jahre alt und lässt sich umgehen, wenn man weiß wie."
@@ -557,10 +557,10 @@
       ],
       "variants": [
         {
-          "text": "Die Schicht endet um zwei, nicht um vier. Es bleiben vierzig Minuten."
+          "text": "Die Schicht endet {{ANLASS}}, nicht um vier. Es bleiben vierzig Minuten."
         },
         {
-          "text": "Der Nachtwächter geht jede halbe Stunde seinen Rundgang, mit Taschenlampe."
+          "text": "Der Nachtwächter geht jede halbe Stunde seinen Rundgang, mit Taschenlampe, und {{ORT}} kennt B jede Ecke."
         }
       ],
       "subgroup": "Zeitfenster",
@@ -591,7 +591,7 @@
       ],
       "variants": [
         {
-          "text": "Über der Tür zum Archiv hängt eine Kamera, die nach dem letzten Umbau dazukam."
+          "text": "An der Decke hängt eine Kamera, die nach dem letzten Umbau dazukam."
         },
         {
           "text": "Der Bildschirm in der Pförtnerloge zeigt vier Räume, und einer davon ist neu."
@@ -663,7 +663,7 @@
           "text": "B bucht ein Zimmer unter einem Namen, der keinem von ihnen gehört."
         },
         {
-          "text": "A bestellt einen Handwerker für dieselbe Stunde, damit jemand klingelt."
+          "text": "A bestellt einen Handwerker für dieselbe Stunde, damit jemand {{ORT}} klingelt."
         }
       ],
       "subgroup": "Deckung",
@@ -728,7 +728,7 @@
       ],
       "variants": [
         {
-          "text": "Der Wagen muss um zwei vor dem Tor stehen, der Zeuge ist aber bis halb drei da."
+          "text": "Der Wagen muss um zwei vor dem Eingang stehen, der Zeuge ist aber bis halb drei da."
         },
         {
           "text": "Wer den Strom abstellt, kann nicht am Funk bleiben, und der Funk ist der einzige Weg."
@@ -762,7 +762,7 @@
       ],
       "variants": [
         {
-          "text": "Eine Frau im ersten Stock beobachtet, wie D zwei Kisten ins Treppenhaus trägt, und grüßt zu freundlich."
+          "text": "Jemand im ersten Stock beobachtet, wie D zwei Kisten ins Treppenhaus trägt, und grüßt zu freundlich."
         },
         {
           "text": "Ein Fenster gegenüber ist die ganze Nacht hell, und der Vorhang bewegt sich nicht."
@@ -796,7 +796,7 @@
       ],
       "variants": [
         {
-          "text": "Der Tresor schluckt den Code dreimal, dann sperrt die Elektronik für zwanzig Minuten."
+          "text": "Der Code stimmt nicht, dreimal, und dann sperrt die Elektronik für zwanzig Minuten."
         },
         {
           "text": "Der Code stimmt. Das Schloss ist seit Montag getauscht, und niemand hat es gesagt."
@@ -830,7 +830,7 @@
       ],
       "variants": [
         {
-          "text": "Der Fahrer der Geldtransporte steht schon um ein Uhr am Tor und raucht."
+          "text": "Der Fahrer der Geldtransporte steht schon {{ANLASS}} am Tor und raucht."
         },
         {
           "text": "Der Wachmann hat die Schicht getauscht und kennt B nicht."
@@ -864,10 +864,10 @@
       ],
       "variants": [
         {
-          "text": "Der Tresor ist leer bis auf einen Umschlag, und auf dem Umschlag steht der Name von C."
+          "text": "A findet {{ZIEL}} nicht, nur einen Umschlag, und auf dem Umschlag steht der Name von C."
         },
         {
-          "text": "Es liegen keine Akten darin, sondern Bargeld, und mehr, als der Auftrag nennt."
+          "text": "Es liegt keine Akte darin, sondern Bargeld, und mehr, als der Auftrag nennt."
         }
       ],
       "subgroup": "Der Inhalt",
@@ -933,7 +933,7 @@
       ],
       "variants": [
         {
-          "text": "Im Archiv brennt Licht, obwohl der Strom abgestellt sein sollte."
+          "text": "A sieht Licht {{ORT}}, obwohl der Strom abgestellt sein sollte."
         },
         {
           "text": "Auf dem Boden liegen Werkzeuge, die nicht von B sind, und sie sind noch warm."
@@ -967,7 +967,7 @@
       ],
       "variants": [
         {
-          "text": "Der Wachmann spricht über Funk, und A versteht nur den Namen des Ziels."
+          "text": "Der Wachmann spricht über Funk, und A versteht nur ein Wort."
         },
         {
           "text": "In der Loge liegt eine Liste mit vier Namen, und drei davon kennt die Crew."
@@ -1073,7 +1073,7 @@
           "text": "Der Plan zeigt zwei Türen im Flur. Es ist eine, und sie schließt nach innen."
         },
         {
-          "text": "Die Karte ist von 1998. Das Gebäude hat seitdem zwei Anbauten."
+          "text": "Die Karte ist von 1998, und {{ORT}} gibt es zwei Anbauten, die darauf fehlen."
         }
       ],
       "subgroup": "Planfehler",
@@ -1205,7 +1205,7 @@
       ],
       "variants": [
         {
-          "text": "C will nicht den Inhalt, sondern dass jemand beobachtet wird, während er geholt wird."
+          "text": "C will nicht {{ZIEL}}, sondern will, dass jemand beobachtet wird."
         },
         {
           "text": "Der Auftrag ist ein Test, und A ist der Gegenstand des Tests."
@@ -1334,7 +1334,7 @@
       ],
       "variants": [
         {
-          "text": "E ist der Auftraggeber. Der Tresor ist E wichtig, und der Weg dorthin war ein Köder."
+          "text": "E ist der Auftraggeber. E will {{ZIEL}}, und der Weg dorthin war ein Köder."
         },
         {
           "text": "C hat den Auftrag zweimal vergeben, an A und an D, am selben Abend."
@@ -1428,7 +1428,7 @@
       ],
       "variants": [
         {
-          "text": "B kann das Schloss fertig öffnen oder das Geld aus dem Nebenraum nehmen, nicht beides."
+          "text": "B kann das Schloss fertig öffnen oder {{ZIEL}} liegen lassen, und beides geht nicht."
         },
         {
           "text": "A kann den Wagen holen oder bei B bleiben, und beides bedeutet Verlust."
@@ -1494,7 +1494,7 @@
           "text": "Das Tor hat sich geschlossen, als der Laster durchfuhr."
         },
         {
-          "text": "Die Hintertür ist von außen verkeilt, und wer sie verkeilt hat, war schneller als der Plan."
+          "text": "Der Hinterausgang ist von außen verkeilt, und wer ihn verkeilt hat, war schneller als der Plan."
         }
       ],
       "subgroup": "Eingeschlossen",
@@ -1678,7 +1678,7 @@
       ],
       "variants": [
         {
-          "text": "Der Markt ist voll, und der Wagen steht auf der anderen Seite."
+          "text": "Die Straße ist voll, und der Wagen steht auf der anderen Seite."
         },
         {
           "text": "Die Straße ist gesperrt, und vierzig Menschen stehen im Weg."

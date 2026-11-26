@@ -16,11 +16,16 @@ type packCase struct {
 	start string
 	last  string
 	steps int
+	// backgrounds is the glob of the settings this deck can be played in. The
+	// prefix says which deck a background belongs to.
+	backgrounds string
 }
 
 var packCases = []packCase{
-	{name: "heist", file: "../../packs/heist.json", start: "Der Auftrag", last: "Finale", steps: 8},
-	{name: "romance", file: "../../packs/romance.json", start: "Begegnung", last: "Ende", steps: 8},
+	{name: "heist", file: "../../packs/heist.json", start: "Der Auftrag", last: "Finale", steps: 8,
+		backgrounds: "../../packs/backgrounds/heist-*.json"},
+	{name: "romance", file: "../../packs/romance.json", start: "Begegnung", last: "Ende", steps: 8,
+		backgrounds: "../../packs/backgrounds/romance-*.json"},
 }
 
 func loadPackFile(t *testing.T, path string) *DB {
@@ -227,39 +232,80 @@ func TestRomanceNeedsABackground(t *testing.T) {
 }
 
 func TestBackgroundsFillTheDeck(t *testing.T) {
-	db := loadPackFile(t, "../../packs/romance.json")
-	files, err := filepath.Glob("../../packs/backgrounds/*.json")
-	if err != nil || len(files) == 0 {
-		t.Fatalf("no backgrounds found: %v", err)
-	}
-	for _, file := range files {
-		t.Run(filepath.Base(file), func(t *testing.T) {
-			bg, err := LoadBackground(file)
-			if err != nil {
-				t.Fatalf("load: %v", err)
+	for _, pc := range packCases {
+		t.Run(pc.name, func(t *testing.T) {
+			db := loadPackFile(t, pc.file)
+			files, err := filepath.Glob(pc.backgrounds)
+			if err != nil || len(files) < 2 {
+				t.Fatalf("every deck needs at least two settings, found %v (%v)", files, err)
 			}
-			missing, unused := ValidateBackground(db, bg)
-			if len(missing) > 0 {
-				t.Errorf("cannot fill: %v", missing)
-			}
-			if len(unused) > 0 {
-				t.Errorf("offers unused tokens: %v", unused)
-			}
-			// Every text of the deck has to come out without a placeholder left.
-			res := NewResolver(bg, rand.New(rand.NewPCG(1, 2)))
-			for _, c := range db.Conflicts {
-				if out := res.Text(c.Situation); strings.Contains(out, "{{") {
-					t.Errorf("card %s: %s", c.ID, out)
-				}
-				for _, p := range c.Permutations {
-					if out := res.Text(p.Text); strings.Contains(out, "{{") {
-						t.Errorf("card %s: %s", c.ID, out)
+			for _, file := range files {
+				t.Run(filepath.Base(file), func(t *testing.T) {
+					bg, err := LoadBackground(file)
+					if err != nil {
+						t.Fatalf("load: %v", err)
 					}
-				}
+					if err := CheckBackground(db, bg); err != nil {
+						t.Fatalf("%s does not fit %s: %v", filepath.Base(file), pc.name, err)
+					}
+					// Every text of the deck has to come out without a placeholder left.
+					res := NewResolver(bg, rand.New(rand.NewPCG(1, 2)))
+					for _, c := range db.Conflicts {
+						if out := res.Text(c.Situation); strings.Contains(out, "{{") {
+							t.Errorf("card %s: %s", c.ID, out)
+						}
+						for _, p := range c.Permutations {
+							if out := res.Text(p.Text); strings.Contains(out, "{{") {
+								t.Errorf("card %s: %s", c.ID, out)
+							}
+						}
+					}
+					for _, number := range db.CClauseNumbers() {
+						if out := res.Text(db.CClause(number)); strings.Contains(out, "{{") {
+							t.Errorf("ending %d: %s", number, out)
+						}
+					}
+				})
 			}
-			for _, number := range db.CClauseNumbers() {
-				if out := res.Text(db.CClause(number)); strings.Contains(out, "{{") {
-					t.Errorf("ending %d: %s", number, out)
+		})
+	}
+}
+
+// A deck plus a background has to give the same beats with any setting: the
+// setting decides where and what, not which cards come up.
+func TestAPlotKeepsItsBeatsAcrossSettings(t *testing.T) {
+	for _, pc := range packCases {
+		t.Run(pc.name, func(t *testing.T) {
+			db := loadPackFile(t, pc.file)
+			files, err := filepath.Glob(pc.backgrounds)
+			if err != nil || len(files) < 2 {
+				t.Fatalf("need two settings: %v %v", files, err)
+			}
+			beats := map[string][]string{}
+			for _, file := range files {
+				bg, err := LoadBackground(file)
+				if err != nil {
+					t.Fatal(err)
+				}
+				res := NewResolver(bg, rand.New(rand.NewPCG(11, 11)))
+				chain, err := NewGenerator(db, rand.New(rand.NewPCG(11, 11)), pc.steps).Chain(pc.start)
+				if err != nil {
+					t.Fatal(err)
+				}
+				var ids []string
+				for _, s := range chain.Steps {
+					ids = append(ids, res.Text(s.ConflictID))
+				}
+				beats[filepath.Base(file)] = ids
+			}
+			var first string
+			for name := range beats {
+				if first == "" {
+					first = name
+					continue
+				}
+				if strings.Join(beats[name], ",") != strings.Join(beats[first], ",") {
+					t.Errorf("%s and %s tell different stories: %v vs %v", first, name, beats[first], beats[name])
 				}
 			}
 		})
@@ -267,7 +313,7 @@ func TestBackgroundsFillTheDeck(t *testing.T) {
 }
 
 func TestBackgroundNeedsAPlaceholderInTheDeck(t *testing.T) {
-	bg, err := LoadBackground("../../packs/backgrounds/kleinstadt.json")
+	bg, err := LoadBackground("../../packs/backgrounds/romance-kleinstadt.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -282,7 +328,7 @@ func TestBackgroundNeedsAPlaceholderInTheDeck(t *testing.T) {
 }
 
 func TestResolverKeepsOneValuePerToken(t *testing.T) {
-	bg, err := LoadBackground("../../packs/backgrounds/kleinstadt.json")
+	bg, err := LoadBackground("../../packs/backgrounds/romance-kleinstadt.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -298,7 +344,7 @@ func TestResolverKeepsOneValuePerToken(t *testing.T) {
 }
 
 func TestResolverCapitalizesAtSentenceStart(t *testing.T) {
-	bg, err := LoadBackground("../../packs/backgrounds/grossstadt.json")
+	bg, err := LoadBackground("../../packs/backgrounds/romance-grossstadt.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -320,7 +366,7 @@ func TestResolverCapitalizesAtSentenceStart(t *testing.T) {
 }
 
 func TestUnknownPlaceholderStaysVisible(t *testing.T) {
-	bg, err := LoadBackground("../../packs/backgrounds/grossstadt.json")
+	bg, err := LoadBackground("../../packs/backgrounds/romance-grossstadt.json")
 	if err != nil {
 		t.Fatal(err)
 	}

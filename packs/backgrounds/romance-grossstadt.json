@@ -1,6 +1,6 @@
 {
   "format": "plotgen-background/1",
-  "name": "Grossstadt",
+  "name": "Romance Grossstadt",
   "tokens": {
     "ORT": [
       "auf der Dachterrasse über dem Hinterhof",
@@ -12,22 +12,23 @@
     "ANLASS": [
       "bei einer Wohnungsbesichtigung",
       "beim Umzug von C",
-      "bei einem Konzert, das seit Wochen ausverkauft ist",
       "an einem ersten Arbeitstag",
+      "bei einem Konzert, das seit Wochen ausverkauft ist",
       "bei einer Feier, zu der A nicht wollte"
     ],
     "DING": [
       "einen Schlüssel ohne Anhänger",
-      "ein Buch mit Randnotizen",
       "ein Fahrrad, das nie abgeschlossen war",
+      "ein Buch mit Randnotizen",
       "eine Karte ohne Absender",
       "einen Kuchen in einer Dose, die niemandem gehört"
     ],
     "PFLICHT": [
-      "eine Zusage, die A vor Jahren gegeben hat",
       "ein Mietvertrag mit dreizehn Monaten Restlaufzeit",
+      "eine Zusage, die A vor Jahren gegeben hat",
       "ein Termin im Krankenhaus, der alle zwei Wochen wiederkehrt",
-      "eine Rechnung, die niemand bezahlen will"
+      "eine Rechnung, die niemand bezahlen will",
+      "eine Kündigung, die seit Monaten in der Schublade liegt"
     ]
   }
 }

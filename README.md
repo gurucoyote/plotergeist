@@ -70,8 +70,13 @@ Die Crew, Der Plan, Komplikation, Verrat, Die Zange, Finale), 108 wordings and
 twelve endings. Its text is written for this project, not taken from any book, so
 the pack is MIT like the code.
 
+The places are not in the deck either: nineteen of the cards carry `{{ORT}}`,
+`{{ANLASS}}`, `{{ZIEL}}` and `{{DING}}`, and a background decides whether the job
+happens in a modern city or in a small town.
+
     ./plotergeist validate -data packs/heist.json
-    ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 8 -seed 7
+    ./plotergeist plot -data packs/heist.json -background packs/backgrounds/heist-kleinstadt.json \
+        -group "Der Auftrag" -steps 8 -seed 7
 
 Eight steps is the full length: a chain starts at the offer, goes through crew,
 plan, complication, betrayal and the squeeze, and ends on a finale card. The
@@ -91,9 +96,11 @@ Its setting is not in the deck. The cards leave placeholders open (`{{ORT}}`,
         -background packs/backgrounds/kleinstadt.json \
         -group Begegnung -steps 8 -seed 11
 
-Two backgrounds ship with it (Grossstadt, Kleinstadt). The same seed gives the same
-beats in both: what changes is where it happens and what gets in the way. The rules
-for writing a background, including why it never declines a word, are in
+Two romance backgrounds ship with it (`romance-grossstadt`, `romance-kleinstadt`),
+and two for the heist deck (`heist-grossstadt`, `heist-kleinstadt`). The same seed
+gives the same beats in every setting of a deck: what changes is where it happens
+and what gets in the way. The rules for writing a background, including why it never
+declines a word and why all its token lists are equally long, are in
 docs/pack-format.md.
 
 ## Data

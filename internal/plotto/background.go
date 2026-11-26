@@ -39,17 +39,26 @@ func LoadBackground(path string) (*Background, error) {
 	if len(bg.Tokens) == 0 {
 		return nil, fmt.Errorf("%s holds no tokens", path)
 	}
+	// A background is a row of scenes: value i of every token belongs to scene i.
+	// Equal lengths are what keeps place, target and prop of one plot consistent,
+	// so they are a condition of loading, not a warning.
+	scenes := -1
 	for name, values := range bg.Tokens {
 		if name != strings.ToUpper(name) {
 			return nil, fmt.Errorf("%s: token %q is not upper case", path, name)
+		}
+		if len(values) == 0 {
+			return nil, fmt.Errorf("%s: token %q has no values", path, name)
+		}
+		if scenes == -1 {
+			scenes = len(values)
+		} else if len(values) != scenes {
+			return nil, fmt.Errorf("%s: token %q has %d values, the others have %d", path, name, len(values), scenes)
 		}
 		for _, v := range values {
 			if strings.TrimSpace(v) == "" {
 				return nil, fmt.Errorf("%s: token %q has an empty value", path, name)
 			}
-		}
-		if len(values) == 0 {
-			return nil, fmt.Errorf("%s: token %q has no values", path, name)
 		}
 	}
 	return &bg, nil
@@ -71,11 +80,12 @@ type Resolver struct {
 	bg     *Background
 	rnd    *rand.Rand
 	values map[string]string
+	scene  int // -1 until the first placeholder decides which scene this plot uses
 }
 
 // NewResolver returns a resolver that draws from the background with rnd.
 func NewResolver(bg *Background, rnd *rand.Rand) *Resolver {
-	return &Resolver{bg: bg, rnd: rnd, values: map[string]string{}}
+	return &Resolver{bg: bg, rnd: rnd, values: map[string]string{}, scene: -1}
 }
 
 // Text replaces every placeholder in s. A token the background does not define is
@@ -103,7 +113,13 @@ func (r *Resolver) Text(s string) string {
 				last = m[1]
 				continue
 			}
-			v = values[r.rnd.IntN(len(values))]
+			// The first placeholder picks the scene; every other token of this
+			// plot takes its value from the same scene, so the place, the target
+			// and the prop belong together.
+			if r.scene < 0 {
+				r.scene = r.rnd.IntN(len(values))
+			}
+			v = values[r.scene%len(values)]
 			r.values[name] = v
 		}
 		if startsSentence(s, m[0]) {

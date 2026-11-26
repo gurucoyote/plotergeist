@@ -93,12 +93,21 @@ A background file fills them:
       }
     }
 
-    ./plotergeist validate -data packs/romance.json -background packs/backgrounds/kleinstadt.json
-    ./plotergeist plot -data packs/romance.json -background packs/backgrounds/kleinstadt.json \
+    ./plotergeist validate -data packs/romance.json -background packs/backgrounds/romance-kleinstadt.json
+    ./plotergeist plot -data packs/romance.json -background packs/backgrounds/romance-kleinstadt.json \
         -group Begegnung -steps 8 -seed 11
 
 How the layer behaves:
 
+- A background is a row of scenes. Value i of every token belongs to scene i, so
+  all token lists of a file have the same length; the loader refuses a file where
+  they do not. One scene is drawn per plot, which is what keeps place, target and
+  prop of a story together.
+- The file name says which deck a background is written for: `heist-*`, `romance-*`.
+  A background may offer tokens its deck does not ask for (a heist background has
+  no `PFLICHT`), and `validate` only reports that as a note. What it does not
+  accept is the other direction: a deck whose placeholders a background cannot
+  fill, or a background on a deck that asks for nothing at all.
 - One value per placeholder per plot: the place stays the same place from the first
   card to the ending, it does not jump between beats.
 - The background draws from its own source, so the same seed gives the same beats in
@@ -109,7 +118,10 @@ How the layer behaves:
   - `ANLASS` is a "wann/wobei" phrase: "beim Dorffest", "an einem ersten Arbeitstag".
   - `DING` is an accusative object: "einen Schlüssel ohne Anhänger".
   - `PFLICHT` is a nominative noun phrase: "ein Haus, das verkauft werden soll".
+  - `ZIEL` is an accusative object: "den Tresor hinter der Stahltür".
   A deck must not put its own preposition in front of a token, or the cases clash.
+- The core vocabulary, shared by every deck: `ORT`, `ANLASS`, `DING`. Deck-own
+  tokens come on top: `PFLICHT` for romance, `ZIEL` for heist.
 - A value at the start of a sentence is capitalised automatically.
 - A placeholder no background defines stays visible as {{X}}, and `validate` reports
   it. Nothing is silently blanked.
