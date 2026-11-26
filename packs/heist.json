@@ -1,0 +1,1860 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Heist Pack",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "the planner"
+    },
+    {
+      "symbol": "B",
+      "description": "the specialist"
+    },
+    {
+      "symbol": "C",
+      "description": "the client"
+    },
+    {
+      "symbol": "D",
+      "description": "the rival"
+    },
+    {
+      "symbol": "E",
+      "description": "the investigator"
+    }
+  ],
+  "cards": [
+    {
+      "id": "job1",
+      "group": "Der Auftrag",
+      "tags": [
+        "auftrag"
+      ],
+      "situation": "Ein Auftrag kommt über einen Mittelsmann, der nicht genannt sein will.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C lässt über einen Anwalt anfragen. A soll einen Tresor öffnen, ohne zu erfahren, was darin liegt."
+        },
+        {
+          "text": "C schickt nur eine Nummer und einen Termin. A ruft zurück, und die Stimme am anderen Ende kennt A beim Namen."
+        }
+      ],
+      "subgroup": "Die Anfrage",
+      "leadUps": [
+        {
+          "to": "crew1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "plan1"
+        },
+        {
+          "to": "verr1"
+        }
+      ]
+    },
+    {
+      "id": "job2",
+      "group": "Der Auftrag",
+      "tags": [
+        "auftrag"
+      ],
+      "situation": "Der Auftraggeber zahlt zu viel für zu wenig Arbeit.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Der Betrag ist doppelt so hoch wie üblich. A fragt nicht, warum, aber B fragt."
+        },
+        {
+          "text": "C zahlt die Hälfte im Voraus in bar. A nimmt das Geld und legt es nicht auf die Bank."
+        }
+      ],
+      "subgroup": "Die Anfrage",
+      "leadUps": [
+        {
+          "to": "crew2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "plan2"
+        },
+        {
+          "to": "verr2"
+        }
+      ]
+    },
+    {
+      "id": "job3",
+      "group": "Der Auftrag",
+      "tags": [
+        "auftrag"
+      ],
+      "situation": "Das Ziel ist ein Ort, an den A nicht darf.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Es geht um ein Depot, in das nur der Dienstboteneingang führt, und der ist nachts zu."
+        },
+        {
+          "text": "Das Ziel ist die Privatwohnung eines Richters, und A war dort schon einmal als Gast."
+        }
+      ],
+      "subgroup": "Das Ziel",
+      "leadUps": [
+        {
+          "to": "crew3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp1"
+        }
+      ]
+    },
+    {
+      "id": "job4",
+      "group": "Der Auftrag",
+      "tags": [
+        "auftrag"
+      ],
+      "situation": "Der Auftrag ist schon einmal gescheitert, und alle wissen das.",
+      "characters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Dieselbe Halle, dasselbe Ziel, zwei Tote beim letzten Versuch."
+        },
+        {
+          "text": "C erwähnt den letzten Versuch nicht. A kennt die Akte aus der Zeitung."
+        }
+      ],
+      "subgroup": "Das Ziel",
+      "leadUps": [
+        {
+          "to": "crew4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp2"
+        },
+        {
+          "to": "verr3"
+        }
+      ]
+    },
+    {
+      "id": "job5",
+      "group": "Der Auftrag",
+      "tags": [
+        "auftrag"
+      ],
+      "situation": "Es gibt einen zweiten Interessenten für dieselbe Sache.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Ein Anruf fragt A, ob A schon von dem Tresor gehört hat. Es ist nicht C."
+        },
+        {
+          "text": "Ein Wagen steht zwei Abende hintereinander vor dem Haus, und der Motor läuft."
+        }
+      ],
+      "subgroup": "Der Verdacht",
+      "leadUps": [
+        {
+          "to": "crew5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp3"
+        },
+        {
+          "to": "verr2"
+        }
+      ]
+    },
+    {
+      "id": "job6",
+      "group": "Der Auftrag",
+      "tags": [
+        "auftrag"
+      ],
+      "situation": "Der Zeitdruck kommt von außen.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Der Tresor wird in neun Tagen geleert, und danach ist die Sache nichts mehr wert."
+        },
+        {
+          "text": "Am Montag beginnt eine Sanierung. Danach kommt niemand mehr in das Gebäude."
+        }
+      ],
+      "subgroup": "Der Termin",
+      "leadUps": [
+        {
+          "to": "crew6"
+        },
+        {
+          "to": "crew7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "plan3"
+        },
+        {
+          "to": "komp4"
+        }
+      ]
+    },
+    {
+      "id": "crew1",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "A braucht jemanden, der etwas kann, was A nicht kann.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B öffnet Tresore mit dem Ohr, nicht mit dem Bohrer. Es dauert zwei Wochen, bis B zusagt."
+        },
+        {
+          "text": "B ist Schlosser und arbeitet nur an Sonntagen, weil B unter der Woche eine Stelle hat."
+        }
+      ],
+      "subgroup": "Rollen",
+      "leadUps": [
+        {
+          "to": "plan1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp1"
+        },
+        {
+          "to": "verr2"
+        }
+      ]
+    },
+    {
+      "id": "crew2",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "Die alte Crew ist zerfallen.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Zwei von ihnen sitzen, einer arbeitet jetzt für eine Versicherung. A ruft trotzdem an."
+        },
+        {
+          "text": "A trifft B in einer Bar, in der sie sich früher nie getroffen haben, und keiner sagt, warum."
+        }
+      ],
+      "subgroup": "Alte Schulden",
+      "leadUps": [
+        {
+          "to": "plan2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp2"
+        },
+        {
+          "to": "verr3"
+        }
+      ]
+    },
+    {
+      "id": "crew3",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "Der Neue ist gut und weiß es.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D redet in der ersten Stunde mehr als die anderen in einer Woche, und D hat recht."
+        },
+        {
+          "text": "D bringt eigenes Werkzeug mit und lässt es nicht aus der Hand."
+        }
+      ],
+      "subgroup": "Der Neue",
+      "leadUps": [
+        {
+          "to": "plan3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp3"
+        },
+        {
+          "to": "verr4"
+        }
+      ]
+    },
+    {
+      "id": "crew4",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "Die Rollen sind nicht so klar, wie sie im Plan stehen.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B soll nur fahren, aber B kann auch schießen, und A weiß es."
+        },
+        {
+          "text": "C besteht darauf, beim Zugriff dabei zu sein. A hält das für einen Fehler und sagt es nicht."
+        }
+      ],
+      "subgroup": "Rollen",
+      "leadUps": [
+        {
+          "to": "plan4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp4"
+        },
+        {
+          "to": "verr5"
+        }
+      ]
+    },
+    {
+      "id": "crew5",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "Jemand in der Crew hat Familie, die nicht wissen darf, wovon.",
+      "characters": [
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B hat ein Kind und einen Kredit, und beides läuft auf Bs Namen."
+        },
+        {
+          "text": "B sagt ab, dann sagt B doch zu, und A fragt nicht nach dem Grund."
+        }
+      ],
+      "subgroup": "Bindungen",
+      "leadUps": [
+        {
+          "to": "plan5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp5"
+        },
+        {
+          "to": "plan7"
+        }
+      ]
+    },
+    {
+      "id": "crew6",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "Der Anteil wird neu verteilt.",
+      "characters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C kürzt Bs Anteil um ein Drittel. B hört es von D, nicht von A."
+        },
+        {
+          "text": "A gibt eigenes Geld dazu, damit die Verteilung stimmt, und sagt es niemandem."
+        }
+      ],
+      "subgroup": "Der Anteil",
+      "leadUps": [
+        {
+          "to": "plan6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp6"
+        },
+        {
+          "to": "verr1"
+        }
+      ]
+    },
+    {
+      "id": "crew7",
+      "group": "Die Crew",
+      "tags": [
+        "crew"
+      ],
+      "situation": "Einer in der Crew ist zu neugierig.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B fragt nach dem Inhalt des Tresors, obwohl der Plan das nicht vorsieht."
+        },
+        {
+          "text": "D durchsucht nachts die Tasche von A und legt alles genau so zurück."
+        }
+      ],
+      "subgroup": "Misstrauen",
+      "leadUps": [
+        {
+          "to": "plan7"
+        },
+        {
+          "to": "plan8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp7"
+        },
+        {
+          "to": "verr2"
+        }
+      ]
+    },
+    {
+      "id": "plan1",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Der Zugang, den alle für sicher halten, ist der falsche.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Hintertür ist verriegelt. Der Weg führt über das Nachbargebäude und ein gemeinsames Dach."
+        },
+        {
+          "text": "Der Lieferanteneingang ist bewacht, aber der Müllabwurf ist es nicht."
+        }
+      ],
+      "subgroup": "Zugang",
+      "leadUps": [
+        {
+          "to": "komp1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr3"
+        },
+        {
+          "to": "zange4"
+        }
+      ]
+    },
+    {
+      "id": "plan2",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Der Plan hängt an einem Gegenstand, den man kaufen muss.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Ein Dienstschlüssel kostet mehr als der ganze Anteil von B."
+        },
+        {
+          "text": "Der Kopierer der Verwaltung ist zwei Jahre alt und lässt sich umgehen, wenn man weiß wie."
+        }
+      ],
+      "subgroup": "Werkzeug",
+      "leadUps": [
+        {
+          "to": "komp2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr4"
+        },
+        {
+          "to": "zange5"
+        }
+      ]
+    },
+    {
+      "id": "plan3",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Die Zeit im Gebäude ist kürzer als gedacht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Schicht endet um zwei, nicht um vier. Es bleiben vierzig Minuten."
+        },
+        {
+          "text": "Der Nachtwächter geht jede halbe Stunde seinen Rundgang, mit Taschenlampe."
+        }
+      ],
+      "subgroup": "Zeitfenster",
+      "leadUps": [
+        {
+          "to": "komp3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr5"
+        },
+        {
+          "to": "zange6"
+        }
+      ]
+    },
+    {
+      "id": "plan4",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Es gibt eine Kamera, die niemand im Plan hatte.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Über der Tür zum Archiv hängt eine Kamera, die nach dem letzten Umbau dazukam."
+        },
+        {
+          "text": "Der Bildschirm in der Pförtnerloge zeigt vier Räume, und einer davon ist neu."
+        }
+      ],
+      "subgroup": "Überwachung",
+      "leadUps": [
+        {
+          "to": "komp4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr6"
+        },
+        {
+          "to": "zange7"
+        }
+      ]
+    },
+    {
+      "id": "plan5",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Der Fluchtweg führt durch die Menge.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Der Umzug endet um dieselbe Zeit, zu der C den Wagen vorfahren lässt."
+        },
+        {
+          "text": "Der Marktplatz ist voll, und die Polizei steht dort ohnehin jeden Donnerstag."
+        }
+      ],
+      "subgroup": "Fluchtweg",
+      "leadUps": [
+        {
+          "to": "komp5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr1"
+        },
+        {
+          "to": "zange1"
+        }
+      ]
+    },
+    {
+      "id": "plan6",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Der Plan braucht einen Menschen, der nichts davon weiß.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B bucht ein Zimmer unter einem Namen, der keinem von ihnen gehört."
+        },
+        {
+          "text": "A bestellt einen Handwerker für dieselbe Stunde, damit jemand klingelt."
+        }
+      ],
+      "subgroup": "Deckung",
+      "leadUps": [
+        {
+          "to": "komp6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr2"
+        },
+        {
+          "to": "zange2"
+        }
+      ]
+    },
+    {
+      "id": "plan7",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Der Plan ist gut, solange niemand krank wird.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B hat Fieber. Für Bs Hand gibt es keinen Ersatz."
+        },
+        {
+          "text": "A kann Bs Teil übernehmen, aber dann fehlt A an der Tür."
+        }
+      ],
+      "subgroup": "Ersatz",
+      "leadUps": [
+        {
+          "to": "komp7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr3"
+        },
+        {
+          "to": "zange3"
+        }
+      ]
+    },
+    {
+      "id": "plan8",
+      "group": "Der Plan",
+      "tags": [
+        "plan"
+      ],
+      "situation": "Zwei Teile des Plans widersprechen sich.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Wagen muss um zwei vor dem Tor stehen, der Zeuge ist aber bis halb drei da."
+        },
+        {
+          "text": "Wer den Strom abstellt, kann nicht am Funk bleiben, und der Funk ist der einzige Weg."
+        }
+      ],
+      "subgroup": "Widerspruch",
+      "leadUps": [
+        {
+          "to": "komp8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verr4"
+        },
+        {
+          "to": "zange4"
+        }
+      ]
+    },
+    {
+      "id": "komp1",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Ein Nachbar sieht, was er nicht sehen soll.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Eine Frau im ersten Stock beobachtet, wie D zwei Kisten ins Treppenhaus trägt, und grüßt zu freundlich."
+        },
+        {
+          "text": "Ein Fenster gegenüber ist die ganze Nacht hell, und der Vorhang bewegt sich nicht."
+        }
+      ],
+      "subgroup": "Zeugen",
+      "leadUps": [
+        {
+          "to": "verr1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp2"
+        },
+        {
+          "to": "zange1"
+        }
+      ]
+    },
+    {
+      "id": "komp2",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Der Code ist falsch.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Tresor schluckt den Code dreimal, dann sperrt die Elektronik für zwanzig Minuten."
+        },
+        {
+          "text": "Der Code stimmt. Das Schloss ist seit Montag getauscht, und niemand hat es gesagt."
+        }
+      ],
+      "subgroup": "Sicherung",
+      "leadUps": [
+        {
+          "to": "verr2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp3"
+        },
+        {
+          "to": "zange2"
+        }
+      ]
+    },
+    {
+      "id": "komp3",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Ein Kollege kommt früher zur Arbeit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Fahrer der Geldtransporte steht schon um ein Uhr am Tor und raucht."
+        },
+        {
+          "text": "Der Wachmann hat die Schicht getauscht und kennt B nicht."
+        }
+      ],
+      "subgroup": "Personal",
+      "leadUps": [
+        {
+          "to": "verr3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp4"
+        },
+        {
+          "to": "zange3"
+        }
+      ]
+    },
+    {
+      "id": "komp4",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Der Inhalt ist nicht der erwartete.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Der Tresor ist leer bis auf einen Umschlag, und auf dem Umschlag steht der Name von C."
+        },
+        {
+          "text": "Es liegen keine Akten darin, sondern Bargeld, und mehr, als der Auftrag nennt."
+        }
+      ],
+      "subgroup": "Der Inhalt",
+      "leadUps": [
+        {
+          "to": "verr4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp5"
+        },
+        {
+          "to": "zange4"
+        }
+      ]
+    },
+    {
+      "id": "komp5",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Das Werkzeug versagt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Bohrer läuft heiß, und im Nebenraum meldet der Rauchmelder."
+        },
+        {
+          "text": "Der Aufzug steht zwischen zwei Etagen, und B sitzt darin."
+        }
+      ],
+      "subgroup": "Werkzeug",
+      "leadUps": [
+        {
+          "to": "verr5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp6"
+        },
+        {
+          "to": "zange5"
+        }
+      ]
+    },
+    {
+      "id": "komp6",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Jemand anders ist schon da.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Im Archiv brennt Licht, obwohl der Strom abgestellt sein sollte."
+        },
+        {
+          "text": "Auf dem Boden liegen Werkzeuge, die nicht von B sind, und sie sind noch warm."
+        }
+      ],
+      "subgroup": "Dritte",
+      "leadUps": [
+        {
+          "to": "verr6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp7"
+        },
+        {
+          "to": "zange6"
+        }
+      ]
+    },
+    {
+      "id": "komp7",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Ein Wort in einer fremden Sprache.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Wachmann spricht über Funk, und A versteht nur den Namen des Ziels."
+        },
+        {
+          "text": "In der Loge liegt eine Liste mit vier Namen, und drei davon kennt die Crew."
+        }
+      ],
+      "subgroup": "Funk",
+      "leadUps": [
+        {
+          "to": "verr1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp8"
+        },
+        {
+          "to": "zange7"
+        }
+      ]
+    },
+    {
+      "id": "komp8",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Die Polizei hat den Ort schon im Blick.",
+      "characters": [
+        "A",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "Ein ziviler Wagen steht seit Stunden am Ende der Straße, mit laufendem Motor."
+        },
+        {
+          "text": "E hat eine Anzeige aus der Nachbarschaft bekommen und sieht sich den Hof an."
+        }
+      ],
+      "subgroup": "Polizei",
+      "leadUps": [
+        {
+          "to": "verr2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp9"
+        },
+        {
+          "to": "zange1"
+        }
+      ]
+    },
+    {
+      "id": "komp9",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Der Plan braucht eine Entscheidung, die keiner treffen will.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B kann den Zeugen ausschalten oder den Zugriff abbrechen. A sagt nichts."
+        },
+        {
+          "text": "C will weitermachen, B will gehen, und A entscheidet nicht."
+        }
+      ],
+      "subgroup": "Entscheidung",
+      "leadUps": [
+        {
+          "to": "verr3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp10"
+        },
+        {
+          "to": "zange2"
+        }
+      ]
+    },
+    {
+      "id": "komp10",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Ein Detail war die ganze Zeit falsch.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Plan zeigt zwei Türen im Flur. Es ist eine, und sie schließt nach innen."
+        },
+        {
+          "text": "Die Karte ist von 1998. Das Gebäude hat seitdem zwei Anbauten."
+        }
+      ],
+      "subgroup": "Planfehler",
+      "leadUps": [
+        {
+          "to": "verr4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp11"
+        },
+        {
+          "to": "zange3"
+        }
+      ]
+    },
+    {
+      "id": "komp11",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Jemand hat den Plan vorher gesehen.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Der Handwerker, den A bestellt hat, kennt den Flur, ohne dass jemand ihn gefragt hat."
+        },
+        {
+          "text": "Eine Kopie des Plans liegt im Kopierer der Verwaltung, und es ist nicht die einzige."
+        }
+      ],
+      "subgroup": "Leck",
+      "leadUps": [
+        {
+          "to": "verr5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp12"
+        },
+        {
+          "to": "zange4"
+        }
+      ]
+    },
+    {
+      "id": "komp12",
+      "group": "Komplikation",
+      "tags": [
+        "komplikation"
+      ],
+      "situation": "Die Zeit reicht nicht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Vier Minuten, dann fährt der Wagen weiter, mit B oder ohne B."
+        },
+        {
+          "text": "Der Wecker im Handschuhfach läuft ab, während B noch am Schloss arbeitet."
+        }
+      ],
+      "subgroup": "Zeit",
+      "leadUps": [
+        {
+          "to": "verr6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "komp1"
+        },
+        {
+          "to": "zange5"
+        }
+      ]
+    },
+    {
+      "id": "verr1",
+      "group": "Verrat",
+      "tags": [
+        "verrat"
+      ],
+      "situation": "Jemand in der Crew hat vorher telefoniert.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B hat den Auftraggeber zweimal angerufen, bevor A überhaupt zugesagt hat."
+        },
+        {
+          "text": "Ds Telefon zeigt nachts dieselbe Nummer, die auch im Büro von C steht."
+        }
+      ],
+      "subgroup": "Telefonate",
+      "leadUps": [
+        {
+          "to": "zange1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin1"
+        }
+      ]
+    },
+    {
+      "id": "verr2",
+      "group": "Verrat",
+      "tags": [
+        "verrat"
+      ],
+      "situation": "C hat einen zweiten Plan.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C will nicht den Inhalt, sondern dass jemand beobachtet wird, während er geholt wird."
+        },
+        {
+          "text": "Der Auftrag ist ein Test, und A ist der Gegenstand des Tests."
+        }
+      ],
+      "subgroup": "Der zweite Plan",
+      "leadUps": [
+        {
+          "to": "zange2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin2"
+        }
+      ]
+    },
+    {
+      "id": "verr3",
+      "group": "Verrat",
+      "tags": [
+        "verrat"
+      ],
+      "situation": "Die Versicherung weiß mehr, als sie darf.",
+      "characters": [
+        "A",
+        "B",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "Ein Vertreter fragt B nach dem Wert einer Sache, die B nie gesehen hat."
+        },
+        {
+          "text": "E hat einen Tipp bekommen, und der Tipp nennt Bs Vornamen."
+        }
+      ],
+      "subgroup": "Versicherung",
+      "leadUps": [
+        {
+          "to": "zange3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin3"
+        }
+      ]
+    },
+    {
+      "id": "verr4",
+      "group": "Verrat",
+      "tags": [
+        "verrat"
+      ],
+      "situation": "Einer will aussteigen, und der Zeitpunkt ist der schlechteste.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B legt Handschuhe und Werkzeug hin und geht, ohne ein Wort."
+        },
+        {
+          "text": "D sagt, dass D genug hat, und bleibt trotzdem stehen."
+        }
+      ],
+      "subgroup": "Ausstieg",
+      "leadUps": [
+        {
+          "to": "zange4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin4"
+        }
+      ]
+    },
+    {
+      "id": "verr5",
+      "group": "Verrat",
+      "tags": [
+        "verrat"
+      ],
+      "situation": "Der Anteil ist gestrichen, und einer weiß davon.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C lässt ausrichten, dass B nichts bekommt, falls B nicht bis zum Ende bleibt."
+        },
+        {
+          "text": "A findet die geänderte Abrechnung in Cs Tasche, und sie ist auf den Tag datiert."
+        }
+      ],
+      "subgroup": "Abrechnung",
+      "leadUps": [
+        {
+          "to": "zange5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin1"
+        }
+      ]
+    },
+    {
+      "id": "verr6",
+      "group": "Verrat",
+      "tags": [
+        "verrat"
+      ],
+      "situation": "Die Wahrheit über den Auftraggeber.",
+      "characters": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "E ist der Auftraggeber. Der Tresor ist E wichtig, und der Weg dorthin war ein Köder."
+        },
+        {
+          "text": "C hat den Auftrag zweimal vergeben, an A und an D, am selben Abend."
+        }
+      ],
+      "subgroup": "Auftraggeber",
+      "leadUps": [
+        {
+          "to": "zange6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin2"
+        }
+      ]
+    },
+    {
+      "id": "zange1",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "Der Rückweg ist zu.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Rolltore sind unten, und der Schalter dafür sitzt im Wachraum."
+        },
+        {
+          "text": "Draußen steht ein Wagen quer auf der Ausfahrt, mit offener Tür."
+        }
+      ],
+      "subgroup": "Ausgang",
+      "leadUps": [
+        {
+          "to": "fin1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zange2"
+        }
+      ]
+    },
+    {
+      "id": "zange2",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "Alarm, aber noch kein Zugriff.",
+      "characters": [
+        "A",
+        "B",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "Der Alarm geht an, und niemand kommt. A weiß nicht, ob das besser oder schlechter ist."
+        },
+        {
+          "text": "Das Licht im Treppenhaus geht an, dann aus, dann wieder an."
+        }
+      ],
+      "subgroup": "Alarm",
+      "leadUps": [
+        {
+          "to": "fin2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zange4"
+        }
+      ]
+    },
+    {
+      "id": "zange3",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "Es ist nur noch Zeit für eine Handlung.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B kann das Schloss fertig öffnen oder das Geld aus dem Nebenraum nehmen, nicht beides."
+        },
+        {
+          "text": "A kann den Wagen holen oder bei B bleiben, und beides bedeutet Verlust."
+        }
+      ],
+      "subgroup": "Eine Handlung",
+      "leadUps": [
+        {
+          "to": "fin3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin4"
+        }
+      ]
+    },
+    {
+      "id": "zange4",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "Die Crew steht an zwei Orten gleichzeitig.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B ist oben, der Wagen unten, und der Funk ist tot."
+        },
+        {
+          "text": "C wartet nicht länger als zehn Minuten und ruft in dieser Zeit dreimal an."
+        }
+      ],
+      "subgroup": "Getrennt",
+      "leadUps": [
+        {
+          "to": "fin4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zange5"
+        }
+      ]
+    },
+    {
+      "id": "zange5",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "Der Zugriff ist drin, der Weg hinaus nicht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Das Tor hat sich geschlossen, als der Laster durchfuhr."
+        },
+        {
+          "text": "Die Hintertür ist von außen verkeilt, und wer sie verkeilt hat, war schneller als der Plan."
+        }
+      ],
+      "subgroup": "Eingeschlossen",
+      "leadUps": [
+        {
+          "to": "fin5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zange6"
+        }
+      ]
+    },
+    {
+      "id": "zange6",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "E ist da, und E kennt A.",
+      "characters": [
+        "A",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "E hält A an, ohne zu fragen, was A hier macht."
+        },
+        {
+          "text": "E nennt A beim Namen und fragt nach dem letzten Mal."
+        }
+      ],
+      "subgroup": "Begegnung",
+      "leadUps": [
+        {
+          "to": "fin7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zange7"
+        }
+      ]
+    },
+    {
+      "id": "zange7",
+      "group": "Die Zange",
+      "tags": [
+        "zange"
+      ],
+      "situation": "Einer muss zurück.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Jemand muss den Alarm auslösen, damit die anderen durchkommen."
+        },
+        {
+          "text": "B kann Bs Teil nicht mitnehmen und trotzdem sauber rausgehen."
+        }
+      ],
+      "subgroup": "Rückzug",
+      "leadUps": [
+        {
+          "to": "fin6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fin8"
+        }
+      ]
+    },
+    {
+      "id": "fin1",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Der Auftraggeber steht plötzlich gegenüber.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C ist im Raum, mit einem Aktenkoffer und zwei Männern hinter sich."
+        },
+        {
+          "text": "C hat die ganze Zeit im Wagen gesessen, mit laufendem Motor und offenem Fenster."
+        }
+      ],
+      "subgroup": "Der Auftraggeber",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin2",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Die zwei Aufträge treffen aufeinander.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D ist in derselben Halle, mit demselben Ziel und zwei Leuten mehr."
+        },
+        {
+          "text": "A und D stehen am selben Tresor, und D sagt als erstes: Du auch."
+        }
+      ],
+      "subgroup": "Die zwei Aufträge",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin3",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Die Entscheidung zwischen Geld und Mensch.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A muss wählen, und es gibt keine Sekunde, in der beides möglich wäre."
+        },
+        {
+          "text": "B wird festgehalten, und der Inhalt liegt offen daneben."
+        }
+      ],
+      "subgroup": "Die Wahl",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin4",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Der Verrat wird offen.",
+      "characters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Einer von ihnen hat es die ganze Zeit gewusst und sagt jetzt, wer."
+        },
+        {
+          "text": "Das Telefon klingelt, und der Anrufer ist einer aus der Crew."
+        }
+      ],
+      "subgroup": "Der Verräter",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin5",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Die Flucht durch die Menge.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Markt ist voll, und der Wagen steht auf der anderen Seite."
+        },
+        {
+          "text": "Die Straße ist gesperrt, und vierzig Menschen stehen im Weg."
+        }
+      ],
+      "subgroup": "Flucht",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin6",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Der Zeuge muss entscheiden.",
+      "characters": [
+        "A"
+      ],
+      "variants": [
+        {
+          "text": "Der Nachtwächter sieht A und sagt nichts. Dann greift er zum Telefon."
+        },
+        {
+          "text": "Der Nachbar steht im Flur, mit einem Schlüssel in der Hand und ohne Mantel."
+        }
+      ],
+      "subgroup": "Der Zeuge",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin7",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "A und E, allein im Raum.",
+      "characters": [
+        "A",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "E legt die Waffe nicht weg, und A hat keine."
+        },
+        {
+          "text": "E kennt A seit zwölf Jahren und weiß, was A nicht sagen will."
+        }
+      ],
+      "subgroup": "A und E",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "fin8",
+      "group": "Finale",
+      "tags": [
+        "finale"
+      ],
+      "situation": "Das Geld ist da, und nichts davon ist zu gebrauchen.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Das Schloss ist offen, der Beutel ist voll, und der Alarm läuft seit drei Minuten."
+        },
+        {
+          "text": "Alles ist draußen, nur der Wagen nicht, und im Wagen liegt Bs Jacke."
+        }
+      ],
+      "subgroup": "Die Beute",
+      "leadUps": [],
+      "carryOns": []
+    }
+  ],
+  "endings": [
+    {
+      "number": 1,
+      "text": "Der Zugriff gelingt, und niemand aus der Crew muss dafür zahlen.",
+      "cards": [
+        "fin1",
+        "fin3",
+        "fin5"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "Der Zugriff gelingt, aber einer bleibt zurück.",
+      "cards": [
+        "fin3",
+        "fin5",
+        "fin8"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "Der Zugriff misslingt, und die Crew kommt lebend heraus.",
+      "cards": [
+        "fin2",
+        "fin6",
+        "fin7"
+      ]
+    },
+    {
+      "number": 4,
+      "text": "C bekommt, was C wollte, und die Crew bekommt nichts.",
+      "cards": [
+        "fin1",
+        "fin4"
+      ]
+    },
+    {
+      "number": 5,
+      "text": "E gewinnt, und A weiß nicht, ob E es von Anfang an geplant hat.",
+      "cards": [
+        "fin7",
+        "fin2"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "D bekommt die Beute, und A behält das Leben.",
+      "cards": [
+        "fin2",
+        "fin4"
+      ]
+    },
+    {
+      "number": 7,
+      "text": "Die Beute ist wertlos. Der Auftrag war die Prüfung.",
+      "cards": [
+        "fin1",
+        "fin8"
+      ]
+    },
+    {
+      "number": 8,
+      "text": "A steigt aus und geht, bevor der Alarm vorbei ist.",
+      "cards": [
+        "fin3",
+        "fin6"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "Die Crew zerfällt in dieser Nacht, und alle wissen, warum.",
+      "cards": [
+        "fin4",
+        "fin7"
+      ]
+    },
+    {
+      "number": 10,
+      "text": "Ein Verräter wird gesucht. Gefunden wird der falsche.",
+      "cards": [
+        "fin4",
+        "fin6"
+      ]
+    },
+    {
+      "number": 11,
+      "text": "Der Zeuge schweigt, und dabei bleibt es.",
+      "cards": [
+        "fin6",
+        "fin5"
+      ]
+    },
+    {
+      "number": 12,
+      "text": "Alles geht schief, und trotzdem glaubt E keiner der Geschichten.",
+      "cards": [
+        "fin8",
+        "fin2"
+      ]
+    }
+  ]
+}

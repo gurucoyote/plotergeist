@@ -192,6 +192,13 @@ func (db *DB) Conflict(id string) (*Conflict, bool) {
 	return c, ok
 }
 
+// IsPack reports whether the corpus is our own card format rather than the
+// Plotto export. The two speak differently: a pack has cards and endings, Plotto
+// has conflicts and climaxes.
+func (db *DB) IsPack() bool {
+	return strings.HasPrefix(db.Meta.Source, "plotgen-cards")
+}
+
 // Groups returns the three plot groups with their conflict counts, sorted by name.
 func (db *DB) Groups() []string {
 	names := make([]string, 0, len(db.byGroup))

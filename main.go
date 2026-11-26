@@ -193,7 +193,7 @@ func runPlot(args []string) error {
 	fs := flag.NewFlagSet("plot", flag.ExitOnError)
 	data := dataFlag(fs)
 	group := fs.String("group", "Love and Courtship", "starting group")
-	steps := fs.Int("steps", 4, "conflicts per plot")
+	steps := fs.Int("steps", 4, "items per plot")
 	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "random seed")
 	clean := fs.Bool("clean", false, "drop Plotto's parenthetical annotations")
 	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
@@ -213,11 +213,15 @@ func runPlot(args []string) error {
 
 	fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
 	var ops []plotto.Transform
+	item, ending := "conflict", "climax"
+	if db.IsPack() {
+		item, ending = "card", "ending"
+	}
 	for i, s := range chain.Steps {
 		if *applyTransform {
 			ops = append(ops, plotto.ParseTransform(s.Transform)...)
 		}
-		fmt.Printf("\n[%d] conflict %s (%s) - %s\n", i+1, s.ConflictID, s.Via, s.Group)
+		fmt.Printf("\n[%d] %s %s (%s) - %s\n", i+1, item, s.ConflictID, s.Via, s.Group)
 		if s.Subgroup != "" {
 			fmt.Printf("    subgroup: %s\n", s.Subgroup)
 		}
@@ -250,13 +254,17 @@ func runPlot(args []string) error {
 	if *neutral {
 		climax = plotto.Neutralize(climax)
 	}
-	source := "c-clause"
-	if !chain.Climax.Planned {
-		source = "c-clause, none filed under this conflict"
+	if db.IsPack() {
+		fmt.Printf("\n%s %d: %s\n", ending, chain.Climax.Clause, climax)
+	} else {
+		source := "c-clause"
+		if !chain.Climax.Planned {
+			source = "c-clause, none filed under this " + item
+		}
+		fmt.Printf("\n%s (%s %d): %s\n", ending, source, chain.Climax.Clause, climax)
 	}
-	fmt.Printf("\nclimax (%s %d): %s\n", source, chain.Climax.Clause, climax)
 	if chain.Terminal {
-		fmt.Printf("end of the chain: this conflict has no follow-up in the corpus.\n")
+		fmt.Printf("end of the chain: this %s has no follow-up in the corpus.\n", item)
 	} else {
 		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
 	}

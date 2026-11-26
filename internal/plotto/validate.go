@@ -21,19 +21,28 @@ func (p Problem) String() string {
 // shape errors that would otherwise surface as a silent fallback at the table.
 func Validate(db *DB) []Problem {
 	var problems []Problem
+	seenProblem := map[string]bool{}
+	add := func(p Problem) {
+		// The same fault often sits on every variant of an item; report it once.
+		if seenProblem[p.String()] {
+			return
+		}
+		seenProblem[p.String()] = true
+		problems = append(problems, p)
+	}
 
 	seen := map[string]bool{}
 	for _, c := range db.Conflicts {
 		where := fmt.Sprintf("item %q", c.ID)
 		if seen[c.ID] {
-			problems = append(problems, Problem{where, "duplicate id"})
+			add(Problem{where, "duplicate id"})
 		}
 		seen[c.ID] = true
 		if strings.TrimSpace(c.Group) == "" {
-			problems = append(problems, Problem{where, "no group, so the item can never be drawn"})
+			add(Problem{where, "no group, so the item can never be drawn"})
 		}
 		if strings.TrimSpace(c.Situation) == "" {
-			problems = append(problems, Problem{where, "no situation line"})
+			add(Problem{where, "no situation line"})
 		}
 		hasText := false
 		for _, p := range c.Permutations {
@@ -42,17 +51,17 @@ func Validate(db *DB) []Problem {
 			}
 		}
 		if !hasText {
-			problems = append(problems, Problem{where, "no wording in any variant"})
+			add(Problem{where, "no wording in any variant"})
 		}
 		for _, p := range c.Permutations {
 			for _, links := range [][]Link{p.LeadUps, p.CarryOns} {
 				for _, l := range links {
 					if l.TargetConflict == "" {
-						problems = append(problems, Problem{where, fmt.Sprintf("empty link %q", l.Raw)})
+						add(Problem{where, fmt.Sprintf("empty link %q", l.Raw)})
 						continue
 					}
 					if _, ok := db.Conflict(l.TargetConflict); !ok {
-						problems = append(problems, Problem{where,
+						add(Problem{where,
 							fmt.Sprintf("link %q points at %q, which does not exist", l.Raw, l.TargetConflict)})
 					}
 				}
@@ -61,12 +70,12 @@ func Validate(db *DB) []Problem {
 	}
 
 	if len(db.CClauseNumbers()) == 0 {
-		problems = append(problems, Problem{"endings", "no ending defined, so every chain falls back"})
+		add(Problem{"endings", "no ending defined, so every chain falls back"})
 	}
 	for _, c := range db.Conflicts {
 		for _, n := range db.ClimaxesFor(c.ID) {
 			if db.CClause(n) == "" {
-				problems = append(problems, Problem{
+				add(Problem{
 					fmt.Sprintf("item %q", c.ID),
 					fmt.Sprintf("ending %d is referenced but has no text", n),
 				})

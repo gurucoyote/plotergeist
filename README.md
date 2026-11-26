@@ -57,6 +57,21 @@ The cost: with "they" the text no longer says which character is meant. In a
 conflict with A and B both are "they". The raw wording stays available without
 the flag.
 
+## The heist pack
+
+`packs/heist.json` is a corpus of our own: 54 cards in seven stages (Der Auftrag,
+Die Crew, Der Plan, Komplikation, Verrat, Die Zange, Finale), 108 wordings and
+twelve endings. Its text is written for this project, not taken from any book, so
+the pack is MIT like the code.
+
+    ./plotergeist validate -data packs/heist.json
+    ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 8 -seed 7
+
+Eight steps is the full length: a chain starts at the offer, goes through crew,
+plan, complication, betrayal and the squeeze, and ends on a finale card. The
+tests pin that every card is reachable from the first stage, that 300 seeds all
+reach a finale, and that at least eight of the twelve endings show up.
+
 ## Data
 
 `data/plotto.json` - 1462 conflicts, 1852 permutations, 62 b-clauses, 54 character

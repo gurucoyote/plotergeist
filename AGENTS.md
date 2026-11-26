@@ -30,6 +30,11 @@ three groups, 1852 permutations, 62 b-clauses, 54 character symbols. It comes fr
 miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
 `plotto.txt`; the underlying text is public domain.
 
+- `packs/heist.json` is our own corpus: 54 cards, seven stage groups, twelve
+  endings, German text written for this project. It is MIT like the code (not a
+  third-party notice). Keep its links a single graph: every card reachable from
+  the first stage, every non-finale card with a way forward, or a chain dies
+  before its ending.
 - Never edit the JSON by hand. A new export means re-running the tests, which pin
   the counts and the one broken reference.
 - The JSON is data, not fixture: tests read it from `../../data/plotto.json` so that
