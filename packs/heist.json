@@ -211,7 +211,7 @@
           "text": "{{ZIEL}} ist in neun Tagen weg, und danach ist der Auftrag nichts mehr wert."
         },
         {
-          "text": "{{ANLASS}} beginnt eine Sanierung, und danach kommt niemand mehr {{ORT}}."
+          "text": "Eine Sanierung beginnt, und danach ist {{ORT}} nichts mehr zu holen."
         }
       ],
       "subgroup": "Der Termin",
