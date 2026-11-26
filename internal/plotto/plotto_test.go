@@ -243,6 +243,45 @@ func TestNeutralizeKeepsVerbAgreement(t *testing.T) {
 	}
 }
 
+func TestParseTransform(t *testing.T) {
+	ops := ParseTransform("ch A to A-2 & A-3 to A")
+	if len(ops) != 2 {
+		t.Fatalf("got %d operations, want 2: %+v", len(ops), ops)
+	}
+	if ops[0] != (Transform{Kind: "rename", A: "A", B: "A-2"}) {
+		t.Errorf("first op: %+v", ops[0])
+	}
+	swap := ParseTransform("tr A & B-3")
+	if len(swap) != 1 || swap[0].Kind != "swap" || swap[0].A != "A" || swap[0].B != "B-3" {
+		t.Errorf("swap parse: %+v", swap)
+	}
+	for _, raw := range []string{"-1", ", with the clause in parentheses", "-2-3"} {
+		if got := ParseTransform(raw); len(got) != 0 {
+			t.Errorf("%q should carry no operation, got %+v", raw, got)
+		}
+	}
+}
+
+func TestApplyTransformKeepsTheCastStable(t *testing.T) {
+	ops := ParseTransform("ch B to B-3")
+	got := ApplyTransform("A sends a gift to B, the woman he loves; B intercepts it", ops)
+	want := "A sends a gift to B-3, the woman he loves; B-3 intercepts it"
+	if got != want {
+		t.Errorf("ApplyTransform:\n got %q\nwant %q", got, want)
+	}
+	if got := ApplyToCharacters([]string{"A", "B"}, ops); got[1] != "B-3" {
+		t.Errorf("characters: %+v", got)
+	}
+}
+
+func TestSwapDoesNotChain(t *testing.T) {
+	ops := ParseTransform("tr A & B")
+	got := ApplyTransform("A meets B", ops)
+	if got != "B meets A" {
+		t.Errorf("swap chained: %q", got)
+	}
+}
+
 func chainWithSeed(db *DB, seed uint64, group string, steps int) Chain {
 	rnd := rand.New(rand.NewPCG(seed, seed))
 	chain, err := NewGenerator(db, rnd, steps).Chain(group)

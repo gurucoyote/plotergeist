@@ -55,6 +55,7 @@ plot flags:
   -seed N        fixed seed for a repeatable plot (default: current time)
   -clean         drop the annotations like "(130 ch A to A-2)" from the text
   -neutral       rewrite he/she and roles into they/them
+  -transform     apply the character operations (ch A to A-2, tr A & B) along the chain
   -data PATH     corpus file (default data/plotto.json)
 `)
 }
@@ -172,6 +173,7 @@ func runPlot(args []string) error {
 	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "random seed")
 	clean := fs.Bool("clean", false, "drop Plotto's parenthetical annotations")
 	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
+	applyTransform := fs.Bool("transform", false, "apply Plotto's character operations along the chain")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -186,13 +188,22 @@ func runPlot(args []string) error {
 	}
 
 	fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
+	var ops []plotto.Transform
 	for i, s := range chain.Steps {
+		if *applyTransform {
+			ops = append(ops, plotto.ParseTransform(s.Transform)...)
+		}
 		fmt.Printf("\n[%d] conflict %s (%s) - %s\n", i+1, s.ConflictID, s.Via, s.Group)
 		if s.Subgroup != "" {
 			fmt.Printf("    subgroup: %s\n", s.Subgroup)
 		}
 		fmt.Printf("    situation: %s\n", s.BClauseText)
-		variants := plotto.Variants(s.Text)
+		text, characters := s.Text, s.Characters
+		if *applyTransform {
+			text = plotto.ApplyTransform(text, ops)
+			characters = plotto.ApplyToCharacters(characters, ops)
+		}
+		variants := plotto.Variants(text)
 		if *neutral {
 			// With they/them both wordings say the same thing, so one is enough.
 			variants = variants[:1]
@@ -206,7 +217,10 @@ func runPlot(args []string) error {
 			}
 			fmt.Printf("    %s\n", variant)
 		}
-		fmt.Printf("    characters: %s\n", strings.Join(s.Characters, ", "))
+		fmt.Printf("    characters: %s\n", strings.Join(characters, ", "))
+		if *applyTransform && s.Transform != "" {
+			fmt.Printf("    transform: %s\n", s.Transform)
+		}
 	}
 	if chain.Terminal {
 		fmt.Printf("\nend of the chain: this atmosphere has no follow-up in the corpus.\n")

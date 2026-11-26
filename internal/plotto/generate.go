@@ -20,6 +20,7 @@ type Step struct {
 	Text        string
 	Via         string // "start", "lead-up" or "carry-on"
 	Characters  []string
+	Transform   string // Plotto's character operation to reach this step
 }
 
 // Chain is a plot: a starting conflict and the conflicts it leads into.
@@ -58,18 +59,22 @@ func (g *Generator) Chain(group string) (Chain, error) {
 
 	seen := map[string]bool{current.ID: true}
 	var chain Chain
+	pendingTransform := ""
 	for {
-		chain.Steps = append(chain.Steps, g.step(current, perm, via))
+		step := g.step(current, perm, via)
+		step.Transform = pendingTransform
+		chain.Steps = append(chain.Steps, step)
 		if len(chain.Steps) >= g.maxSteps {
 			return chain, nil
 		}
-		next, nextPerm, nextVia, ok := g.follow(current, perm, seen)
+		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, seen)
 		if !ok {
 			chain.Terminal = true
 			return chain, nil
 		}
 		seen[next.ID] = true
 		current, perm, via = next, nextPerm, nextVia
+		pendingTransform = transform
 	}
 }
 
@@ -92,7 +97,7 @@ func (g *Generator) step(c *Conflict, p Permutation, via string) Step {
 
 // follow picks an unused target from the lead-ups, or a carry-on when no lead-up
 // is available. The returned string names which kind was taken.
-func (g *Generator) follow(c *Conflict, p Permutation, seen map[string]bool) (*Conflict, Permutation, string, bool) {
+func (g *Generator) follow(c *Conflict, p Permutation, seen map[string]bool) (*Conflict, Permutation, string, string, bool) {
 	kinds := []struct {
 		name  string
 		links []Link
@@ -116,9 +121,13 @@ func (g *Generator) follow(c *Conflict, p Permutation, seen map[string]bool) (*C
 		}
 		link := candidates[g.rnd.IntN(len(candidates))]
 		next, _ := g.db.Conflict(link.TargetConflict)
-		return next, pickPermutation(g.rnd, next, link.TargetPermutations), kind.name, true
+		transform := ""
+		if link.Transform != nil {
+			transform = *link.Transform
+		}
+		return next, pickPermutation(g.rnd, next, link.TargetPermutations), kind.name, transform, true
 	}
-	return nil, Permutation{}, "", false
+	return nil, Permutation{}, "", "", false
 }
 
 // pickPermutation returns one permutation of c, restricted to the given letters
