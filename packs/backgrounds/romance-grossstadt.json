@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Romance Grossstadt",
+  "genre": "romance",
   "tokens": {
     "ORT": [
       "auf der Dachterrasse über dem Hinterhof",

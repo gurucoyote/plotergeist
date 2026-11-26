@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Mystery Grossstadt",
+  "genre": "mystery",
   "tokens": {
     "ORT": [
       "in der Pension am Hafen",

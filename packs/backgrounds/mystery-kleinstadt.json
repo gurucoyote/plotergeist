@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Mystery Kleinstadt",
+  "genre": "mystery",
   "tokens": {
     "ORT": [
       "im Bootshaus am See",

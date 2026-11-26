@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Romance Kleinstadt",
+  "genre": "romance",
   "tokens": {
     "ORT": [
       "am Bahnhof mit dem einen Bahnsteig",

@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Heist Grossstadt",
+  "genre": "heist",
   "tokens": {
     "ORT": [
       "in der Filiale am Hauptbahnhof",

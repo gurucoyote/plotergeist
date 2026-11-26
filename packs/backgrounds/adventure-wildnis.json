@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Adventure Wildnis",
+  "genre": "adventure",
   "tokens": {
     "ORT": [
       "am Rand der Siedlung aus Blech",

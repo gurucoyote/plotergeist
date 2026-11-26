@@ -15,8 +15,13 @@ import (
 // props and obligations that get filled into the placeholders a pack leaves open.
 // One deck, many settings - that is the point of the layer.
 type Background struct {
-	Format string              `json:"format"`
-	Name   string              `json:"name"`
+	Format string `json:"format"`
+	Name   string `json:"name"`
+	// Genre binds a setting to the deck it was written for. Two decks can ask for
+	// the same placeholders and still want different worlds: a heist in a city and
+	// a heist in the wilderness both use ORT, ANLASS, DING and ZIEL, yet a
+	// background written for one of them reads wrong in the other.
+	Genre  string              `json:"genre"`
 	Tokens map[string][]string `json:"tokens"`
 }
 
@@ -198,6 +203,18 @@ func collectTokens(s string, into map[string]bool) {
 // whether it can fill every placeholder. A corpus that asks for nothing makes the
 // background a silent no-op, which is an error, not a success.
 func CheckBackground(db *DB, bg *Background) error {
+	return CheckBackgroundAllowing(db, bg, false)
+}
+
+// CheckBackgroundAllowing is CheckBackground with the genre guard switchable. The
+// guard is a warning with teeth: using a setting of another genre is not always
+// nonsense (a heist can happen in the wilds), but it has to be a decision, not an
+// accident.
+func CheckBackgroundAllowing(db *DB, bg *Background, allowForeign bool) error {
+	if !allowForeign && db.Genre != "" && bg.Genre != "" && db.Genre != bg.Genre {
+		return fmt.Errorf("this setting is written for %q, the deck is %q (pass -cross to use it anyway)",
+			bg.Genre, db.Genre)
+	}
 	used := UsedTokens(db)
 	if len(used) == 0 {
 		return fmt.Errorf("this corpus asks for no placeholder, so a background would change nothing")

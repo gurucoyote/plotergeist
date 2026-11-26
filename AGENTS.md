@@ -35,6 +35,9 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   third-party notice). Keep its links a single graph: every card reachable from
   the first stage, every non-finale card with a way forward, or a chain dies
   before its ending.
+- Every deck and every background declares a `genre` (`heist`, `romance`,
+  `mystery`, `adventure`); a mismatch is refused and `-cross` overrides it. The
+  guard matters because heist and adventure ask for identical placeholders.
 - `packs/backgrounds/` holds the settings, named after the deck they fit: `heist-*`
   and `romance-*.json`. A background is a row of scenes: every token list has the
   same length, value i of each token belongs to scene i, and one scene is drawn per

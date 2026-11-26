@@ -60,6 +60,7 @@ plot flags:
   -neutral       rewrite he/she and roles into they/them
   -transform     apply the character operations (ch A to A-2, tr A & B) along the chain
   -clues N       draw N clue cards from a deck that has a clue layer
+  -cross         accept a background written for another genre
   -data PATH     corpus file (default data/plotto.json)
 `)
 }
@@ -119,6 +120,7 @@ func runValidate(args []string) error {
 	fs := flag.NewFlagSet("validate", flag.ExitOnError)
 	data := dataFlag(fs)
 	background := fs.String("background", "", "also check a background against the corpus")
+	cross := fs.Bool("cross", false, "use a background written for another genre")
 	fs.Parse(args)
 	db, err := load(*data)
 	if err != nil {
@@ -133,8 +135,9 @@ func runValidate(args []string) error {
 		if err != nil {
 			return err
 		}
-		if err := plotto.CheckBackground(db, bg); err != nil {
-			return err
+		if err := plotto.CheckBackgroundAllowing(db, bg, *cross); err != nil {
+			fmt.Printf("  %s\n", err)
+			return fmt.Errorf("background %s does not fit this corpus", *background)
 		}
 		missing, unused := plotto.ValidateBackground(db, bg)
 		fmt.Printf("background %q: %d tokens\n", bg.Name, len(bg.Tokens))
@@ -223,6 +226,7 @@ func runPlot(args []string) error {
 	clean := fs.Bool("clean", false, "drop Plotto's parenthetical annotations")
 	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
 	applyTransform := fs.Bool("transform", false, "apply Plotto's character operations along the chain")
+	cross := fs.Bool("cross", false, "use a background written for another genre")
 	background := fs.String("background", "", "background file that fills the pack's {{TOKENS}}")
 	clues := fs.Int("clues", 0, "draw N clue cards (decks with a clue layer only)")
 	fs.Parse(args)
@@ -253,7 +257,7 @@ func runPlot(args []string) error {
 		if err != nil {
 			return err
 		}
-		if err := plotto.CheckBackground(db, bg); err != nil {
+		if err := plotto.CheckBackgroundAllowing(db, bg, *cross); err != nil {
 			return fmt.Errorf("background %s: %w", *background, err)
 		}
 		// The background draws from its own source, so the same seed gives the

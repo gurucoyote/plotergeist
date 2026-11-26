@@ -15,6 +15,7 @@ import (
 type payload struct {
 	Meta       Meta
 	Language   string
+	Genre      string
 	Conflicts  []Conflict
 	Masterplot Masterplot
 	Symbols    []CharacterSymbol
@@ -66,6 +67,7 @@ func load(raw []byte, path string) (*DB, error) {
 		db := &DB{
 			Meta:             p.Meta,
 			Language:         lang,
+			Genre:            p.Genre,
 			Masterplot:       p.Masterplot,
 			CharacterSymbols: p.Symbols,
 			Conflicts:        p.Conflicts,
@@ -164,6 +166,7 @@ type Pack struct {
 	Format   string            `json:"format"`
 	Name     string            `json:"name"`
 	Language string            `json:"language"`
+	Genre    string            `json:"genre"`
 	Symbols  []CharacterSymbol `json:"symbols"`
 	Cards    []Card            `json:"cards"`
 	Endings  []EndCard         `json:"endings"`
@@ -176,7 +179,7 @@ func decodeCards(raw []byte) (payload, error) {
 	if err := json.Unmarshal(raw, &p); err != nil {
 		return payload{}, err
 	}
-	out := payload{Symbols: p.Symbols, Language: p.Language, Clues: p.Clues, Suspects: p.Suspects,
+	out := payload{Symbols: p.Symbols, Language: p.Language, Genre: p.Genre, Clues: p.Clues, Suspects: p.Suspects,
 		Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
 	index := map[string][]string{}
 	for _, e := range p.Endings {

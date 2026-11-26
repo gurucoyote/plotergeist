@@ -2,6 +2,7 @@
   "format": "plotgen-cards/1",
   "name": "Mystery Pack",
   "language": "de",
+  "genre": "mystery",
   "symbols": [
     {
       "symbol": "A",

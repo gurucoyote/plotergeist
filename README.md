@@ -83,6 +83,19 @@ plan, complication, betrayal and the squeeze, and ends on a finale card. The
 tests pin that every card is reachable from the first stage, that 300 seeds all
 reach a finale, and that at least eight of the twelve endings show up.
 
+### Which setting fits which deck
+
+Four decks, eight settings, and every setting belongs to one genre. `plotergeist
+validate -background X` says why a pair does not fit:
+
+    $ ./plotergeist validate -data packs/heist.json -background packs/backgrounds/adventure-wildnis.json
+    this setting is written for "adventure", the deck is "heist" (pass -cross to use it anyway)
+
+The reason this check exists: heist and adventure use the very same four
+placeholders, so the token test alone cannot tell the two worlds apart. A test
+walks the whole matrix and pins that a setting fits exactly the decks of its own
+genre.
+
 ## The adventure pack
 
 `packs/adventure.json` follows the skeleton of the 1931 Action-Adventure volume:

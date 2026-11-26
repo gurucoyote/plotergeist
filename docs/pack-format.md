@@ -103,6 +103,12 @@ How the layer behaves:
   all token lists of a file have the same length; the loader refuses a file where
   they do not. One scene is drawn per plot, which is what keeps place, target and
   prop of a story together.
+- Both the deck and the background may declare a `genre`. A deck and a setting of
+  different genres are refused, with the genre named in the message: heist and
+  adventure ask for the same four placeholders, so without this line the setting of
+  one would quietly pass on the deck of the other. `-cross` accepts a foreign
+  setting on purpose (a heist in the wilderness is a decision, not an accident).
+  A file without a genre is not blocked, so older corpora keep working.
 - The file name says which deck a background is written for: `heist-*`, `romance-*`.
   A background may offer tokens its deck does not ask for (a heist background has
   no `PFLICHT`), and `validate` only reports that as a note. What it does not

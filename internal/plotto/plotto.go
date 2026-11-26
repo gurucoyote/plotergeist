@@ -13,6 +13,7 @@ import (
 type DB struct {
 	Meta             Meta              `json:"meta"`
 	Language         string            `json:"-"`
+	Genre            string            `json:"-"`
 	Masterplot       Masterplot        `json:"masterplot"`
 	CharacterSymbols []CharacterSymbol `json:"characterSymbols"`
 	Conflicts        []Conflict        `json:"conflicts"`

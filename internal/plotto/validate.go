@@ -100,6 +100,9 @@ func (db *DB) Summary() string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "format: %s\n", db.Meta.Source)
 	fmt.Fprintf(&b, "language: %s\n", db.Language)
+	if db.Genre != "" {
+		fmt.Fprintf(&b, "genre: %s\n", db.Genre)
+	}
 	fmt.Fprintf(&b, "items: %d in %d groups\n", len(db.Conflicts), len(groups))
 	variants := 0
 	for _, c := range db.Conflicts {

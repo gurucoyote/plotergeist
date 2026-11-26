@@ -1,6 +1,7 @@
 {
   "format": "plotgen-background/1",
   "name": "Adventure Hafenstadt",
+  "genre": "adventure",
   "tokens": {
     "ORT": [
       "im Hafenbüro am Kai",
