@@ -1,0 +1,74 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Test Heist Pack",
+  "symbols": [
+    {"symbol": "A", "description": "the planner", "gender": "n", "relationOf": null},
+    {"symbol": "B", "description": "the safecracker", "gender": "n", "relationOf": null},
+    {"symbol": "C", "description": "the client", "gender": "n", "relationOf": null}
+  ],
+  "cards": [
+    {
+      "id": "h1",
+      "group": "Setup",
+      "subgroup": "Briefing",
+      "tags": ["heist"],
+      "situation": "A job is offered and the terms are wrong",
+      "characters": ["A", "C"],
+      "variants": [
+        {"letter": "a", "text": "C offers A a job that pays too well. A takes it anyway."},
+        {"letter": "b", "text": "C offers A a job that pays too well and A asks what the catch is."}
+      ],
+      "leadUps": [{"to": "h2", "transform": "ch A to A-2"}],
+      "carryOns": ["h3"]
+    },
+    {
+      "id": "h2",
+      "group": "Setup",
+      "tags": ["heist"],
+      "situation": "The crew is assembled",
+      "characters": ["A", "B"],
+      "variants": [{"text": "A-2 brings B in without telling anyone why."}],
+      "carryOns": ["h3"]
+    },
+    {
+      "id": "h3",
+      "group": "Complication",
+      "tags": ["heist"],
+      "situation": "A detail turns out to be a lie",
+      "characters": ["A", "B", "C"],
+      "variants": [{"text": "The floor plan A trusted is out of date."}],
+      "carryOns": ["h4", "h5"]
+    },
+    {
+      "id": "h4",
+      "group": "Complication",
+      "tags": ["heist"],
+      "situation": "Someone inside talks",
+      "characters": ["B"],
+      "variants": [{"text": "B is seen leaving a police station."}],
+      "carryOns": ["h6"]
+    },
+    {
+      "id": "h5",
+      "group": "Complication",
+      "tags": ["heist"],
+      "situation": "The client changes the terms",
+      "characters": ["A", "C"],
+      "variants": [{"text": "C demands the take be handed over before the exit."}],
+      "carryOns": ["h6"]
+    },
+    {
+      "id": "h6",
+      "group": "Climax",
+      "tags": ["heist"],
+      "situation": "The crew has to choose between the take and each other",
+      "characters": ["A", "B", "C"],
+      "variants": [{"text": "A can save the money or save B, not both."}]
+    }
+  ],
+  "endings": [
+    {"number": 1, "text": "The score holds and the crew walks", "cards": ["h6"]},
+    {"number": 2, "text": "The crew loses the money and keeps each other", "cards": ["h6"]},
+    {"number": 3, "text": "Everyone pays", "cards": ["h4"]}
+  ]
+}

@@ -35,6 +35,23 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
 - The JSON is data, not fixture: tests read it from `../../data/plotto.json` so that
   a replaced corpus breaks them loudly instead of passing on stale numbers.
 
+## Corpora
+
+- Two formats, chosen by content: `plotto-json` (miguelur83's export) and
+  `plotgen-cards/1`, our own pack shape (docs/pack-format.md).
+- A format is a `loader` entry in load.go: match function plus decoder. Adding a
+  corpus format adds an entry, not a branch in the generator.
+- Both loaders produce the same `Conflict`/`Permutation`/`Link` model, so a pack
+  gets transforms, climaxes and the neutral pass without extra code.
+- `situation` is the line printed above the wording. Plotto fills it from its
+  numbered b-clauses, a pack carries its own text.
+- `plotergeist validate` checks a corpus and exits non-zero on a fault. The shipped
+  Plotto export reports exactly one, the 3633 typo of 1928 - that is expected, a
+  pack has to report none.
+- Rules (weights, forbidden transitions, per-genre constraints) are NOT part of
+  the format yet. Do not invent them ad hoc; bookcraft's project profiles and
+  colliope's knowledge-base formats are the models to consult.
+
 ## Design
 
 - `internal/plotto` holds the loader (`Load`, lookups) and the generator

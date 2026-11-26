@@ -26,6 +26,8 @@ func main() {
 		err = runStats(os.Args[2:])
 	case "groups":
 		err = runGroups(os.Args[2:])
+	case "validate":
+		err = runValidate(os.Args[2:])
 	case "show":
 		err = runShow(os.Args[2:])
 	case "plot":
@@ -46,6 +48,7 @@ func usage() {
 
   plotergeist stats              corpus counts
   plotergeist groups             the three plot groups
+  plotergeist validate           check a corpus for shape errors
   plotergeist show <id>          one conflict with all permutations
   plotergeist plot [flags]       draw a plot
 
@@ -109,6 +112,27 @@ func runStats(args []string) error {
 	}
 	fmt.Printf("gendered words in the corpus: %d, after -neutral: %d\n", total, rest)
 	return nil
+}
+
+func runValidate(args []string) error {
+	fs := flag.NewFlagSet("validate", flag.ExitOnError)
+	data := dataFlag(fs)
+	fs.Parse(args)
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	fmt.Print(db.Summary())
+	problems := plotto.Validate(db)
+	if len(problems) == 0 {
+		fmt.Printf("no problems found\n")
+		return nil
+	}
+	fmt.Printf("%d problem(s):\n", len(problems))
+	for _, p := range problems {
+		fmt.Printf("  %s\n", p)
+	}
+	return fmt.Errorf("%d problem(s) in %s", len(problems), *data)
 }
 
 func runGroups(args []string) error {

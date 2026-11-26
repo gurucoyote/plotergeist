@@ -96,7 +96,7 @@ func (g *Generator) step(c *Conflict, p Permutation, via string) Step {
 		ConflictID:  c.ID,
 		Group:       c.Group,
 		BClause:     c.BClause,
-		BClauseText: g.db.BClause(c.BClause),
+		BClauseText: c.Situation,
 		Permutation: p.Letter,
 		Text:        p.Text,
 		Via:         via,

@@ -17,6 +17,13 @@ text is always the corpus.
     ./plotergeist show 214
     ./plotergeist plot -group "Love and Courtship" -steps 4 -seed 42 -clean -neutral
 
+Any corpus works the same way: `-data file.json`. Two formats are recognised, the
+Plotto export and our own pack format - see docs/pack-format.md. `plotergeist
+validate -data file.json` checks a corpus before you build on it.
+
+    ./plotergeist validate
+    ./plotergeist plot -data testdata/heist-pack.json -group Setup -steps 4 -seed 1
+
 `plot` flags:
 
 - `-group NAME` starting group: "Love and Courtship", "Married Life" or "Enterprise".

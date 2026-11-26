@@ -1,9 +1,6 @@
 package plotto
 
 import (
-	"encoding/json"
-	"fmt"
-	"os"
 	"regexp"
 	"slices"
 	"sort"
@@ -92,23 +89,12 @@ type Conflict struct {
 	Permutations []Permutation `json:"permutations"`
 	LeadUps      []string      `json:"leadUps"`
 	CarryOns     []string      `json:"carryOns"`
-}
 
-// Load reads the JSON export of the Plotto text and builds the lookup tables.
-func Load(path string) (*DB, error) {
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		return nil, fmt.Errorf("read %s: %w", path, err)
-	}
-	var db DB
-	if err := json.Unmarshal(raw, &db); err != nil {
-		return nil, fmt.Errorf("parse %s: %w", path, err)
-	}
-	if len(db.Conflicts) == 0 {
-		return nil, fmt.Errorf("%s holds no conflicts", path)
-	}
-	db.build()
-	return &db, nil
+	// Situation is the general situation of the item, the line the generator
+	// prints above the wording. Plotto keeps it in numbered b-clauses (and
+	// BClause names which); a pack writes its own text.
+	Situation string   `json:"-"`
+	Tags      []string `json:"-"`
 }
 
 func (db *DB) build() {
@@ -122,6 +108,12 @@ func (db *DB) build() {
 	}
 	for _, b := range db.Masterplot.BClauses {
 		db.bClauses[b.Number] = b.Text
+	}
+	for i := range db.Conflicts {
+		c := &db.Conflicts[i]
+		if c.Situation == "" {
+			c.Situation = db.bClauses[c.BClause]
+		}
 	}
 	db.cClauses = make(map[int]string, len(db.Masterplot.CClauses))
 	for _, c := range db.Masterplot.CClauses {
