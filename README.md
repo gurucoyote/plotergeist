@@ -83,6 +83,23 @@ plan, complication, betrayal and the squeeze, and ends on a finale card. The
 tests pin that every card is reachable from the first stage, that 300 seeds all
 reach a finale, and that at least eight of the twelve endings show up.
 
+## The mystery pack
+
+`packs/mystery.json` is a German mystery deck: 53 cards in seven stages (Der Fund,
+Die Tat, Die Zeugen, Spuren, Verdacht, Der Haken, Auflösung), 106 wordings and
+twelve endings. It is written for this project, so it is MIT like the code.
+
+Twenty-eight of its cards carry `{{ORT}}`, `{{ANLASS}}`, `{{DING}}` and `{{FUND}}`,
+and two settings ship with it (`mystery-grossstadt`, `mystery-kleinstadt`):
+
+    ./plotergeist plot -data packs/mystery.json -background packs/backgrounds/mystery-kleinstadt.json \
+        -group "Der Fund" -steps 9 -seed 5
+
+Nine steps is the full length: discovery, the first theory, witnesses, traces,
+suspicion, the detail that does not fit, and a resolution. The tests pin reachability,
+that every seed arrives at a resolution card, and that the settings never change the
+beats.
+
 ## The romance pack and the background layer
 
 `packs/romance.json` is a modern romance deck of 52 cards and twelve endings. It

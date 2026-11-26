@@ -1,0 +1,1833 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Mystery Pack",
+  "language": "de",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "die erste ermittelnde Person"
+    },
+    {
+      "symbol": "B",
+      "description": "die zweite ermittelnde Person"
+    },
+    {
+      "symbol": "C",
+      "description": "eine verdächtigte Person"
+    },
+    {
+      "symbol": "D",
+      "description": "eine zeugende Person"
+    },
+    {
+      "symbol": "E",
+      "description": "die vorgesetzte Stelle"
+    }
+  ],
+  "cards": [
+    {
+      "id": "fund1",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Etwas liegt an einem Ort, an dem es nicht liegen sollte.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ANLASS}} findet A {{ORT}} {{FUND}}. B ist zwanzig Minuten später da und sagt kein Wort."
+        },
+        {
+          "text": "B wird gerufen, weil {{ORT}} niemand mehr an die Tür geht."
+        }
+      ],
+      "subgroup": "Der Ort",
+      "leadUps": [
+        {
+          "to": "tat1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fund2"
+        },
+        {
+          "to": "zeug1"
+        }
+      ]
+    },
+    {
+      "id": "fund2",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Der Fund sieht nach einem Unfall aus.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Alles spricht für einen Unfall, bis A den Winkel sieht, in dem der Arm liegt."
+        },
+        {
+          "text": "B kniet nieder und merkt, dass der Boden darunter trocken ist, obwohl es die ganze Nacht geregnet hat."
+        }
+      ],
+      "subgroup": "Die Lage",
+      "leadUps": [
+        {
+          "to": "tat2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fund3"
+        },
+        {
+          "to": "zeug2"
+        }
+      ]
+    },
+    {
+      "id": "fund3",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Niemand will die erste Person sein, die es ausspricht.",
+      "characters": [
+        "A",
+        "B",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "A sagt es. B schweigt lange und sagt dann: ich kenne das Gesicht."
+        },
+        {
+          "text": "B ruft E an, und E sagt, das könne bis morgen warten."
+        }
+      ],
+      "subgroup": "Das Gesicht",
+      "leadUps": [
+        {
+          "to": "tat3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fund4"
+        },
+        {
+          "to": "zeug3"
+        }
+      ]
+    },
+    {
+      "id": "fund4",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Der Ort erzählt mehr als der Fund.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A findet {{ORT}} die Tür abgeschlossen, und der Schlüssel steckt innen."
+        },
+        {
+          "text": "A findet {{ORT}} eine offene Tür, und niemand kann sagen, seit wann."
+        }
+      ],
+      "subgroup": "Der Ort",
+      "leadUps": [
+        {
+          "to": "tat4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fund5"
+        },
+        {
+          "to": "zeug4"
+        }
+      ]
+    },
+    {
+      "id": "fund5",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Ein Detail passt nicht zur Uhrzeit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{ANLASS}} war {{ORT}} noch Betrieb, und das passt nicht zu dem, was A sieht."
+        },
+        {
+          "text": "Die Uhr {{ORT}} steht seit Stunden, und niemand hat es bemerkt."
+        }
+      ],
+      "subgroup": "Die Uhrzeit",
+      "leadUps": [
+        {
+          "to": "tat5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fund6"
+        },
+        {
+          "to": "zeug5"
+        }
+      ]
+    },
+    {
+      "id": "fund6",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Der Fund verschwindet.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Als A zurückkommt, findet A {{FUND}} nicht mehr, und der Boden ist gewischt."
+        },
+        {
+          "text": "B steckt {{FUND}} ein, um ihn zu schützen, und sagt es erst am Abend."
+        }
+      ],
+      "subgroup": "Das Verschwinden",
+      "leadUps": [
+        {
+          "to": "tat6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "fund7"
+        },
+        {
+          "to": "zeug6"
+        }
+      ]
+    },
+    {
+      "id": "fund7",
+      "group": "Der Fund",
+      "tags": [
+        "fund"
+      ],
+      "situation": "Jemand war vor der Ermittlung da.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Zwei Stühle stehen so, als hätte jemand gewartet."
+        },
+        {
+          "text": "A findet {{DING}} an einer Stelle, an der niemand aus dem Haus es hingelegt hätte."
+        }
+      ],
+      "subgroup": "Vor der Ermittlung",
+      "leadUps": [
+        {
+          "to": "tat7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug1"
+        },
+        {
+          "to": "zeug7"
+        }
+      ]
+    },
+    {
+      "id": "tat1",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Die erste Erklärung ist einfach und falsch.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A zeichnet den Weg nach, den die Person genommen haben muss, und der Weg endet {{ORT}}."
+        },
+        {
+          "text": "B sagt: hier kommt niemand rein, ohne gesehen zu werden. A glaubt es nicht."
+        }
+      ],
+      "subgroup": "Die erste Erklärung",
+      "leadUps": [
+        {
+          "to": "zeug1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat2"
+        },
+        {
+          "to": "spur1"
+        }
+      ]
+    },
+    {
+      "id": "tat2",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Es gibt eine zweite Erklärung, und die ist schlimmer.",
+      "characters": [
+        "A",
+        "B",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "A rechnet nach: {{ANLASS}} war {{ORT}} noch jemand, und diese Person hat nichts gesagt."
+        },
+        {
+          "text": "B findet heraus, dass als erstes E verständigt wurde, nicht die Rettung."
+        }
+      ],
+      "subgroup": "Die zweite Erklärung",
+      "leadUps": [
+        {
+          "to": "zeug2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat3"
+        },
+        {
+          "to": "spur2"
+        }
+      ]
+    },
+    {
+      "id": "tat3",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Die Zeitachse hat ein Loch.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Zwischen zwei und drei fehlt eine Stunde, und niemand kann sie füllen."
+        },
+        {
+          "text": "Der letzte Eintrag {{ORT}} wurde {{ANLASS}} geschrieben, und danach nichts."
+        }
+      ],
+      "subgroup": "Die Zeitachse",
+      "leadUps": [
+        {
+          "to": "zeug3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat4"
+        },
+        {
+          "to": "spur3"
+        }
+      ]
+    },
+    {
+      "id": "tat4",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Was fehlt, ist wichtiger als was da ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sucht {{DING}} und findet es nicht, und nur wer das Haus kennt, wusste, dass es dort lag."
+        },
+        {
+          "text": "Es fehlt nichts. Genau das ist das Problem."
+        }
+      ],
+      "subgroup": "Was fehlt",
+      "leadUps": [
+        {
+          "to": "zeug4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat5"
+        },
+        {
+          "to": "spur4"
+        }
+      ]
+    },
+    {
+      "id": "tat5",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Die Tat war nicht geplant, und das sieht man.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Weg ist kurz, und es liegen zu viele Spuren, als dass jemand ruhig gearbeitet hätte."
+        },
+        {
+          "text": "B sagt: wer das geplant hat, hätte die Tür geschlossen."
+        }
+      ],
+      "subgroup": "Der Ablauf",
+      "leadUps": [
+        {
+          "to": "zeug5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat6"
+        },
+        {
+          "to": "spur5"
+        }
+      ]
+    },
+    {
+      "id": "tat6",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Jemand hat aufgeräumt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Bemerkt wird es daran, dass {{ORT}} aufgeräumter ist als sonst."
+        },
+        {
+          "text": "Ein Stuhl steht zurück an seinem Platz, und nur A merkt, dass er vorher anders stand."
+        }
+      ],
+      "subgroup": "Das Aufräumen",
+      "leadUps": [
+        {
+          "to": "zeug6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "tat7"
+        },
+        {
+          "to": "spur6"
+        }
+      ]
+    },
+    {
+      "id": "tat7",
+      "group": "Die Tat",
+      "tags": [
+        "tat"
+      ],
+      "situation": "Die Tat hat ein Muster, wenn man zwei Fälle nebeneinander legt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A erinnert sich an etwas aus dem vorigen Jahr und sagt es B nicht sofort."
+        },
+        {
+          "text": "B findet {{DING}} und erkennt, dass es zu etwas passt, das vor Jahren {{ORT}} passiert ist."
+        }
+      ],
+      "subgroup": "Das Muster",
+      "leadUps": [
+        {
+          "to": "zeug7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur1"
+        },
+        {
+          "to": "spur7"
+        }
+      ]
+    },
+    {
+      "id": "zeug1",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Der erste Zeuge sagt zu viel.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C beschreibt, was {{ORT}} passiert ist, und beschreibt es genauer, als ein Blick erlaubt."
+        },
+        {
+          "text": "D sagt drei Sätze und schaut dabei zur Tür."
+        }
+      ],
+      "subgroup": "Zu viel",
+      "leadUps": [
+        {
+          "to": "spur1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug2"
+        },
+        {
+          "to": "verd1"
+        }
+      ]
+    },
+    {
+      "id": "zeug2",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Der zweite Zeuge sagt zu wenig.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D behauptet, {{ANLASS}} nicht da gewesen zu sein. B hat D gesehen."
+        },
+        {
+          "text": "C sagt, das gehe A nichts an, und schweigt dann."
+        }
+      ],
+      "subgroup": "Zu wenig",
+      "leadUps": [
+        {
+          "to": "spur2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug3"
+        },
+        {
+          "to": "verd2"
+        }
+      ]
+    },
+    {
+      "id": "zeug3",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Zwei Aussagen passen nicht zusammen.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C sagt, das Licht sei aus gewesen. D sagt, es sei an gewesen, und beide bleiben dabei."
+        },
+        {
+          "text": "Beide nennen dieselbe Uhrzeit, aber die Tür war nachweislich abgeschlossen."
+        }
+      ],
+      "subgroup": "Der Widerspruch",
+      "leadUps": [
+        {
+          "to": "spur3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug4"
+        },
+        {
+          "to": "verd3"
+        }
+      ]
+    },
+    {
+      "id": "zeug4",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Jemand aus dem Umfeld wird plötzlich wichtig.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C war zur Tatzeit {{ORT}}, und C erklärt das freiwillig, bevor A fragt."
+        },
+        {
+          "text": "D kennt {{DING}} und weiß, wem es gehört, ohne dass es je erwähnt wurde."
+        }
+      ],
+      "subgroup": "Das Umfeld",
+      "leadUps": [
+        {
+          "to": "spur4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug5"
+        },
+        {
+          "to": "verd4"
+        }
+      ]
+    },
+    {
+      "id": "zeug5",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Ein Zeuge schützt jemanden.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D weicht aus, wenn es um C geht, und nicht um sich selbst."
+        },
+        {
+          "text": "C erzählt zuerst die Geschichte von D, und zwar ausführlich."
+        }
+      ],
+      "subgroup": "Der Schutz",
+      "leadUps": [
+        {
+          "to": "spur5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug6"
+        },
+        {
+          "to": "verd5"
+        }
+      ]
+    },
+    {
+      "id": "zeug6",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Ein Zeuge verschwindet.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D ist {{ANLASS}} nicht erreichbar, und niemand weiß, wo D ist."
+        },
+        {
+          "text": "C ist zu Hause, aber die Tür bleibt zu, obwohl A klingelt."
+        }
+      ],
+      "subgroup": "Das Verschwinden",
+      "leadUps": [
+        {
+          "to": "spur6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug7"
+        },
+        {
+          "to": "verd6"
+        }
+      ]
+    },
+    {
+      "id": "zeug7",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Ein Zeuge sagt die Wahrheit und hilft nicht.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D sagt nur, was sich nachprüfen lässt, und nichts von dem, was es erklärt."
+        },
+        {
+          "text": "C hört zu, fragt einmal und sagt dann: fragen Sie jemand anders."
+        }
+      ],
+      "subgroup": "Die Wahrheit ohne Hilfe",
+      "leadUps": [
+        {
+          "to": "spur7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "zeug8"
+        },
+        {
+          "to": "verd7"
+        }
+      ]
+    },
+    {
+      "id": "zeug8",
+      "group": "Die Zeugen",
+      "tags": [
+        "zeugen"
+      ],
+      "situation": "Jemand belügt sich selbst, nicht A.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C erzählt die Geschichte so oft, dass C selbst daran glaubt."
+        },
+        {
+          "text": "D sagt: so war es nicht, und erzählt dann eine andere Version, die genauso falsch ist."
+        }
+      ],
+      "subgroup": "Der Selbstbetrug",
+      "leadUps": [
+        {
+          "to": "spur8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd1"
+        },
+        {
+          "to": "verd7"
+        }
+      ]
+    },
+    {
+      "id": "spur1",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Eine Spur ist zu sauber.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Tür ist abgeschlossen, und der Schlüssel liegt {{ORT}}, als wäre er hingelegt worden."
+        },
+        {
+          "text": "Jemand hat {{DING}} geputzt, und nur die Stelle, die niemand sieht, nicht."
+        }
+      ],
+      "subgroup": "Zu sauber",
+      "leadUps": [
+        {
+          "to": "verd1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur2"
+        },
+        {
+          "to": "hak1"
+        }
+      ]
+    },
+    {
+      "id": "spur2",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Eine Spur ist zu alt für diese Nacht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B findet {{FUND}}, und der ist nicht von heute."
+        },
+        {
+          "text": "Der Staub {{ORT}} ist an einer Stelle aufgewirbelt, und zwar vor Stunden."
+        }
+      ],
+      "subgroup": "Zu alt",
+      "leadUps": [
+        {
+          "to": "verd2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur3"
+        },
+        {
+          "to": "hak2"
+        }
+      ]
+    },
+    {
+      "id": "spur3",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Papiere erzählen eine andere Geschichte als Menschen.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Im Buch {{ORT}} fehlt eine Seite, und der Riss ist gerade."
+        },
+        {
+          "text": "{{ANLASS}} wurde etwas unterschrieben, das am nächsten Tag zurückgenommen wurde."
+        }
+      ],
+      "subgroup": "Papiere",
+      "leadUps": [
+        {
+          "to": "verd3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur4"
+        },
+        {
+          "to": "hak3"
+        }
+      ]
+    },
+    {
+      "id": "spur4",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Der Körper erzählt etwas, das niemand hören will.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A merkt, dass die Verletzung nicht zu dem passt, was C behauptet."
+        },
+        {
+          "text": "B zählt die Spuren am Boden und kommt auf zwei Personen, nicht auf eine."
+        }
+      ],
+      "subgroup": "Der Körper",
+      "leadUps": [
+        {
+          "to": "verd4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur5"
+        },
+        {
+          "to": "hak4"
+        }
+      ]
+    },
+    {
+      "id": "spur5",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Ein Gegenstand gehört niemandem.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Niemand erkennt {{DING}}, und das ist unmöglich in einem Haus, in dem alle alles kennen."
+        },
+        {
+          "text": "A findet {{DING}} in einer Tasche, die nicht zu der Person gehört, die sie trägt."
+        }
+      ],
+      "subgroup": "Niemandes Ding",
+      "leadUps": [
+        {
+          "to": "verd5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur6"
+        },
+        {
+          "to": "hak5"
+        }
+      ]
+    },
+    {
+      "id": "spur6",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Der Weg ist kürzer als gedacht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A findet einen Weg zwischen zwei Punkten, den niemand erwähnt hat."
+        },
+        {
+          "text": "B rechnet und merkt: die Person war schneller, als die Aussagen zulassen."
+        }
+      ],
+      "subgroup": "Der kurze Weg",
+      "leadUps": [
+        {
+          "to": "verd6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur7"
+        },
+        {
+          "to": "hak6"
+        }
+      ]
+    },
+    {
+      "id": "spur7",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Eine Spur führt aus dem Ort hinaus.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A findet {{ORT}} einen Ausgang, den der Plan nicht kennt."
+        },
+        {
+          "text": "Jemand hat etwas mitgenommen, und es ist nicht das, was fehlt."
+        }
+      ],
+      "subgroup": "Nach außen",
+      "leadUps": [
+        {
+          "to": "verd7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "spur8"
+        },
+        {
+          "to": "hak7"
+        }
+      ]
+    },
+    {
+      "id": "spur8",
+      "group": "Spuren",
+      "tags": [
+        "spuren"
+      ],
+      "situation": "Die Spuren passen zu einem Muster, das zu einfach ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Alles zeigt auf C, und A fragt sich, warum C mitgeholfen hat, es zu zeigen."
+        },
+        {
+          "text": "B sagt: wenn C es war, warum ist die Tür abgeschlossen, und warum von innen."
+        }
+      ],
+      "subgroup": "Das Muster",
+      "leadUps": [
+        {
+          "to": "verd7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak1"
+        },
+        {
+          "to": "hak7"
+        }
+      ]
+    },
+    {
+      "id": "verd1",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Der erste Verdacht trifft die falsche Person.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C wird verdächtigt, weil C an jedem Ort war, an dem man sein musste."
+        },
+        {
+          "text": "D wird verdächtigt, weil D geschwiegen hat, und Schweigen liest sich wie Schuld."
+        }
+      ],
+      "subgroup": "Der falsche Verdacht",
+      "leadUps": [
+        {
+          "to": "hak1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd2"
+        },
+        {
+          "to": "auf1"
+        }
+      ]
+    },
+    {
+      "id": "verd2",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Der zweite Verdacht trifft zu nah.",
+      "characters": [
+        "A",
+        "B",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "A verdächtigt E, und B widerspricht nicht."
+        },
+        {
+          "text": "B merkt, dass A jemanden schützt, und fragt nicht, wen."
+        }
+      ],
+      "subgroup": "Zu nah",
+      "leadUps": [
+        {
+          "to": "hak2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd3"
+        },
+        {
+          "to": "auf2"
+        }
+      ]
+    },
+    {
+      "id": "verd3",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Der Verdacht zerstört etwas.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C hört, dass C verdächtigt wird, und von da an sagt C nichts mehr."
+        },
+        {
+          "text": "D zieht sich zurück, und die Geschichte, die D hätte erzählen können, ist weg."
+        }
+      ],
+      "subgroup": "Der Schaden",
+      "leadUps": [
+        {
+          "to": "hak3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd4"
+        },
+        {
+          "to": "auf3"
+        }
+      ]
+    },
+    {
+      "id": "verd4",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Jemand drängt zu einer Lösung.",
+      "characters": [
+        "A",
+        "C",
+        "E"
+      ],
+      "variants": [
+        {
+          "text": "E will einen Namen, und zwar heute."
+        },
+        {
+          "text": "C sagt: es war ein Unfall, lasst es dabei."
+        }
+      ],
+      "subgroup": "Der Druck",
+      "leadUps": [
+        {
+          "to": "hak4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd5"
+        },
+        {
+          "to": "auf4"
+        }
+      ]
+    },
+    {
+      "id": "verd5",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Ein Motiv erscheint und verschwindet wieder.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Es gibt {{DING}}, das ein Motiv nahelegt, und niemand kann erklären, warum es an dieser Stelle lag."
+        },
+        {
+          "text": "B findet ein Motiv, das zu gut passt, und A traut ihm nicht."
+        }
+      ],
+      "subgroup": "Das Motiv",
+      "leadUps": [
+        {
+          "to": "hak5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd6"
+        },
+        {
+          "to": "auf5"
+        }
+      ]
+    },
+    {
+      "id": "verd6",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Der Fall wird öffentlich.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Fall wird {{ORT}} zum Gesprächsthema, und ab da redet jede Person mit."
+        },
+        {
+          "text": "Jemand erzählt die Geschichte falsch, und die falsche Version bleibt hängen."
+        }
+      ],
+      "subgroup": "Die Öffentlichkeit",
+      "leadUps": [
+        {
+          "to": "hak6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "verd7"
+        },
+        {
+          "to": "auf6"
+        }
+      ]
+    },
+    {
+      "id": "verd7",
+      "group": "Verdacht",
+      "tags": [
+        "verdacht"
+      ],
+      "situation": "Jemand gesteht, was nicht stimmt.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C sagt, C sei es gewesen, und kann den Weg nicht beschreiben."
+        },
+        {
+          "text": "D gesteht einen Diebstahl, der nichts mit dem Fall zu tun hat, und A versteht erst später, warum."
+        }
+      ],
+      "subgroup": "Das falsche Geständnis",
+      "leadUps": [
+        {
+          "to": "hak7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf1"
+        },
+        {
+          "to": "auf7"
+        }
+      ]
+    },
+    {
+      "id": "hak1",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Ein Detail lässt sich nicht wegerklären.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B findet {{DING}} an einer Stelle, an der es nur liegen kann, wenn jemand Zeit hatte."
+        },
+        {
+          "text": "A merkt, dass {{ORT}} etwas fehlt, das niemand mitgenommen haben dürfte."
+        }
+      ],
+      "subgroup": "Das Detail",
+      "leadUps": [
+        {
+          "to": "auf1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak2"
+        }
+      ]
+    },
+    {
+      "id": "hak2",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Die Aussage, auf der alles steht, bricht.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C wiederholt eine Uhrzeit und nennt beim zweiten Mal eine andere."
+        },
+        {
+          "text": "D hat etwas gesehen, das es nach eigener Aussage nicht geben kann."
+        }
+      ],
+      "subgroup": "Die Aussage",
+      "leadUps": [
+        {
+          "to": "auf2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak3"
+        }
+      ]
+    },
+    {
+      "id": "hak3",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Der Fall hat einen Zeugen, der nicht sprechen kann.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Person, die den Weg gesehen hat, ist nicht bereit, ihn zu beschreiben."
+        },
+        {
+          "text": "Es gibt eine Aufnahme, und niemand weiß, wer sie gemacht hat."
+        }
+      ],
+      "subgroup": "Der stumme Zeuge",
+      "leadUps": [
+        {
+          "to": "auf3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak4"
+        }
+      ]
+    },
+    {
+      "id": "hak4",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Jemand hat die Spuren gelegt, nicht die Tat begangen.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Spur ist zu gut platziert. A sagt: so sieht es aus, wenn jemand zeigen will."
+        },
+        {
+          "text": "B findet zwei Spuren, die sich widersprechen, und beide sind echt."
+        }
+      ],
+      "subgroup": "Die gelegte Spur",
+      "leadUps": [
+        {
+          "to": "auf4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak5"
+        }
+      ]
+    },
+    {
+      "id": "hak5",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Die Wahrheit ist peinlich, nicht kriminell.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C war {{ORT}}, und der Grund ist peinlich, nicht gefährlich."
+        },
+        {
+          "text": "D hat gelogen, um jemanden zu schützen, der nichts damit zu tun hat."
+        }
+      ],
+      "subgroup": "Das Peinliche",
+      "leadUps": [
+        {
+          "to": "auf5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak6"
+        }
+      ]
+    },
+    {
+      "id": "hak6",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Der Fall ist älter als gedacht.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B stößt auf {{FUND}}, an einer Stelle, an der er seit Jahren liegt."
+        },
+        {
+          "text": "A hört eine Geschichte, die {{ANLASS}} genauso passiert ist, und niemand hat es aufgeschrieben."
+        }
+      ],
+      "subgroup": "Der alte Fall",
+      "leadUps": [
+        {
+          "to": "auf6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "hak7"
+        }
+      ]
+    },
+    {
+      "id": "hak7",
+      "group": "Der Haken",
+      "tags": [
+        "haken"
+      ],
+      "situation": "Jemand hat gerechnet, dass A so denkt.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Die Spuren sind auf die erste Theorie abgestimmt, und genau das macht sie unglaubwürdig."
+        },
+        {
+          "text": "C sagt einen Satz, den nur jemand sagen kann, der A kennt."
+        }
+      ],
+      "subgroup": "Die Rechnung",
+      "leadUps": [
+        {
+          "to": "auf7"
+        },
+        {
+          "to": "auf8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "auf9"
+        }
+      ]
+    },
+    {
+      "id": "auf1",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Es war eine Person aus dem nächsten Umfeld.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sagt den Namen, und im Raum sagt niemand mehr etwas."
+        },
+        {
+          "text": "B hatte es zuerst gewusst und nicht geglaubt."
+        }
+      ],
+      "subgroup": "Auflösung 1",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf2",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Es war niemand aus dem Umfeld.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Die Person, die es war, war {{ORT}} ein einziges Mal, und nur A erinnert sich."
+        },
+        {
+          "text": "Alle haben die Person gesehen, und niemand hat sie angesehen."
+        }
+      ],
+      "subgroup": "Auflösung 2",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf3",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Es war ein Unfall, der keiner sein sollte.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Es gab keinen Plan, nur einen Moment, und danach jemanden, der ihn ordnen wollte."
+        },
+        {
+          "text": "Es war kein Verbrechen, und das macht es nicht besser."
+        }
+      ],
+      "subgroup": "Auflösung 3",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf4",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Die Wahrheit hilft niemandem.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A und B wissen es jetzt, und es ändert nichts an dem, was {{ORT}} gilt."
+        },
+        {
+          "text": "Was A herausgefunden hat, hätte A lieber nicht gewusst."
+        }
+      ],
+      "subgroup": "Auflösung 4",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf5",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Zwei Personen haben es gewusst.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "C und D haben geschwiegen, und zwar aus verschiedenen Gründen."
+        },
+        {
+          "text": "Zwei Menschen haben dasselbe gesehen und verschiedene Schlüsse daraus gezogen."
+        }
+      ],
+      "subgroup": "Auflösung 5",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf6",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Der Fall endet, weil jemand nachgibt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "E zieht die Sache zurück, und A sieht, dass E recht hat und es nicht sagt."
+        },
+        {
+          "text": "C sagt endlich alles, und die Akte liest sich schlechter als der Verdacht."
+        }
+      ],
+      "subgroup": "Auflösung 6",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf7",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Jemand wird beschuldigt, und es ist nicht die Person, die es war.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B weiß es, und A weiß es, und beide sagen nichts, weil der Beweis fehlt."
+        },
+        {
+          "text": "Die Akte schließt, und A unterschreibt etwas, das A nicht glaubt."
+        }
+      ],
+      "subgroup": "Auflösung 7",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf8",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Es war eine Tat aus Liebe, und niemand will das hören.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Der Grund ist so menschlich, dass A den Fall am liebsten fallen ließe."
+        },
+        {
+          "text": "A versteht die Person, und das ist das Schlimmste an dem Fall."
+        }
+      ],
+      "subgroup": "Auflösung 8",
+      "leadUps": [],
+      "carryOns": []
+    },
+    {
+      "id": "auf9",
+      "group": "Auflösung",
+      "tags": [
+        "aufloesung"
+      ],
+      "situation": "Der Fall ist gelöst, und der Ort bleibt unrein.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A geht als letzter {{ORT}} hinaus und schaltet das Licht aus."
+        },
+        {
+          "text": "Niemand spricht darüber, und die Leute deuten die Tür ab jetzt anders."
+        }
+      ],
+      "subgroup": "Auflösung 9",
+      "leadUps": [],
+      "carryOns": []
+    }
+  ],
+  "endings": [
+    {
+      "number": 1,
+      "text": "Der Fall wird gelöst, und der Preis dafür ist eine Freundschaft.",
+      "cards": [
+        "auf1",
+        "auf8"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "A benennt die Person, und alle glauben A.",
+      "cards": [
+        "auf1",
+        "auf5"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "A benennt die Person, und niemand glaubt A.",
+      "cards": [
+        "auf4",
+        "auf7"
+      ]
+    },
+    {
+      "number": 4,
+      "text": "Der Fall bleibt offen, und A weiß warum.",
+      "cards": [
+        "auf4",
+        "auf9"
+      ]
+    },
+    {
+      "number": 5,
+      "text": "Der falsche Verdacht löst sich, und die Person bleibt beschädigt.",
+      "cards": [
+        "auf7",
+        "auf5"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "Es bleibt bei Unfall, obwohl beide es besser wissen.",
+      "cards": [
+        "auf3",
+        "auf6"
+      ]
+    },
+    {
+      "number": 7,
+      "text": "Am Ende steht ein Dokument, und kein Mensch.",
+      "cards": [
+        "auf6",
+        "auf4"
+      ]
+    },
+    {
+      "number": 8,
+      "text": "E schweigt, und A behält das Wissen.",
+      "cards": [
+        "auf7",
+        "auf9"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "Zwei Menschen gehen mit derselben Wahrheit weiter, und jeder nennt sie anders.",
+      "cards": [
+        "auf5",
+        "auf8"
+      ]
+    },
+    {
+      "number": 10,
+      "text": "Der Ort verliert seine Unschuld, und der Fall wird zur Geschichte.",
+      "cards": [
+        "auf9",
+        "auf2"
+      ]
+    },
+    {
+      "number": 11,
+      "text": "Der Fall hat zwei Lösungen, und beide sind belegt.",
+      "cards": [
+        "auf2",
+        "auf8"
+      ]
+    },
+    {
+      "number": 12,
+      "text": "A und B kommen sich näher, weil sie dasselbe wissen.",
+      "cards": [
+        "auf8",
+        "auf3"
+      ]
+    }
+  ]
+}

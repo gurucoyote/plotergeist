@@ -120,8 +120,12 @@ How the layer behaves:
   - `PFLICHT` is a nominative noun phrase: "ein Haus, das verkauft werden soll".
   - `ZIEL` is an accusative object: "den Tresor hinter der Stahltür".
   A deck must not put its own preposition in front of a token, or the cases clash.
+  - `FUND` is an accusative object: "einen Handschuh, der zu keiner Person passt".
 - The core vocabulary, shared by every deck: `ORT`, `ANLASS`, `DING`. Deck-own
-  tokens come on top: `PFLICHT` for romance, `ZIEL` for heist.
+  tokens come on top: `PFLICHT` for romance, `ZIEL` for heist, `FUND` for mystery.
+- A value with a relative clause ("einen Handschuh, der zu keiner Person passt")
+  must sit at a place in the sentence where nothing follows it immediately, or the
+  clause swallows the next word.
 - A value at the start of a sentence is capitalised automatically.
 - A placeholder no background defines stays visible as {{X}}, and `validate` reports
   it. Nothing is silently blanked.

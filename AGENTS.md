@@ -42,6 +42,9 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   background for a deck that asks for no placeholder is an error.
 - `packs/heist.json` carries `{{ORT}}`, `{{ANLASS}}`, `{{ZIEL}}`, `{{DING}}` on
   nineteen of its cards, so the same job can be planned in a city or a small town.
+- `packs/mystery.json` is a German mystery deck, 53 cards, twelve endings, seven
+  stages from Der Fund to Auflösung, with `{{ORT}}`, `{{ANLASS}}`, `{{DING}}`,
+  `{{FUND}}` on 28 cards and two settings (`mystery-*`).
 - `packs/romance.json` is a modern romance deck, 52 cards, twelve endings, figures
   named only A/B/C/D and no gendered word anywhere (a test walks every card and
   ending). Its setting lives in `packs/backgrounds/*.json`: cards carry
