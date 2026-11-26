@@ -56,6 +56,15 @@ the flag.
 symbols. Taken from miguelur83/plotto-builder (`public/plotto.json`), which parses
 garykac/plotto's `plotto.txt`. The underlying text is public domain (Cook, 1928).
 
+## Licence
+
+- The text (Cook, 1928) is public domain: 1928 works entered the U.S. public
+  domain on 1 January 2024, and the author died in 1933.
+- `data/plotto.json` comes from miguelur83/plotto-builder and is MIT licensed.
+  The full notice sits in THIRD_PARTY_NOTICES.md and has to stay with the data.
+- garykac/plotto, the transcription upstream of the JSON, declares no licence. It
+  is not redistributed here.
+
 ## Limits
 
 - Character transforms are loaded but not applied. Plotto rewrites the characters

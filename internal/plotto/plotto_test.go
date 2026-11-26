@@ -2,6 +2,7 @@ package plotto
 
 import (
 	"math/rand/v2"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -240,6 +241,63 @@ func TestNeutralizeKeepsVerbAgreement(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestEveryChainHasAClimax(t *testing.T) {
+	db := loadReal(t)
+	for seed := uint64(0); seed < 100; seed++ {
+		chain := chainWithSeed(db, seed, "Love and Courtship", 3)
+		if chain.Climax.Text == "" {
+			t.Fatalf("seed %d: no climax", seed)
+		}
+		if chain.Climax.Clause < 1 || chain.Climax.Clause > 15 {
+			t.Fatalf("seed %d: climax %d outside 1..15", seed, chain.Climax.Clause)
+		}
+		if chain.Climax.Text != db.CClause(chain.Climax.Clause) {
+			t.Fatalf("seed %d: climax text does not match the clause", seed)
+		}
+	}
+}
+
+func TestFiledClimaxBelongsToTheLastConflict(t *testing.T) {
+	db := loadReal(t)
+	checked := 0
+	for seed := uint64(0); seed < 300; seed++ {
+		chain := chainWithSeed(db, seed, "Love and Courtship", 3)
+		if !chain.Climax.Planned {
+			continue
+		}
+		last := chain.Steps[len(chain.Steps)-1].ConflictID
+		if !slices.Contains(db.ClimaxesFor(last), chain.Climax.Clause) {
+			t.Fatalf("seed %d: clause %d is not filed under conflict %s",
+				seed, chain.Climax.Clause, last)
+		}
+		checked++
+	}
+	if checked == 0 {
+		t.Fatal("no planned climax among 300 chains - the index is probably empty")
+	}
+}
+
+func TestClimaxCoverage(t *testing.T) {
+	db := loadReal(t)
+	filed := 0
+	for _, c := range db.Conflicts {
+		if len(db.ClimaxesFor(c.ID)) > 0 {
+			filed++
+		}
+	}
+	if want := db.Meta.Counts["terminalConflicts"]; filed != want {
+		t.Errorf("conflicts with a filed climax: got %d, meta says %d", filed, want)
+	}
+	// Clause 15 carries no entry in the corpus index; the fallback has to be
+	// there for the other 589 conflicts and for this clause.
+	if db.CClause(15) == "" {
+		t.Error("c-clause 15 has no text")
+	}
+	if got := len(db.CClauseNumbers()); got != 15 {
+		t.Errorf("c-clauses: got %d, want 15", got)
 	}
 }
 

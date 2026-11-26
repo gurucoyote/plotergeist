@@ -222,10 +222,19 @@ func runPlot(args []string) error {
 			fmt.Printf("    transform: %s\n", s.Transform)
 		}
 	}
+	climax := chain.Climax.Text
+	if *neutral {
+		climax = plotto.Neutralize(climax)
+	}
+	source := "c-clause"
+	if !chain.Climax.Planned {
+		source = "c-clause, none filed under this conflict"
+	}
+	fmt.Printf("\nclimax (%s %d): %s\n", source, chain.Climax.Clause, climax)
 	if chain.Terminal {
-		fmt.Printf("\nend of the chain: this atmosphere has no follow-up in the corpus.\n")
+		fmt.Printf("end of the chain: this conflict has no follow-up in the corpus.\n")
 	} else {
-		fmt.Printf("\nstopped at the step limit; the corpus would carry on.\n")
+		fmt.Printf("stopped at the step limit; the corpus would carry on.\n")
 	}
 	return nil
 }

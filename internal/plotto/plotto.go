@@ -19,9 +19,11 @@ type DB struct {
 	CharacterSymbols []CharacterSymbol `json:"characterSymbols"`
 	Conflicts        []Conflict        `json:"conflicts"`
 
-	byID     map[string]*Conflict
-	byGroup  map[string][]*Conflict
-	bClauses map[int]string
+	byID        map[string]*Conflict
+	byGroup     map[string][]*Conflict
+	bClauses    map[int]string
+	cClauses    map[int]string
+	climaxIndex map[string][]int
 }
 
 type Meta struct {
@@ -37,9 +39,17 @@ type Clause struct {
 }
 
 type Masterplot struct {
-	AClauses []Clause `json:"aClauses"`
-	BClauses []Clause `json:"bClauses"`
-	CClauses []Clause `json:"cClauses"`
+	AClauses     []Clause            `json:"aClauses"`
+	BClauses     []Clause            `json:"bClauses"`
+	CClauses     []Clause            `json:"cClauses"`
+	BClauseIndex map[string]BIndex   `json:"bClauseIndex"`
+	CClauseIndex map[string][]string `json:"cClauseIndex"`
+}
+
+// BIndex lists the conflicts that sit under one b-clause.
+type BIndex struct {
+	Conflicts []string `json:"conflicts"`
+	Note      *string  `json:"note"`
 }
 
 type CharacterSymbol struct {
@@ -112,6 +122,26 @@ func (db *DB) build() {
 	}
 	for _, b := range db.Masterplot.BClauses {
 		db.bClauses[b.Number] = b.Text
+	}
+	db.cClauses = make(map[int]string, len(db.Masterplot.CClauses))
+	for _, c := range db.Masterplot.CClauses {
+		db.cClauses[c.Number] = c.Text
+	}
+	// The corpus files the climax the other way round: every c-clause lists the
+	// conflicts that can end in it. Reverse it, so a chain can ask "where can
+	// this conflict end?".
+	db.climaxIndex = make(map[string][]int)
+	for number, conflicts := range db.Masterplot.CClauseIndex {
+		n, err := strconv.Atoi(number)
+		if err != nil {
+			continue
+		}
+		for _, id := range conflicts {
+			db.climaxIndex[id] = append(db.climaxIndex[id], n)
+		}
+	}
+	for id := range db.climaxIndex {
+		sort.Ints(db.climaxIndex[id])
 	}
 	// A link of kind "sequence" names several conflicts in one entry. Expand it
 	// into plain refs so that walking the corpus needs one case only.
@@ -189,6 +219,28 @@ func (db *DB) InGroup(group string) []*Conflict {
 // conflict belongs to.
 func (db *DB) BClause(n int) string {
 	return db.bClauses[n]
+}
+
+// CClause returns the text of a masterplot c-clause, one of the fifteen ways a
+// plot can end.
+func (db *DB) CClause(n int) string {
+	return db.cClauses[n]
+}
+
+// ClimaxesFor returns the c-clauses the corpus files under one conflict. A
+// conflict without an entry can end in any climax.
+func (db *DB) ClimaxesFor(id string) []int {
+	return db.climaxIndex[id]
+}
+
+// CClauseNumbers returns every c-clause number in the corpus, sorted.
+func (db *DB) CClauseNumbers() []int {
+	numbers := make([]int, 0, len(db.cClauses))
+	for n := range db.cClauses {
+		numbers = append(numbers, n)
+	}
+	sort.Ints(numbers)
+	return numbers
 }
 
 // Subgroups returns the subgroup names of a group, sorted.

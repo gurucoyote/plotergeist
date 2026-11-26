@@ -23,10 +23,21 @@ type Step struct {
 	Transform   string // Plotto's character operation to reach this step
 }
 
-// Chain is a plot: a starting conflict and the conflicts it leads into.
+// Climax is the c-clause a plot ends in: one of the fifteen ways Plotto lets a
+// story finish. Planned is true when the corpus files the last conflict under
+// that climax; false means no entry existed and any climax was drawn.
+type Climax struct {
+	Clause  int
+	Text    string
+	Planned bool
+}
+
+// Chain is a plot: a starting conflict, the conflicts it leads into and the
+// climax it ends in.
 type Chain struct {
 	Steps    []Step
 	Terminal bool // true when the last step has no follow-up in the corpus
+	Climax   Climax
 }
 
 // Generator draws plots from the corpus with a seeded source, so the same seed
@@ -65,11 +76,13 @@ func (g *Generator) Chain(group string) (Chain, error) {
 		step.Transform = pendingTransform
 		chain.Steps = append(chain.Steps, step)
 		if len(chain.Steps) >= g.maxSteps {
+			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID)
 			return chain, nil
 		}
 		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, seen)
 		if !ok {
 			chain.Terminal = true
+			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID)
 			return chain, nil
 		}
 		seen[next.ID] = true
@@ -93,6 +106,19 @@ func (g *Generator) step(c *Conflict, p Permutation, via string) Step {
 		s.Subgroup = *c.Subgroup
 	}
 	return s
+}
+
+// climaxFor picks the c-clause the plot ends in. Where the corpus files the last
+// conflict under specific climaxes, one of those is drawn; otherwise any of the
+// fifteen.
+func (g *Generator) climaxFor(conflictID string) Climax {
+	if numbers := g.db.ClimaxesFor(conflictID); len(numbers) > 0 {
+		n := numbers[g.rnd.IntN(len(numbers))]
+		return Climax{Clause: n, Text: g.db.CClause(n), Planned: true}
+	}
+	all := g.db.CClauseNumbers()
+	n := all[g.rnd.IntN(len(all))]
+	return Climax{Clause: n, Text: g.db.CClause(n)}
 }
 
 // follow picks an unused target from the lead-ups, or a carry-on when no lead-up

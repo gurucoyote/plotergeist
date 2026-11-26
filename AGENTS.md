@@ -83,6 +83,16 @@ it honest:
 - The price is documented, not hidden: with "they" the text no longer says which
   of A and B is meant. The raw wording stays available.
 
+## Licence
+
+- The corpus text is public domain (Cook 1928; U.S. term ran out on 1 January
+  2024, the author died in 1933).
+- `data/plotto.json` is MIT licensed, from miguelur83/plotto-builder.
+  THIRD_PARTY_NOTICES.md carries the notice; it must not be removed, and any new
+  data source needs its licence recorded there before it is committed.
+- Do not add files from repositories without a declared licence (garykac/plotto
+  has none, eykd/plottoxml and akaalias/plotto-for-obsidian have none usable).
+
 ## Behaviour
 
 - Nothing silent: what does not work, the tool says, with an exit code.
