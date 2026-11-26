@@ -93,7 +93,7 @@ Its setting is not in the deck. The cards leave placeholders open (`{{ORT}}`,
 `{{ANLASS}}`, `{{DING}}`, `{{PFLICHT}}`) and a background file fills them:
 
     ./plotergeist plot -data packs/romance.json \
-        -background packs/backgrounds/kleinstadt.json \
+        -background packs/backgrounds/romance-kleinstadt.json \
         -group Begegnung -steps 8 -seed 11
 
 Two romance backgrounds ship with it (`romance-grossstadt`, `romance-kleinstadt`),
