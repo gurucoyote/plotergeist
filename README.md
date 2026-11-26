@@ -95,8 +95,10 @@ saying what the names should sound like:
     ...
     style: Lange Vornamen mit hartem Klang ...
 
-Three styles ship: `nordisch` (components, 1920 names), `kurz` (finished short
-names), `vornamen` (first names only). `-list` prints a style's header and its
+Five styles ship: `nordisch` (components, 1920 names), `kurz` (finished short
+names), `vornamen` (first names only), `kleinstadt` (village given names, family
+names built from a craft word plus -er) and `grossstadt` (both lists finished,
+because city names come from many languages). `-list` prints a style's header and its
 combinations. The format, including why a part may not be both prefix and ending,
 is in docs/name-format.md.
 

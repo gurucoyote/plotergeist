@@ -109,14 +109,24 @@ func partsProblem(what string, parts Parts) []string {
 
 // Draw builds one name.
 func (p *Pack) Draw(rng *rand.Rand) string {
-	given := upperFirst(build(p.Given, rng))
-	if p.Mode == "given" {
-		return given
+	return join(p.parts(rng))
+}
+
+// parts draws the pieces separately, so DrawMany can avoid repeating a given name
+// while there are unused ones left.
+func (p *Pack) parts(rng *rand.Rand) (given, family string) {
+	given = build(p.Given, rng)
+	if p.Mode == "given" || (len(p.Family.Fixed) == 0 && len(p.Family.Stem) == 0 && len(p.Family.Prefix) == 0) {
+		return given, ""
 	}
-	if len(p.Family.Fixed) == 0 && len(p.Family.Stem) == 0 && len(p.Family.Prefix) == 0 {
-		return given
+	return given, build(p.Family, rng)
+}
+
+func join(given, family string) string {
+	if family == "" {
+		return upperFirst(given)
 	}
-	return given + " " + upperFirst(build(p.Family, rng))
+	return upperFirst(given) + " " + upperFirst(family)
 }
 
 // DrawMany builds n distinct names. A small file can run out of combinations, so
@@ -125,19 +135,22 @@ func (p *Pack) Draw(rng *rand.Rand) string {
 func (p *Pack) DrawMany(rng *rand.Rand, n int) []string {
 	out := make([]string, 0, n)
 	seen := map[string]bool{}
-	// Four attempts per name, then give up on distinctness.
-	budget := n*4 + 8
+	usedGiven := map[string]bool{}
+	// A given name repeats only when its list is exhausted: four Idas in eight
+	// names reads like a fault, even though every full name is distinct.
+	budget := n*8 + 16
 	for len(out) < n {
-		if budget <= 0 {
-			out = append(out, p.Draw(rng))
-			continue
-		}
-		budget--
-		name := p.Draw(rng)
-		if seen[name] {
+		given, family := p.parts(rng)
+		name := join(given, family)
+		full := len(usedGiven) >= count(p.Given)
+		if seen[name] || (!full && usedGiven[given]) {
+			if budget--; budget <= 0 {
+				out = append(out, name)
+			}
 			continue
 		}
 		seen[name] = true
+		usedGiven[given] = true
 		out = append(out, name)
 	}
 	return out

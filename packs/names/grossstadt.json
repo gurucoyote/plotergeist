@@ -1,0 +1,42 @@
+{
+  "format": "plotgen-names/1",
+  "name": "Großstadt",
+  "mode": "full",
+  "style": "Namen aus einer Stadt, in der viele Herkünfte nebeneinander wohnen. Vornamen und Nachnamen sind fertige Listen, weil Stadtnamen aus ganz verschiedenen Sprachen kommen und sich nicht aus Silben bauen lassen; das ist Absicht und kein Mangel. Gut für Mietshaus, Amt, Bahnhof und jede Runde, in der Namen nach Anonymität klingen sollen.",
+  "given": {
+    "fixed": [
+      "Amara",
+      "Aylin",
+      "Deniz",
+      "Emre",
+      "Jonte",
+      "Leni",
+      "Mehmet",
+      "Milan",
+      "Nele",
+      "Nico",
+      "Ravi",
+      "Selin",
+      "Sofia",
+      "Tarek",
+      "Yara",
+      "Zoe"
+    ]
+  },
+  "family": {
+    "fixed": [
+      "Aydin",
+      "Berger",
+      "Demir",
+      "Falk",
+      "Hoffmann",
+      "Kowalski",
+      "Kraus",
+      "Novak",
+      "Petrov",
+      "Schulz",
+      "Weiß",
+      "Yildirim"
+    ]
+  }
+}

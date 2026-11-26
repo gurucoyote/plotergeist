@@ -63,6 +63,20 @@ components.
       ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 3 -seed 8 \
           -cast -names packs/names/nordisch.json
 
+## The five shipped styles
+
+| file | mode | built from | combinations |
+|---|---|---|---|
+| `nordisch.json` | full | given = prefix + stem, family = landscape word + sen/vik | 1920 |
+| `kurz.json` | full | both finished lists | 80 |
+| `vornamen.json` | given | finished list, one word | 16 |
+| `kleinstadt.json` | full | given finished, family = craft or place word + er | 260 |
+| `grossstadt.json` | full | both finished lists, mixed origins | 192 |
+
+`grossstadt` deliberately uses no components: city names come from many languages
+and a syllable machine would produce something that sounds like none of them. The
+style header says so, so a reader is not left wondering why this one file is a list.
+
 ## What is not in the format yet
 
 - No phonotactics beyond the doubled-part check. Whether "Ketgrim" sounds good is a

@@ -1,0 +1,50 @@
+{
+  "format": "plotgen-names/1",
+  "name": "Kleinstadt",
+  "mode": "full",
+  "style": "Namen, wie sie in einem Dorf seit Generationen vorkommen. Die Vornamen sind eine fertige Liste, gemischt und ohne Moden; die Nachnamen werden aus einem Handwerks- oder Ortswort und der Endung er gebaut, also Schmied, Mühl, Berg zu Schmieder, Mühler, Berger. Gut für Kleinstadt, Vereinsheim und alles, wo man Nachnamen nur einmal im Ort hört.",
+  "given": {
+    "fixed": [
+      "Anneliese",
+      "Bruno",
+      "Christa",
+      "Dieter",
+      "Edith",
+      "Erwin",
+      "Gerda",
+      "Günter",
+      "Helga",
+      "Horst",
+      "Ingrid",
+      "Karl",
+      "Liesel",
+      "Manfred",
+      "Rosi",
+      "Siegfried",
+      "Traute",
+      "Uwe",
+      "Waltraud",
+      "Willi"
+    ]
+  },
+  "family": {
+    "prefix": [
+      "Schmied",
+      "Mühl",
+      "Fisch",
+      "Wagn",
+      "Kell",
+      "Bäck",
+      "Dresch",
+      "Färb",
+      "Berg",
+      "Stein",
+      "Wies",
+      "Bach",
+      "Hof"
+    ],
+    "ending": [
+      "er"
+    ]
+  }
+}

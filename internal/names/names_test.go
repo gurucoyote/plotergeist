@@ -72,6 +72,28 @@ func utf8First(s string) (rune, int) {
 	return 0, 0
 }
 
+// A list of eight names with four times "Ingrid" reads like a fault, even when
+// every full name is distinct.
+func TestAGivenNameRepeatsOnlyWhenItsListIsSpent(t *testing.T) {
+	pack := shipped(t)["kleinstadt.json"]
+	if pack == nil {
+		t.Fatal("kleinstadt.json is missing")
+	}
+	for seed := uint64(0); seed < 20; seed++ {
+		seen := map[string]bool{}
+		for _, n := range pack.DrawMany(rand.New(rand.NewPCG(seed, seed)), 10) {
+			given, _, ok := strings.Cut(n, " ")
+			if !ok {
+				t.Fatalf("%q has no family name", n)
+			}
+			if seen[given] {
+				t.Fatalf("seed %d: %q came twice while its list was not spent", seed, given)
+			}
+			seen[given] = true
+		}
+	}
+}
+
 func TestAGivenOnlyStyleHasOneWord(t *testing.T) {
 	pack := shipped(t)["vornamen.json"]
 	if pack == nil {
