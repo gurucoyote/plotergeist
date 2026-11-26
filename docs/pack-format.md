@@ -63,6 +63,44 @@ The loader picks the format by content, so `-data file.json` works for both.
 Plotto export reports one problem by design: conflict 214 links to 3633, which
 does not exist. That is a typo of 1928, kept as it stands.
 
+## Backgrounds: the setting as its own layer
+
+A deck that should work in any setting writes placeholders instead of places:
+
+    "situation": "A ist {{ANLASS}} {{ORT}}."
+
+A background file fills them:
+
+    {
+      "format": "plotgen-background/1",
+      "name": "Kleinstadt",
+      "tokens": {
+        "ORT": ["am Bahnhof mit dem einen Bahnsteig", "auf dem Marktplatz am Samstag"],
+        "ANLASS": ["beim Dorffest", "beim Neujahrsempfang der Gemeinde"]
+      }
+    }
+
+    ./plotergeist validate -data packs/romance.json -background packs/backgrounds/kleinstadt.json
+    ./plotergeist plot -data packs/romance.json -background packs/backgrounds/kleinstadt.json \
+        -group Begegnung -steps 8 -seed 11
+
+How the layer behaves:
+
+- One value per placeholder per plot: the place stays the same place from the first
+  card to the ending, it does not jump between beats.
+- The background draws from its own source, so the same seed gives the same beats in
+  every setting. Only place, occasion, prop and obligation change.
+- Each token has exactly one grammatical role and the background supplies the case.
+  German declension is not done by the layer:
+  - `ORT` is a "where" phrase including its preposition: "am Bahnhof", "auf dem Marktplatz".
+  - `ANLASS` is a "wann/wobei" phrase: "beim Dorffest", "an einem ersten Arbeitstag".
+  - `DING` is an accusative object: "einen Schlüssel ohne Anhänger".
+  - `PFLICHT` is a nominative noun phrase: "ein Haus, das verkauft werden soll".
+  A deck must not put its own preposition in front of a token, or the cases clash.
+- A value at the start of a sentence is capitalised automatically.
+- A placeholder no background defines stays visible as {{X}}, and `validate` reports
+  it. Nothing is silently blanked.
+
 ## What is not in the format yet
 
 - Rules that decide which card may follow which. Today the links decide, and the

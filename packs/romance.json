@@ -1,0 +1,1751 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Romance Pack (settingfrei)",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "the first person"
+    },
+    {
+      "symbol": "B",
+      "description": "the second person"
+    },
+    {
+      "symbol": "C",
+      "description": "a third person"
+    },
+    {
+      "symbol": "D",
+      "description": "someone from the past"
+    }
+  ],
+  "cards": [
+    {
+      "id": "be1",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "A und B sind am selben Ort, aus zwei verschiedenen Gründen.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A ist {{ANLASS}} {{ORT}}. B ist dort, weil B dort arbeitet, und hat keine Zeit für A."
+        },
+        {
+          "text": "{{ANLASS}} bringt A und B an denselben Tisch. Beide haben eine Ausrede vorbereitet, um früh zu gehen."
+        }
+      ],
+      "subgroup": "Der Ort",
+      "leadUps": [
+        {
+          "to": "na1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung1"
+        },
+        {
+          "to": "na2"
+        }
+      ]
+    },
+    {
+      "id": "be2",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "Der erste Satz ist falsch, und beide merken es.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sagt den Satz, den A allen sagt. B antwortet nicht darauf, sondern auf das, was A nicht gesagt hat."
+        },
+        {
+          "text": "B nennt A beim falschen Namen. A lässt es stehen, und B merkt es."
+        }
+      ],
+      "subgroup": "Der erste Satz",
+      "leadUps": [
+        {
+          "to": "na2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung2"
+        },
+        {
+          "to": "na3"
+        }
+      ]
+    },
+    {
+      "id": "be3",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "Ein Zufall, der zweimal passiert.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Zwei Wochen später steht B wieder {{ORT}}, an derselben Stelle, mit demselben Getränk."
+        },
+        {
+          "text": "A hat {{DING}} liegen lassen. B bringt es zurück, ohne dass jemand darum gebeten hätte."
+        }
+      ],
+      "subgroup": "Der Zufall",
+      "leadUps": [
+        {
+          "to": "na3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung3"
+        },
+        {
+          "to": "na4"
+        }
+      ]
+    },
+    {
+      "id": "be4",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "Es gibt eine Verabredung, die keine ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Niemand hat gesagt, dass es ein Treffen ist. Beide kommen pünktlich."
+        },
+        {
+          "text": "B schickt eine Nachricht um Mitternacht, und A antwortet um Mitternacht, ohne nachzudenken."
+        }
+      ],
+      "subgroup": "Die Verabredung",
+      "leadUps": [
+        {
+          "to": "na4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung4"
+        },
+        {
+          "to": "na5"
+        }
+      ]
+    },
+    {
+      "id": "be5",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "Jemand anderes merkt es zuerst.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C sagt zu A: mit B redest du anders. A widerspricht zu schnell."
+        },
+        {
+          "text": "C fragt B nach A. B weicht aus, und C merkt es und sagt nichts."
+        }
+      ],
+      "subgroup": "Der Blick von außen",
+      "leadUps": [
+        {
+          "to": "na5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung5"
+        },
+        {
+          "to": "na6"
+        }
+      ]
+    },
+    {
+      "id": "be6",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "Die erste Berührung, und was danach passiert.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A legt die Hand auf Bs Arm, um etwas zu zeigen, und lässt die Hand dort."
+        },
+        {
+          "text": "Beim Abschied streifen sich die Hände, und beide tun, als wäre nichts gewesen."
+        }
+      ],
+      "subgroup": "Die Berührung",
+      "leadUps": [
+        {
+          "to": "na6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung6"
+        },
+        {
+          "to": "na7"
+        }
+      ]
+    },
+    {
+      "id": "be7",
+      "group": "Begegnung",
+      "tags": [
+        "begegnung"
+      ],
+      "situation": "Ein Abend, der länger dauert als geplant.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Aus einem Kaffee {{ORT}} werden drei Stunden, und niemand schaut auf die Uhr."
+        },
+        {
+          "text": "Der letzte Zug fährt, und A bleibt sitzen, obwohl A weiß, dass es keinen mehr gibt."
+        }
+      ],
+      "subgroup": "Der Abend",
+      "leadUps": [
+        {
+          "to": "na7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "reibung7"
+        },
+        {
+          "to": "na8"
+        }
+      ]
+    },
+    {
+      "id": "na1",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "A erzählt etwas, das A niemandem erzählt hat.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A erzählt, wie {{PFLICHT}} entstanden ist, und zwar die ganze Geschichte, nicht die kurze Fassung."
+        },
+        {
+          "text": "A fängt an zu erzählen und bricht mittendrin ab. B fragt nicht weiter, und das ist die richtige Antwort."
+        }
+      ],
+      "subgroup": "Ein Geständnis",
+      "leadUps": [
+        {
+          "to": "reibung1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na2"
+        }
+      ]
+    },
+    {
+      "id": "na2",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "B zeigt A einen Ort, den B nicht teilt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B nimmt A mit, {{ORT}}, und sagt: hier war ich noch mit niemandem."
+        },
+        {
+          "text": "B hat einen Schlüssel zu einem Raum, in dem außer B niemand etwas zu suchen hat, und gibt den Schlüssel an A."
+        }
+      ],
+      "subgroup": "Der eigene Ort",
+      "leadUps": [
+        {
+          "to": "reibung2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na3"
+        }
+      ]
+    },
+    {
+      "id": "na3",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "Es gibt eine Gewohnheit, die nur zwischen A und B gilt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Sonntags um elf schickt B ein Foto, und A antwortet mit einem Satz, und das ist der ganze Sonntag."
+        },
+        {
+          "text": "A bestellt für B mit, ohne zu fragen, und bestellt seit Wochen richtig."
+        }
+      ],
+      "subgroup": "Die Gewohnheit",
+      "leadUps": [
+        {
+          "to": "reibung3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na4"
+        }
+      ]
+    },
+    {
+      "id": "na4",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "Jemand fragt nach der Zukunft, und A antwortet zu ehrlich.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C fragt, wo das hinführen soll. A sagt es genau, und C schaut A danach anders an."
+        },
+        {
+          "text": "B fragt beiläufig nach dem nächsten Jahr. A antwortet, als wäre die Frage ernst gewesen."
+        }
+      ],
+      "subgroup": "Die Frage",
+      "leadUps": [
+        {
+          "to": "reibung4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na5"
+        }
+      ]
+    },
+    {
+      "id": "na5",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "A braucht Hilfe und lässt Hilfe zu.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A ist krank und ruft nicht an. B steht trotzdem vor der Tür, mit Suppe und ohne Erklärung."
+        },
+        {
+          "text": "A kann eine Nacht nicht allein bleiben, und B bleibt, und keiner sagt etwas darüber."
+        }
+      ],
+      "subgroup": "Die Schwäche",
+      "leadUps": [
+        {
+          "to": "reibung5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na6"
+        }
+      ]
+    },
+    {
+      "id": "na6",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "B hat eine Seite, die A nicht kennt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B wird laut, als es um {{DING}} geht, und hört sofort auf, und sagt nichts mehr."
+        },
+        {
+          "text": "A hört B mit C reden, in einem Ton, den A nie gehört hat."
+        }
+      ],
+      "subgroup": "Die andere Seite",
+      "leadUps": [
+        {
+          "to": "reibung6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na7"
+        }
+      ]
+    },
+    {
+      "id": "na7",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "Ein Geschenk, das zu viel sagt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B schenkt A etwas, das A einmal beiläufig erwähnt hat, vor Monaten."
+        },
+        {
+          "text": "A gibt B {{DING}}, und B versteht sofort, was das bedeutet, und nimmt es trotzdem."
+        }
+      ],
+      "subgroup": "Das Geschenk",
+      "leadUps": [
+        {
+          "to": "reibung7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na8"
+        }
+      ]
+    },
+    {
+      "id": "na8",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "Zwei Menschen aus dem Umfeld reden über A und B, und A hört es.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C sagt zu jemandem am Telefon, dass A und B schon längst ein Paar sind. A steht daneben."
+        },
+        {
+          "text": "B hört A sagen, dass hier nichts läuft, und B geht in diesem Moment zur Tür herein."
+        }
+      ],
+      "subgroup": "Die Rede",
+      "leadUps": [
+        {
+          "to": "reibung8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na9"
+        }
+      ]
+    },
+    {
+      "id": "na9",
+      "group": "Nähe",
+      "tags": [
+        "naehe"
+      ],
+      "situation": "Der erste Kuss, oder fast.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Es passiert {{ORT}}, zwischen zwei Sätzen, ohne Ankündigung."
+        },
+        {
+          "text": "A lehnt sich vor, und B weicht zurück, und dann ist es eine Sekunde zu spät für beides."
+        }
+      ],
+      "subgroup": "Der Kuss",
+      "leadUps": [
+        {
+          "to": "reibung9"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch1"
+        }
+      ]
+    },
+    {
+      "id": "reibung1",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "Verschiedene Vorstellungen von Nähe.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A will jeden Tag hören, wie es war. B will nicht jeden Tag gefragt werden."
+        },
+        {
+          "text": "B braucht Wochen, um sich zu öffnen. A hält das für Desinteresse."
+        }
+      ],
+      "subgroup": "Nähe",
+      "leadUps": [
+        {
+          "to": "bruch1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na1"
+        },
+        {
+          "to": "reibung2"
+        }
+      ]
+    },
+    {
+      "id": "reibung2",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "Eine alte Geschichte, die B nicht loslässt.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D war vor A da, und B vergleicht, ohne es zu sagen."
+        },
+        {
+          "text": "B erzählt von D nur in Andeutungen, und A hört jede davon."
+        }
+      ],
+      "subgroup": "Alte Geschichte",
+      "leadUps": [
+        {
+          "to": "bruch2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na2"
+        },
+        {
+          "to": "reibung3"
+        }
+      ]
+    },
+    {
+      "id": "reibung3",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "A arbeitet zu viel, und B wartet, und sagt nichts.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B wartet eine Stunde {{ORT}}, dann zwei, dann geht B."
+        },
+        {
+          "text": "A sagt dreimal ab, und beim vierten Mal sagt B: lass es."
+        }
+      ],
+      "subgroup": "Zeit",
+      "leadUps": [
+        {
+          "to": "bruch3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na3"
+        },
+        {
+          "to": "reibung4"
+        }
+      ]
+    },
+    {
+      "id": "reibung4",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "C will etwas von A, und A merkt nicht, wie das bei B ankommt.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C ruft an, als A und B zusammen sind, und A redet zwanzig Minuten."
+        },
+        {
+          "text": "C sitzt beim Abendessen mit am Tisch, und B macht Witze, die nur B versteht."
+        }
+      ],
+      "subgroup": "Zwei Fronten",
+      "leadUps": [
+        {
+          "to": "bruch4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na4"
+        },
+        {
+          "to": "reibung5"
+        }
+      ]
+    },
+    {
+      "id": "reibung5",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "Ein Versprechen, das A gegeben hat, bevor B da war.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "A hat C etwas zugesagt, bevor A B kannte, und jetzt steht A dazu, gegen B."
+        },
+        {
+          "text": "{{PFLICHT}} bindet A an einen Ort, und B hat keine Lust mehr, darauf zu warten."
+        }
+      ],
+      "subgroup": "Altes Versprechen",
+      "leadUps": [
+        {
+          "to": "bruch5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na5"
+        },
+        {
+          "to": "reibung6"
+        }
+      ]
+    },
+    {
+      "id": "reibung6",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "B sagt etwas Verletzendes, und meint es halb so.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B sagt, dass A immer dasselbe macht. Es stimmt, aber A verzeiht es nicht, weil B es so gesagt hat."
+        },
+        {
+          "text": "B sagt: das geht dich nichts an. Danach schweigen beide zu lange."
+        }
+      ],
+      "subgroup": "Der Satz",
+      "leadUps": [
+        {
+          "to": "bruch6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na6"
+        },
+        {
+          "to": "reibung7"
+        }
+      ]
+    },
+    {
+      "id": "reibung7",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "A hält etwas zurück, und B merkt es an einer Kleinigkeit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A schaut auf das Telefon, wenn eine Nachricht kommt, und legt es dann weg."
+        },
+        {
+          "text": "B findet {{DING}} in As Tasche und legt es zurück, ohne zu fragen."
+        }
+      ],
+      "subgroup": "Der Rest",
+      "leadUps": [
+        {
+          "to": "bruch7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na7"
+        },
+        {
+          "to": "reibung8"
+        }
+      ]
+    },
+    {
+      "id": "reibung8",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "Zwei Termine zur selben Zeit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B hat an genau diesem Abend etwas, das nicht verschoben werden kann. A hat auch etwas."
+        },
+        {
+          "text": "C hat beide eingeladen, ohne zu sagen, dass die andere Person auch kommt."
+        }
+      ],
+      "subgroup": "Termine",
+      "leadUps": [
+        {
+          "to": "bruch8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "na8"
+        },
+        {
+          "to": "reibung9"
+        }
+      ]
+    },
+    {
+      "id": "reibung9",
+      "group": "Reibung",
+      "tags": [
+        "reibung"
+      ],
+      "situation": "Die Frage, was das hier ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B fragt es direkt {{ORT}}, und A antwortet mit einer Frage."
+        },
+        {
+          "text": "A sagt: ich bin gern hier. B hört, was A nicht gesagt hat."
+        }
+      ],
+      "subgroup": "Die Definition",
+      "leadUps": [
+        {
+          "to": "bruch3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch1"
+        }
+      ]
+    },
+    {
+      "id": "bruch1",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "Eine Entscheidung, die B ohne A trifft.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B nimmt die Stelle in der anderen Stadt und sagt es A, als wäre es beschlossen."
+        },
+        {
+          "text": "B zieht aus, bevor A die Chance hatte, etwas zu sagen."
+        }
+      ],
+      "subgroup": "Die Entscheidung",
+      "leadUps": [
+        {
+          "to": "entscheidung1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch2"
+        }
+      ]
+    },
+    {
+      "id": "bruch2",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "Ein Geständnis zu spät.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C sagt es A, weil B es nicht getan hat."
+        },
+        {
+          "text": "A sagt es in der Nacht, in der B schon gepackt hat."
+        }
+      ],
+      "subgroup": "Zu spät",
+      "leadUps": [
+        {
+          "to": "entscheidung2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch3"
+        }
+      ]
+    },
+    {
+      "id": "bruch3",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "Der Streit, nach dem beide recht haben.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A wirft B vor, dass B ausweicht. B wirft A vor, dass A drängt. Beides ist wahr."
+        },
+        {
+          "text": "Es geht zwanzig Minuten lang um {{DING}} und die ganze Zeit um etwas anderes."
+        }
+      ],
+      "subgroup": "Der Streit",
+      "leadUps": [
+        {
+          "to": "entscheidung3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch4"
+        }
+      ]
+    },
+    {
+      "id": "bruch4",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "A geht, ohne zu erklären warum.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A packt eine Tasche, sagt bis nächste Woche und kommt nicht wieder."
+        },
+        {
+          "text": "A nimmt {{DING}} mit, und damit weiß B genug."
+        }
+      ],
+      "subgroup": "Ohne Erklärung",
+      "leadUps": [
+        {
+          "to": "entscheidung4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch5"
+        }
+      ]
+    },
+    {
+      "id": "bruch5",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "Ein Dritter benutzt die Wahrheit als Waffe.",
+      "characters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C erzählt B etwas Wahres, das A verschwiegen hat, und C nennt den Zeitpunkt gut."
+        },
+        {
+          "text": "D meldet sich bei A, mit einem alten Foto und einer Frage, die keine Antwort braucht."
+        }
+      ],
+      "subgroup": "Die Waffe",
+      "leadUps": [
+        {
+          "to": "entscheidung5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch6"
+        }
+      ]
+    },
+    {
+      "id": "bruch6",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "A sucht {{DING}} und merkt dabei, dass noch etwas anderes fehlt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sucht {{DING}} und merkt erst beim Suchen, was daran gehangen hat."
+        },
+        {
+          "text": "B hat {{DING}} zurückgegeben, und damit auch den Grund, wiederzukommen."
+        }
+      ],
+      "subgroup": "Der Verlust",
+      "leadUps": [
+        {
+          "to": "entscheidung6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch7"
+        }
+      ]
+    },
+    {
+      "id": "bruch7",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "Eine Nachricht, die nicht beantwortet wird.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A schreibt dreimal, und beim dritten Mal ohne Fragezeichen."
+        },
+        {
+          "text": "B lässt die Nachricht stehen, liest die Nachricht lange später und antwortet dann nicht."
+        }
+      ],
+      "subgroup": "Schweigen",
+      "leadUps": [
+        {
+          "to": "entscheidung7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "bruch8"
+        }
+      ]
+    },
+    {
+      "id": "bruch8",
+      "group": "Bruch",
+      "tags": [
+        "bruch"
+      ],
+      "situation": "B trifft jemanden Neues, und A erfährt es von C.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C sagt es beiläufig, und A reagiert so, dass C sich entschuldigt."
+        },
+        {
+          "text": "A sieht es auf einem Foto und schaut länger hin, als A zugeben würde."
+        }
+      ],
+      "subgroup": "Der Nächste",
+      "leadUps": [
+        {
+          "to": "entscheidung8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung5"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung1",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "A muss wählen zwischen B und etwas, das A sich aufgebaut hat.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{PFLICHT}} ist der eine Weg, A der andere, und beides gleichzeitig geht nicht."
+        },
+        {
+          "text": "A hat drei Tage zum Antworten, und zwei davon ist A {{ORT}}."
+        }
+      ],
+      "subgroup": "Die Wahl",
+      "leadUps": [
+        {
+          "to": "ende1"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung2"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung2",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "B macht einen Schritt zurück, um zu sehen, ob A folgt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B sagt nichts mehr als nötig, und A merkt nach vier Tagen, warum."
+        },
+        {
+          "text": "B zieht sich aus allem heraus, was nicht Pflicht ist, und wartet."
+        }
+      ],
+      "subgroup": "Der Schritt zurück",
+      "leadUps": [
+        {
+          "to": "ende2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung3"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung3",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "Ein Ort, den beide kennen, und ein Gespräch, das lange fällig war.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Es passiert {{ORT}}, an einem Nachmittag, an dem niemand Zeit hat."
+        },
+        {
+          "text": "Beide sagen den ersten Satz gleichzeitig und lachen dann, und danach wird es ernst."
+        }
+      ],
+      "subgroup": "Das Gespräch",
+      "leadUps": [
+        {
+          "to": "ende3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung4"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung4",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "A sagt es endlich, und es ist zu spät oder genau richtig.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sagt es in einem Satz von sechs Wörtern, und danach ist der Raum anders."
+        },
+        {
+          "text": "A sagt es und merkt, dass B es längst wusste."
+        }
+      ],
+      "subgroup": "Der Satz",
+      "leadUps": [
+        {
+          "to": "ende4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung5"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung5",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "Jemand außerhalb entscheidet, und A und B müssen sich dazu verhalten.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C hat eine Entscheidung für beide getroffen, und jetzt liegt die Entscheidung auf dem Tisch."
+        },
+        {
+          "text": "{{PFLICHT}} zwingt zu einer Antwort, und A und B geben unterschiedliche."
+        }
+      ],
+      "subgroup": "Von außen",
+      "leadUps": [
+        {
+          "to": "ende5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung6"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung6",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "{{PFLICHT}} ist nicht das, was A gesagt hat.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Was A gesagt hat, als {{PFLICHT}} zur Sprache kam, war die halbe Wahrheit, und C sagt die andere Hälfte."
+        },
+        {
+          "text": "B findet heraus, was {{PFLICHT}} wirklich bedeutet, und fragt A nicht danach."
+        }
+      ],
+      "subgroup": "Das Wahre",
+      "leadUps": [
+        {
+          "to": "ende6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung7"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung7",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "Ein Abschied, der geplant war, und dann nicht stattfindet.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A steht {{ORT}} und wartet auf B, und B kommt nicht, und A bleibt trotzdem."
+        },
+        {
+          "text": "B hat alles gepackt und steht dann im Flur, ohne zu gehen."
+        }
+      ],
+      "subgroup": "Der Abschied",
+      "leadUps": [
+        {
+          "to": "ende7"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung8"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung8",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "A und B stehen vor derselben Tür, und beide zögern.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Keiner klopft, und die Nachbarin fragt, ob alles in Ordnung ist."
+        },
+        {
+          "text": "A hat den Schlüssel und gibt den Schlüssel an B, und B gibt den Schlüssel zurück."
+        }
+      ],
+      "subgroup": "Die Tür",
+      "leadUps": [
+        {
+          "to": "ende8"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "entscheidung9"
+        }
+      ]
+    },
+    {
+      "id": "entscheidung9",
+      "group": "Entscheidung",
+      "tags": [
+        "entscheidung"
+      ],
+      "situation": "Was A nicht sagen kann, zeigt A.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A bringt {{DING}} mit und legt es B hin, und das ist die ganze Erklärung."
+        },
+        {
+          "text": "A bleibt eine Nacht, ohne etwas zu versprechen, und kommt am nächsten Abend wieder."
+        }
+      ],
+      "subgroup": "Ohne Worte",
+      "leadUps": [
+        {
+          "to": "ende9"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "ende10"
+        }
+      ]
+    },
+    {
+      "id": "ende1",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "A entscheidet sich, und die Entscheidung hat einen Preis.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "{{PFLICHT}} ist plötzlich nicht mehr wichtig, und der Anruf dauert zwei Minuten, und danach ist A eine andere Person."
+        },
+        {
+          "text": "A entscheidet sich gegen die einfache Lösung und lernt, damit zu leben."
+        }
+      ],
+      "subgroup": "Die Entscheidung",
+      "leadUps": [
+        {
+          "to": "ende1"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende2",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "A und B fangen an, ohne zu wissen, wie es geht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Niemand sagt laut, was das ist. Beide bleiben trotzdem."
+        },
+        {
+          "text": "A nimmt sich eine Woche, und B fragt nicht, und dann steht A vor der Tür."
+        }
+      ],
+      "subgroup": "Der Anfang",
+      "leadUps": [
+        {
+          "to": "ende2"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende3",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "Es gibt keinen Gewinner, und beide wissen es.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Beide haben recht gehabt, und beide haben etwas zerstört, und am Ende sitzen beide am selben Tisch."
+        },
+        {
+          "text": "Der Streit endet nicht, aber heute endet der Streit."
+        }
+      ],
+      "subgroup": "Der Streit",
+      "leadUps": [
+        {
+          "to": "ende3"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende4",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "Was lange gesagt werden musste, ist gesagt.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A sagt es, und B sagt es nicht zurück, und A hat damit gerechnet."
+        },
+        {
+          "text": "B sagt es zuerst, und A ist so überrascht, dass A lacht."
+        }
+      ],
+      "subgroup": "Das Bekenntnis",
+      "leadUps": [
+        {
+          "to": "ende4"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende5",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "A und B entscheiden sich gegen etwas, das beide wollten.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Beide sagen, dass es so besser ist, und beide glauben es halb."
+        },
+        {
+          "text": "Es gibt eine Version, in der A bleibt, und beide wissen, dass diese Version nicht gelebt wird."
+        }
+      ],
+      "subgroup": "Der Verzicht",
+      "leadUps": [
+        {
+          "to": "ende5"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende6",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "{{PFLICHT}} verändert alles, oder nichts.",
+      "characters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "Was {{PFLICHT}} bedeutet, macht das, was A und B gebaut haben, entweder größer oder unmöglich."
+        },
+        {
+          "text": "C sagt die Wahrheit nicht, und A und B leben weiter mit der Version, die beide kennen."
+        }
+      ],
+      "subgroup": "Die Wahrheit",
+      "leadUps": [
+        {
+          "to": "ende6"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende7",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "Es endet, und es endet ohne Streit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A geht nach Hause und schlägt die Tür leise zu."
+        },
+        {
+          "text": "B bleibt {{ORT}} sitzen, bis der Wirt das Licht ausmacht."
+        }
+      ],
+      "subgroup": "Der Abschied",
+      "leadUps": [
+        {
+          "to": "ende7"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende8",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "Nach Monaten gibt es noch eine Gelegenheit, und nicht beide ergreifen die Gelegenheit.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A steht {{ORT}}, und B ist da, und keiner weiß, was jetzt gilt."
+        },
+        {
+          "text": "B schreibt eine Nachricht, die drei Jahre zu spät ist, und A antwortet."
+        }
+      ],
+      "subgroup": "Die Rückkehr",
+      "leadUps": [
+        {
+          "to": "ende8"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende9",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "Aus dieser Geschichte wird ein Zustand, der weder Kuss noch Abschied ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A und B sind befreundet, und es stimmt, und es reicht beiden."
+        },
+        {
+          "text": "A und B sind befreundet, und es stimmt, und es reicht A nicht."
+        }
+      ],
+      "subgroup": "Etwas Neues",
+      "leadUps": [
+        {
+          "to": "ende9"
+        }
+      ],
+      "carryOns": []
+    },
+    {
+      "id": "ende10",
+      "group": "Ende",
+      "tags": [
+        "ende"
+      ],
+      "situation": "Diese Geschichte ist nicht vorbei, nur weil das Deck hier endet.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Was zwischen A und B passiert ist, bleibt im Haus, in dem es passiert ist."
+        },
+        {
+          "text": "Die Geschichte hat kein Ende; das nächste Kapitel schreibt das Leben."
+        }
+      ],
+      "subgroup": "Die Zeit",
+      "leadUps": [
+        {
+          "to": "ende10"
+        }
+      ],
+      "carryOns": []
+    }
+  ],
+  "endings": [
+    {
+      "number": 1,
+      "text": "A entscheidet sich, und der Preis bleibt.",
+      "cards": [
+        "ende1",
+        "ende5"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "A und B bleiben beieinander, ohne dass es jemand ausspricht.",
+      "cards": [
+        "ende2",
+        "ende9"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "Beide behalten recht und verlieren einander für eine Weile.",
+      "cards": [
+        "ende3",
+        "ende7"
+      ]
+    },
+    {
+      "number": 4,
+      "text": "Es ist gesagt, und danach ist alles anders.",
+      "cards": [
+        "ende4",
+        "ende2"
+      ]
+    },
+    {
+      "number": 5,
+      "text": "A und B verzichten, und das ist keine Niederlage.",
+      "cards": [
+        "ende5",
+        "ende7"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "{{PFLICHT}} ändert nichts an dem, was zwischen A und B gilt.",
+      "cards": [
+        "ende6",
+        "ende5"
+      ]
+    },
+    {
+      "number": 7,
+      "text": "Es endet, und es bleibt gut zwischen A und B.",
+      "cards": [
+        "ende7",
+        "ende3"
+      ]
+    },
+    {
+      "number": 8,
+      "text": "Die späte Gelegenheit wird genutzt.",
+      "cards": [
+        "ende8",
+        "ende4"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "Aus der Nähe wird Freundschaft, und das ist genug.",
+      "cards": [
+        "ende9",
+        "ende8"
+      ]
+    },
+    {
+      "number": 10,
+      "text": "Diese Geschichte bleibt offen.",
+      "cards": [
+        "ende10",
+        "ende8"
+      ]
+    },
+    {
+      "number": 11,
+      "text": "Das Umfeld hat es längst gewusst, und A und B geben es zu.",
+      "cards": [
+        "ende2",
+        "ende4"
+      ]
+    },
+    {
+      "number": 12,
+      "text": "A und B gehen getrennt weiter, und keine Seite bereut es.",
+      "cards": [
+        "ende7",
+        "ende10"
+      ]
+    }
+  ]
+}

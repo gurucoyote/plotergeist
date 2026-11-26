@@ -1,0 +1,31 @@
+{
+  "format": "plotgen-background/1",
+  "name": "Kleinstadt",
+  "tokens": {
+    "ORT": [
+      "am Bahnhof mit dem einen Bahnsteig",
+      "auf dem Marktplatz am Samstag",
+      "hinter dem Vereinsheim bei der Turnhalle",
+      "am See, an dem alle baden",
+      "in der Werkstatt mit dem Tor, das immer offen steht"
+    ],
+    "ANLASS": [
+      "beim Dorffest",
+      "bei einer Rückkehr nach zehn Jahren",
+      "beim Neujahrsempfang der Gemeinde",
+      "bei einem Begräbnis, bei dem halb Ort dabei ist"
+    ],
+    "DING": [
+      "einen Brief, der nie abgeschickt wurde",
+      "einen Schlüssel zum Bootshaus",
+      "ein Foto von 1998",
+      "eine Kette, die seit Jahren niemand vermisst hat"
+    ],
+    "PFLICHT": [
+      "ein Haus, das verkauft werden soll",
+      "eine Zusage an C",
+      "eine Kündigung, die seit Monaten in der Schublade liegt",
+      "ein Kredit, der auf den Namen von B läuft"
+    ]
+  }
+}

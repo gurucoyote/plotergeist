@@ -1,0 +1,33 @@
+{
+  "format": "plotgen-background/1",
+  "name": "Grossstadt",
+  "tokens": {
+    "ORT": [
+      "auf der Dachterrasse über dem Hinterhof",
+      "am Spätkauf an der Ecke",
+      "im Lesesaal der Bibliothek",
+      "an der Haltestelle, an der nachts niemand mehr aussteigt",
+      "im Café mit dem kaputten Ventilator"
+    ],
+    "ANLASS": [
+      "bei einer Wohnungsbesichtigung",
+      "beim Umzug von C",
+      "bei einem Konzert, das seit Wochen ausverkauft ist",
+      "an einem ersten Arbeitstag",
+      "bei einer Feier, zu der A nicht wollte"
+    ],
+    "DING": [
+      "einen Schlüssel ohne Anhänger",
+      "ein Buch mit Randnotizen",
+      "ein Fahrrad, das nie abgeschlossen war",
+      "eine Karte ohne Absender",
+      "einen Kuchen in einer Dose, die niemandem gehört"
+    ],
+    "PFLICHT": [
+      "eine Zusage, die A vor Jahren gegeben hat",
+      "ein Mietvertrag mit dreizehn Monaten Restlaufzeit",
+      "ein Termin im Krankenhaus, der alle zwei Wochen wiederkehrt",
+      "eine Rechnung, die niemand bezahlen will"
+    ]
+  }
+}

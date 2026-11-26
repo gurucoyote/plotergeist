@@ -1,0 +1,189 @@
+package plotto
+
+import (
+	"encoding/json"
+	"fmt"
+	"math/rand/v2"
+	"os"
+	"regexp"
+	"sort"
+	"strings"
+	"unicode"
+)
+
+// A background is the setting a deck does not carry itself: the places, occasions,
+// props and obligations that get filled into the placeholders a pack leaves open.
+// One deck, many settings - that is the point of the layer.
+type Background struct {
+	Format string              `json:"format"`
+	Name   string              `json:"name"`
+	Tokens map[string][]string `json:"tokens"`
+}
+
+// tokenPattern matches a placeholder such as {{ORT}} inside card text.
+var tokenPattern = regexp.MustCompile(`\{\{([A-Z0-9_]+)\}\}`)
+
+// LoadBackground reads a background file and checks its shape.
+func LoadBackground(path string) (*Background, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", path, err)
+	}
+	var bg Background
+	if err := json.Unmarshal(raw, &bg); err != nil {
+		return nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	if !strings.HasPrefix(bg.Format, "plotgen-background/") {
+		return nil, fmt.Errorf("%s: not a background (format %q)", path, bg.Format)
+	}
+	if len(bg.Tokens) == 0 {
+		return nil, fmt.Errorf("%s holds no tokens", path)
+	}
+	for name, values := range bg.Tokens {
+		if name != strings.ToUpper(name) {
+			return nil, fmt.Errorf("%s: token %q is not upper case", path, name)
+		}
+		for _, v := range values {
+			if strings.TrimSpace(v) == "" {
+				return nil, fmt.Errorf("%s: token %q has an empty value", path, name)
+			}
+		}
+		if len(values) == 0 {
+			return nil, fmt.Errorf("%s: token %q has no values", path, name)
+		}
+	}
+	return &bg, nil
+}
+
+// Tokens lists the token names of a background, sorted.
+func (b *Background) TokensSorted() []string {
+	out := make([]string, 0, len(b.Tokens))
+	for name := range b.Tokens {
+		out = append(out, name)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// Resolver fills placeholders. It draws one value per token and keeps it for the
+// whole plot, so the place stays the same place from the first beat to the ending.
+type Resolver struct {
+	bg     *Background
+	rnd    *rand.Rand
+	values map[string]string
+}
+
+// NewResolver returns a resolver that draws from the background with rnd.
+func NewResolver(bg *Background, rnd *rand.Rand) *Resolver {
+	return &Resolver{bg: bg, rnd: rnd, values: map[string]string{}}
+}
+
+// Text replaces every placeholder in s. A token the background does not define is
+// left standing, so the reader sees the gap instead of a silent blank. A value that
+// stands at the start of a sentence is capitalised, because a background cannot
+// know where the deck puts it.
+func (r *Resolver) Text(s string) string {
+	if r == nil || r.bg == nil {
+		return s
+	}
+	matches := tokenPattern.FindAllStringSubmatchIndex(s, -1)
+	if len(matches) == 0 {
+		return s
+	}
+	var b strings.Builder
+	last := 0
+	for _, m := range matches {
+		b.WriteString(s[last:m[0]])
+		name := s[m[2]:m[3]]
+		v, known := r.values[name]
+		if !known {
+			values := r.bg.Tokens[name]
+			if len(values) == 0 {
+				b.WriteString(s[m[0]:m[1]])
+				last = m[1]
+				continue
+			}
+			v = values[r.rnd.IntN(len(values))]
+			r.values[name] = v
+		}
+		if startsSentence(s, m[0]) {
+			v = upperFirst(v)
+		}
+		b.WriteString(v)
+		last = m[1]
+	}
+	b.WriteString(s[last:])
+	return b.String()
+}
+
+// startsSentence reports whether position i begins a sentence: the text start, or
+// after a full stop, a colon, a question or an exclamation mark.
+func startsSentence(s string, i int) bool {
+	j := i - 1
+	for j >= 0 && (s[j] == ' ' || s[j] == '"' || s[j] == '\'' || s[j] == '-') {
+		j--
+	}
+	if j < 0 {
+		return true
+	}
+	switch s[j] {
+	case '.', ':', '?', '!':
+		return true
+	}
+	return false
+}
+
+func upperFirst(v string) string {
+	runes := []rune(v)
+	if len(runes) == 0 {
+		return v
+	}
+	runes[0] = unicode.ToUpper(runes[0])
+	return string(runes)
+}
+
+// UsedTokens returns the placeholders a corpus uses, sorted and distinct.
+func UsedTokens(db *DB) []string {
+	seen := map[string]bool{}
+	for _, c := range db.Conflicts {
+		collectTokens(c.Situation, seen)
+		for _, p := range c.Permutations {
+			collectTokens(p.Text, seen)
+		}
+	}
+	for _, n := range db.CClauseNumbers() {
+		collectTokens(db.CClause(n), seen)
+	}
+	out := make([]string, 0, len(seen))
+	for name := range seen {
+		out = append(out, name)
+	}
+	sort.Strings(out)
+	return out
+}
+
+func collectTokens(s string, into map[string]bool) {
+	for _, m := range tokenPattern.FindAllStringSubmatch(s, -1) {
+		into[m[1]] = true
+	}
+}
+
+// ValidateBackground reports the placeholders a corpus uses that the background
+// cannot fill, plus the tokens the background offers that no card asks for.
+func ValidateBackground(db *DB, bg *Background) (missing, unused []string) {
+	used := UsedTokens(db)
+	usedSet := map[string]bool{}
+	for _, name := range used {
+		usedSet[name] = true
+		if len(bg.Tokens[name]) == 0 {
+			missing = append(missing, name)
+		}
+	}
+	for name := range bg.Tokens {
+		if !usedSet[name] {
+			unused = append(unused, name)
+		}
+	}
+	sort.Strings(unused)
+	return missing, unused
+}

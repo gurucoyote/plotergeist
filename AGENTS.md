@@ -35,6 +35,14 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   third-party notice). Keep its links a single graph: every card reachable from
   the first stage, every non-finale card with a way forward, or a chain dies
   before its ending.
+- `packs/romance.json` is a modern romance deck, 52 cards, twelve endings, figures
+  named only A/B/C/D and no gendered word anywhere (a test walks every card and
+  ending). Its setting lives in `packs/backgrounds/*.json`: cards carry
+  `{{ORT}}`, `{{ANLASS}}`, `{{DING}}`, `{{PFLICHT}}`, and `-background` fills them.
+- A background supplies the case; the layer never declines German. One grammatical
+  role per token: ORT is a "where" phrase with its preposition, ANLASS a
+  "wann/wobei" phrase, DING an accusative object, PFLICHT a nominative noun phrase.
+  Do not put a deck-side preposition in front of a token.
 - Never edit the JSON by hand. A new export means re-running the tests, which pin
   the counts and the one broken reference.
 - The JSON is data, not fixture: tests read it from `../../data/plotto.json` so that

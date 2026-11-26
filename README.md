@@ -72,6 +72,24 @@ plan, complication, betrayal and the squeeze, and ends on a finale card. The
 tests pin that every card is reachable from the first stage, that 300 seeds all
 reach a finale, and that at least eight of the twelve endings show up.
 
+## The romance pack and the background layer
+
+`packs/romance.json` is a modern romance deck of 52 cards and twelve endings. It
+names its figures only as A, B, C and D and uses no gendered word at all, so no
+card can prescribe who does what; a test enforces that over every card and ending.
+
+Its setting is not in the deck. The cards leave placeholders open (`{{ORT}}`,
+`{{ANLASS}}`, `{{DING}}`, `{{PFLICHT}}`) and a background file fills them:
+
+    ./plotergeist plot -data packs/romance.json \
+        -background packs/backgrounds/kleinstadt.json \
+        -group Begegnung -steps 8 -seed 11
+
+Two backgrounds ship with it (Grossstadt, Kleinstadt). The same seed gives the same
+beats in both: what changes is where it happens and what gets in the way. The rules
+for writing a background, including why it never declines a word, are in
+docs/pack-format.md.
+
 ## Data
 
 `data/plotto.json` - 1462 conflicts, 1852 permutations, 62 b-clauses, 54 character

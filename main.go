@@ -117,12 +117,33 @@ func runStats(args []string) error {
 func runValidate(args []string) error {
 	fs := flag.NewFlagSet("validate", flag.ExitOnError)
 	data := dataFlag(fs)
+	background := fs.String("background", "", "also check a background against the corpus")
 	fs.Parse(args)
 	db, err := load(*data)
 	if err != nil {
 		return err
 	}
 	fmt.Print(db.Summary())
+	if used := plotto.UsedTokens(db); len(used) > 0 {
+		fmt.Printf("placeholders: %s\n", strings.Join(used, ", "))
+	}
+	if *background != "" {
+		bg, err := plotto.LoadBackground(*background)
+		if err != nil {
+			return err
+		}
+		missing, unused := plotto.ValidateBackground(db, bg)
+		fmt.Printf("background %q: %d tokens\n", bg.Name, len(bg.Tokens))
+		for _, name := range missing {
+			fmt.Printf("  cannot fill %s\n", name)
+		}
+		for _, name := range unused {
+			fmt.Printf("  offers %s, which no card asks for\n", name)
+		}
+		if len(missing) > 0 {
+			return fmt.Errorf("background %s cannot fill %d placeholder(s)", *background, len(missing))
+		}
+	}
 	problems := plotto.Validate(db)
 	if len(problems) == 0 {
 		fmt.Printf("no problems found\n")
@@ -198,6 +219,7 @@ func runPlot(args []string) error {
 	clean := fs.Bool("clean", false, "drop Plotto's parenthetical annotations")
 	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
 	applyTransform := fs.Bool("transform", false, "apply Plotto's character operations along the chain")
+	background := fs.String("background", "", "background file that fills the pack's {{TOKENS}}")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -205,6 +227,23 @@ func runPlot(args []string) error {
 		return err
 	}
 	rnd := rand.New(rand.NewPCG(*seed, *seed^0x9e3779b97f4a7c15))
+	var resolve func(string) string
+	if *background != "" {
+		bg, err := plotto.LoadBackground(*background)
+		if err != nil {
+			return err
+		}
+		if missing, _ := plotto.ValidateBackground(db, bg); len(missing) > 0 {
+			return fmt.Errorf("background %s cannot fill: %s", *background, strings.Join(missing, ", "))
+		}
+		// The background draws from its own source, so the same seed gives the
+		// same plot whatever setting it is played in.
+		bgRand := rand.New(rand.NewPCG(*seed, *seed^0x517cc1b727220a95))
+		res := plotto.NewResolver(bg, bgRand)
+		resolve = res.Text
+	} else {
+		resolve = func(s string) string { return s }
+	}
 	gen := plotto.NewGenerator(db, rnd, *steps)
 	chain, err := gen.Chain(*group)
 	if err != nil {
@@ -225,8 +264,8 @@ func runPlot(args []string) error {
 		if s.Subgroup != "" {
 			fmt.Printf("    subgroup: %s\n", s.Subgroup)
 		}
-		fmt.Printf("    situation: %s\n", s.BClauseText)
-		text, characters := s.Text, s.Characters
+		fmt.Printf("    situation: %s\n", resolve(s.BClauseText))
+		text, characters := resolve(s.Text), s.Characters
 		if *applyTransform {
 			text = plotto.ApplyTransform(text, ops)
 			characters = plotto.ApplyToCharacters(characters, ops)
@@ -250,7 +289,7 @@ func runPlot(args []string) error {
 			fmt.Printf("    transform: %s\n", s.Transform)
 		}
 	}
-	climax := chain.Climax.Text
+	climax := resolve(chain.Climax.Text)
 	if *neutral {
 		climax = plotto.Neutralize(climax)
 	}
