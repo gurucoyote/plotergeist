@@ -39,6 +39,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   prose, a `mode` (full or given), and parts (prefix, stem, ending, or a fixed
   list). `plotergeist name` draws from them; `plot -cast -names PATH` names the
   figures. A part that is both prefix and ending is refused - it builds "Bergberg".
+- Output order of `plot`: setting block (the scene row, printed once), then the
+  cards with the given names when `-cast -names` is given, then the cast list with
+  full names. A situation line is suppressed when it only paraphrases its card
+  (word overlap above 70%).
 - Every deck carries a `cast`: one archetype list per character symbol plus trait
   columns, drawn per figure and without repetition inside a column. `-cast` prints
   the figures. Traits are printed as labelled lines on purpose - a sentence built
