@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deck cast (layer 4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "symbols",
+    "cast"
+  ],
+  "properties": {
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "description"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "cast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archetypes",
+        "traits",
+        "scales",
+        "synthesis",
+        "positions",
+        "bonds"
+      ],
+      "properties": {
+        "archetypes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "traits": {
+          "type": "object",
+          "minProperties": 4,
+          "maxProperties": 4,
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          }
+        },
+        "scales": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "low",
+              "high",
+              "steps"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "low": {
+                "type": "string"
+              },
+              "high": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "synthesis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "say"
+            ],
+            "properties": {
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "scale",
+                  "at",
+                  "trait"
+                ],
+                "properties": {
+                  "scale": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string"
+                  },
+                  "trait": {
+                    "type": "string"
+                  }
+                }
+              },
+              "say": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 16
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 8
+        },
+        "bonds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 8
+        }
+      }
+    }
+  }
+}

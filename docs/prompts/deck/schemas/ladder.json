@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deck ladder (layer 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stages",
+    "finale",
+    "language",
+    "genre",
+    "card_floor"
+  ],
+  "properties": {
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "purpose",
+          "cards",
+          "obligatory_scene"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cards": {
+            "type": "integer",
+            "minimum": 4
+          },
+          "obligatory_scene": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 4
+    },
+    "finale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        }
+      }
+    },
+    "language": {
+      "enum": [
+        "de",
+        "en"
+      ]
+    },
+    "genre": {
+      "enum": [
+        "heist",
+        "romance",
+        "mystery",
+        "adventure"
+      ]
+    },
+    "card_floor": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "question": {
+      "type": "string"
+    }
+  }
+}
