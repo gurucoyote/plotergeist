@@ -313,6 +313,31 @@ broken link, keeps the three cards and says both on stderr.
     ./plotergeist validate -data packs/mydeck.json
     ./plotergeist report -data packs/mydeck.json
 
+`new` writes a deck that is already valid: ids `s1c1` to `sNcM`, two lead-ups per
+card into the next stage, a carry-on inside the stage, the finale without links, and
+twelve endings filed under the finale cards. The wiring is the one thing a person
+should not draw by hand, so the tool draws it and the text gets filled in.
+
+Filling in the text is a job for `docs/prompts/deck/`: four prompts - ladder, cards,
+endings, cast - each with its exact answer shape and a matching JSON schema. The
+order matters, each prompt reads the answer of the one before, and the answer goes
+straight into `validate`, which is how the prompts get judged. `docs/design/
+deck-from-subgenre.md` says which question each layer answers and which it does not.
+
+Three structural rules hold for every deck, and each one is a test:
+
+- every card reachable from the first stage, and every non-finale card with a way on,
+  or a chain dies before its ending (`TestPacksAreOneGraph`);
+- a payment closes a thread even when the plot never opened it, and a card that files
+  an ending pays the threads that ending requires, or the finale earns nothing
+  (`TestEveryEndingCardPaysWhatItRequires`);
+- a thread needs an opener before a card can pay it; a thread that no ending requires
+  is colour, and `report` says so instead of calling it a fault.
+
+A deck without cast and threads is legal and plots (`TestADeckWithoutCastAndThreads
+StillPlots`), and a file whose name starts with `_` is a template, not a deck: the
+tests that walk every deck skip it.
+
 `report` says what a deck is, not whether it is legal: the ladder with card counts
 and dead ends, each thread with who opens and pays it and which endings require it,
 each ending with how many cards can earn it, the heat range, missing costs, the

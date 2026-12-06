@@ -362,3 +362,15 @@ and plots as before.
   reads now.
 - No clue is tied to a card, only to a stage, and nothing checks that the drawn
   clues fit the beats actually drawn. The table connects them.
+
+## Building one
+
+    ./plotergeist new -genre adventure -stages 9 -cards 7 -out packs/mydeck.json
+
+`new` writes the ids and the link graph; what is missing is text and the state layer.
+`docs/prompts/deck/` holds the four prompts that fill it in - ladder, cards, endings,
+cast - with a JSON schema per layer next to them, and `docs/design/
+deck-from-subgenre.md` says which question each layer answers. `packs/courtroom.json`
+was built this way and is the reference.
+
+Then judge it twice: `validate` says whether it is legal, `report` says what it is.

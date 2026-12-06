@@ -75,6 +75,15 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   layer: 21 clues (hard counts two, soft one) and three suspects with three
   statements each. `-clues N` draws N clues and guarantees that every suspect is
   touched; the tool prints the theory arithmetic and never decides the case.
+- `packs/courtroom.json` is the Gericht pilot: 36 cards, five stages plus the finale,
+  twelve endings, cast for A to D, built only through `new` and `docs/prompts/deck/`
+  in 2 min 36 s of model time and about 25 min of hand work. It is the reference for
+  what a deck made this way looks like.
+- `plotergeist new` writes a valid skeleton (ids and wiring included) and `plotergeist
+  report` says what a deck is: ladder, threads with openers and payers, endings with
+  how many cards can earn them, heat, costs, placeholders, verdict. A deck without
+  cast and threads is legal; a file starting with `_` is a template the deck tests
+  skip.
 - `packs/romance.json` is a modern romance deck, 52 cards, twelve endings, figures
   named only A/B/C/D and no gendered word anywhere (a test walks every card and
   ending). Its setting lives in `packs/backgrounds/*.json`: cards carry
