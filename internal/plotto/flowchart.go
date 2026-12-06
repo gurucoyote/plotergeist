@@ -7,7 +7,7 @@ import (
 )
 
 // This file speaks bookcraft's flowchart format, section 5.16 of
-// bookcraft/spec/werkzeugkasten.txt (schemas/flowchart.json). A deck is a
+// bookcraft's spec/werkzeugkasten.txt (schemas/flowchart.json). A deck is a
 // staged graph already: cards are nodes, links are edges. Exporting it means the
 // pack does not need a second format and bookcraft needs no new code, its own
 // `check flowchart` validates the result.
