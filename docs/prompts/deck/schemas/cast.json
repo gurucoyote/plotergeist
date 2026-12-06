@@ -34,6 +34,7 @@
       "required": [
         "archetypes",
         "traits",
+        "magnitudes",
         "scales",
         "synthesis",
         "positions",
@@ -41,27 +42,62 @@
       ],
       "properties": {
         "archetypes": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "minItems": 1
-          }
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "symbol",
+              "values"
+            ],
+            "properties": {
+              "symbol": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            }
+          },
+          "minItems": 1
         },
         "traits": {
-          "type": "object",
-          "minProperties": 4,
-          "maxProperties": 4,
-          "additionalProperties": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "minItems": 6,
-            "maxItems": 6
-          }
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "values"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 6,
+                "maxItems": 6
+              }
+            }
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "magnitudes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 3
         },
         "scales": {
           "type": "array",
@@ -69,13 +105,12 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "name",
+              "label",
               "low",
-              "high",
-              "steps"
+              "high"
             ],
             "properties": {
-              "name": {
+              "label": {
                 "type": "string"
               },
               "low": {
@@ -83,14 +118,6 @@
               },
               "high": {
                 "type": "string"
-              },
-              "steps": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "minItems": 3,
-                "maxItems": 3
               }
             }
           },
@@ -109,22 +136,9 @@
             "properties": {
               "when": {
                 "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "scale",
-                  "at",
-                  "trait"
-                ],
-                "properties": {
-                  "scale": {
-                    "type": "string"
-                  },
-                  "at": {
-                    "type": "string"
-                  },
-                  "trait": {
-                    "type": "string"
-                  }
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string"
                 }
               },
               "say": {

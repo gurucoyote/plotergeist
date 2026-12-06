@@ -34,6 +34,9 @@ Exactly this object, nothing around it:
 - `purpose` answers one question: what does a plot lose if this stage is missing?
 - `card_floor` is the smallest number of cards a stage may have (the shipped decks
   use 6 to 7).
+- `genre` is one of `heist`, `romance`, `mystery`, `adventure` - the four the
+  background guard knows. A sub-genre name ("courtroom drama") is not a genre: say
+  which of the four carries it, or the loader refuses the deck.
 
 ## Three rules
 

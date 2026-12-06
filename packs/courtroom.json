@@ -1,0 +1,1813 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Gericht",
+  "language": "de",
+  "genre": "mystery",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "die Verteidigung"
+    },
+    {
+      "symbol": "B",
+      "description": "die Anklage"
+    },
+    {
+      "symbol": "C",
+      "description": "die aussagende Person"
+    },
+    {
+      "symbol": "D",
+      "description": "das Gericht"
+    }
+  ],
+  "cards": [
+    {
+      "id": "s1c1",
+      "group": "Der Zeugenstand",
+      "tags": [
+        "auftakt",
+        "protokoll"
+      ],
+      "situation": "Die Verhandlung wird eröffnet und die erste Vernehmung weicht sofort vom Akteninhalt ab.",
+      "characters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B ruft C auf und erwartet die Bestätigung der Vernehmungsniederschrift; C erklärt {{ANLASS}}, der Text sei damals unter Erschöpfung unterschrieben worden."
+        },
+        {
+          "text": "D belehrt C förmlich {{ORT}}; auf die Eingangsfrage widerruft C die zentrale Zeitangabe aus der Anklage."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c1"
+        },
+        {
+          "to": "s2c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c2"
+        }
+      ],
+      "heat": 1,
+      "cost": "kostet B den Eröffnungsvorteil und zwingt das Verfahren in eine unvorbereitete Befragung",
+      "sets": [
+        "zeugin"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s1c2",
+      "group": "Der Zeugenstand",
+      "tags": [
+        "widerspruch",
+        "vorhalt"
+      ],
+      "situation": "Ein Vorhalt aus den Akten bringt die befragte Person ins Straucheln.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "A hält C {{DING}} vor und vergleicht die Unterschriften; C bricht mitten im Satz ab."
+        },
+        {
+          "text": "A konfrontiert C {{ORT}} mit handschriftlichen Notizen, woraufhin C den Blick senkt und schweigt."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c2"
+        },
+        {
+          "to": "s2c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c3"
+        }
+      ],
+      "heat": 1,
+      "cost": "verbrennt eine vorbereitete Verteidigungslinie für einen Teilerfolg",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s1c3",
+      "group": "Der Zeugenstand",
+      "tags": [
+        "unterbrechung",
+        "ordnung"
+      ],
+      "situation": "Das Gericht muss einschreiten, als die Befragung die Fassung der aussagenden Person zerstört.",
+      "characters": [
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C bricht {{ORT}} in Tränen aus und verlangt Beistand; D unterbricht die Sitzung für eine halbe Stunde."
+        },
+        {
+          "text": "D verwarnt die Beteiligten {{ANLASS}}, während C am Mikrofon zittert und jede weitere Angabe verweigert."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c3"
+        },
+        {
+          "to": "s2c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c4"
+        }
+      ],
+      "heat": 2,
+      "cost": "unterbricht den Vernehmungsfluss und gibt der Gegenseite Zeit zur Abstimmung",
+      "sets": [
+        "druck"
+      ],
+      "pays": [
+        "zeugin"
+      ]
+    },
+    {
+      "id": "s1c4",
+      "group": "Der Zeugenstand",
+      "tags": [
+        "nachfrage",
+        "anklage"
+      ],
+      "situation": "Die Anklage versucht verzweifelt, die ursprüngliche Aussage zu retten.",
+      "characters": [
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B drängt C {{ORT}}, bei der polizeilichen Version zu bleiben, und erinnert an die Strafbarkeit falscher Angaben."
+        },
+        {
+          "text": "B legt C {{DING}} vor, doch C streitet nun ab, den Gegenstand jemals wiedererkannt zu haben."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c4"
+        },
+        {
+          "to": "s2c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c5"
+        }
+      ],
+      "heat": 2,
+      "cost": "lässt die Anklagebehörde vor der Kammer unsouverän und drängend wirken",
+      "sets": [
+        "luege"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s1c5",
+      "group": "Der Zeugenstand",
+      "tags": [
+        "antrag",
+        "aktenlage"
+      ],
+      "situation": "Ein Beweisantrag bringt zusätzliches Material in den Saal, das bisher zurückgehalten wurde.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A beantragt {{ANLASS}} die Beiziehung einer Nebenakte, aus der hervorgeht, dass C mehrfach vernommen wurde."
+        },
+        {
+          "text": "A übergibt dem Gericht {{DING}} mit dem Hinweis, dass die Niederschrift lückenhaft geführt wurde."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c5"
+        },
+        {
+          "to": "s2c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c6"
+        }
+      ],
+      "heat": 2,
+      "cost": "öffnet den Aktenbestand für Gegenanträge der Gegenseite",
+      "sets": [
+        "akte"
+      ],
+      "pays": [
+        "zweifel"
+      ]
+    },
+    {
+      "id": "s1c6",
+      "group": "Der Zeugenstand",
+      "tags": [
+        "zusammenbruch",
+        "protokoll"
+      ],
+      "situation": "Die aussagende Person bricht vollständig ein und erklärt die bisherige Hauptaussage für wertlos.",
+      "characters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C erklärt zu Protokoll, alles bisher Gesagte sei vorgegeben worden; B beantragt sofortige Vereidigung, die D ablehnt."
+        },
+        {
+          "text": "C verlässt {{ORT}} fluchtartig den Stand, nachdem D auf Nachfragen zur Wahrheitspflicht beharrt."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c1"
+        }
+      ],
+      "heat": 2,
+      "cost": "entwertet das Kernstück des bisherigen Verhandlungsplans der Staatsanwaltschaft",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "druck"
+      ]
+    },
+    {
+      "id": "s2c1",
+      "group": "Die Einflussnahme",
+      "tags": [
+        "korridor",
+        "einschuechterung"
+      ],
+      "situation": "Auf den Gerichtsfluren wird versucht, das Aussageverhalten für den nächsten Verhandlungstag zu steuern.",
+      "characters": [
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "B fängt C {{ORT}} ab und erinnert unmissverständlich an laufende Ermittlungen im Umfeld von C."
+        },
+        {
+          "text": "C erhält {{ANLASS}} eine schriftliche Warnung, die auf der Gangbank deponiert wurde."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c1"
+        },
+        {
+          "to": "s3c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c2"
+        }
+      ],
+      "heat": 2,
+      "cost": "macht Beteiligte angreifbar wegen unzulässiger Zeugenbeeinflussung",
+      "sets": [
+        "druck"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s2c2",
+      "group": "Die Einflussnahme",
+      "tags": [
+        "hinterzimmer",
+        "absprache"
+      ],
+      "situation": "Hinter verschlossenen Türen wird ein Handel zur Entlastung vorgeschlagen.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D bittet die Parteien {{ORT}} zum Rechtsgespräch; B signalisiert Verhandlungsbereitschaft, falls A auf weitere Fragen verzichtet."
+        },
+        {
+          "text": "A lehnt {{ANLASS}} ein informelles Verständigungsangebot ab, weil B dafür ein Schweigen von C verlangt."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c2"
+        },
+        {
+          "to": "s3c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c3"
+        }
+      ],
+      "heat": 2,
+      "cost": "verpflichtet zu Stillschweigen über Vorgänge abseits des öffentlichen Protokolls",
+      "sets": [
+        "luege"
+      ],
+      "pays": [
+        "akte"
+      ]
+    },
+    {
+      "id": "s2c3",
+      "group": "Die Einflussnahme",
+      "tags": [
+        "drohung",
+        "zeugin"
+      ],
+      "situation": "Ein Zeuge offenbart im Vertrauen, vor dem Sitzungssaal bedroht worden zu sein.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C zeigt A {{ORT}} eine anonyme Kurznachricht und weigert sich, am Nachmittag erneut auszusagen."
+        },
+        {
+          "text": "C übergibt A {{DING}}, das am Morgen im Briefkasten lag, verbunden mit einer unverhohlenen Drohung."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c3"
+        },
+        {
+          "to": "s3c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c4"
+        }
+      ],
+      "heat": 3,
+      "cost": "bringt A in den Konflikt zwischen Zeugenschutz und unbedingter Aufklärungspflicht",
+      "sets": [
+        "druck"
+      ],
+      "pays": [
+        "zeugin"
+      ]
+    },
+    {
+      "id": "s2c4",
+      "group": "Die Einflussnahme",
+      "tags": [
+        "ruege",
+        "grenzueberschreitung"
+      ],
+      "situation": "Die unzulässige Einflussnahme wird im Sitzungssaal zum Gegenstand einer formellen Rüge.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A rügt {{ANLASS}} das Auftreten von B auf den Gängen; D droht mit förmlichen Ordnungsmaßnahmen."
+        },
+        {
+          "text": "D verlangt von B {{ORT}} eine dienstliche Erklärung darüber, welche Absprachen mit C getroffen wurden."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c4"
+        },
+        {
+          "to": "s3c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c5"
+        }
+      ],
+      "heat": 3,
+      "cost": "vergiftet das Klima zwischen Anklagebank und Verteidigungstisch irreparabel",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "druck"
+      ]
+    },
+    {
+      "id": "s2c5",
+      "group": "Die Einflussnahme",
+      "tags": [
+        "widerstand",
+        "protokoll"
+      ],
+      "situation": "Eine unter Druck gesetzte Person wehrt sich im Saal gegen die fremde Regie.",
+      "characters": [
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C nennt {{ORT}} vor laufendem Protokoll die Namen derer, die am Vorabend Druck ausgeübt haben."
+        },
+        {
+          "text": "C weigert sich {{ANLASS}}, die vorgefertigten Formulierungen zu wiederholen, und korrigiert die eigenen Angaben erneut."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c5"
+        },
+        {
+          "to": "s3c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c6"
+        }
+      ],
+      "heat": 3,
+      "cost": "erhöht die persönliche Gefährdung der aussagenden Person drastisch",
+      "sets": [
+        "zeugin"
+      ],
+      "pays": [
+        "luege"
+      ]
+    },
+    {
+      "id": "s2c6",
+      "group": "Die Einflussnahme",
+      "tags": [
+        "eskalation",
+        "ordnung"
+      ],
+      "situation": "Der Versuch der Einflussnahme kippt um und bringt das Gericht an den Rand des Kontrollverlusts.",
+      "characters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Als C {{ORT}} offenbart, wer die Aussage beeinflusst hat, beantragt B die vorläufige Festnahme wegen uneidlicher Falschaussage."
+        },
+        {
+          "text": "D unterbricht die Verhandlung {{ANLASS}} und ordnet an, den Saal von unbeteiligten Begleitpersonen zu räumen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c1"
+        }
+      ],
+      "heat": 3,
+      "cost": "beschädigt die Autorität der gerichtlichen Sitzungsleitung vor der Öffentlichkeit",
+      "sets": [
+        "druck"
+      ],
+      "pays": [
+        "zweifel"
+      ]
+    },
+    {
+      "id": "s3c1",
+      "group": "Der Beweisverlust",
+      "tags": [
+        "asservat",
+        "verlust"
+      ],
+      "situation": "Das zentrale Sachbeweisstück ist in der Verwahrung nicht mehr auffindbar.",
+      "characters": [
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D fordert die Inaugenscheinnahme von {{FUND}}; B muss einräumen, dass das Stück in der Asservatenkammer fehlt."
+        },
+        {
+          "text": "Beim Öffnen des versiegelten Umschlags {{ORT}} stellt D fest, dass {{DING}} nicht darin enthalten ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c1"
+        },
+        {
+          "to": "s4c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c2"
+        }
+      ],
+      "heat": 2,
+      "cost": "beraubt das Verfahren des einzigen objektiven Ankerpunkts der Anklage",
+      "sets": [
+        "beweis"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s3c2",
+      "group": "Der Beweisverlust",
+      "tags": [
+        "protokoll",
+        "bruch"
+      ],
+      "situation": "Die Dokumentation der Verwahrkette weist unheilbare Lücken auf.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A weist anhand des Begleitscheins nach, dass {{DING}} über Wochen hinweg ohne Zeichnung weitergereicht wurde."
+        },
+        {
+          "text": "A rügt {{ANLASS}}, dass das Protokoll über die Beschlagnahme nachträglich abgeändert worden ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c2"
+        },
+        {
+          "to": "s4c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c3"
+        }
+      ],
+      "heat": 3,
+      "cost": "macht amtliche Vermerke zu Verdachtsmomenten gegen die Ermittlungsbehörden",
+      "sets": [
+        "akte"
+      ],
+      "pays": [
+        "beweis"
+      ]
+    },
+    {
+      "id": "s3c3",
+      "group": "Der Beweisverlust",
+      "tags": [
+        "gutachten",
+        "entwertung"
+      ],
+      "situation": "Ein Sachverständigengutachten wird wertlos, weil die Originalproben nicht mehr existieren.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "Die sachverständige Person erklärt {{ORT}}, ohne {{DING}} lasse sich das Ergebnis nicht gerichtlich absichern."
+        },
+        {
+          "text": "D muss {{ANLASS}} feststellen, dass eine Nachprüfung der Spurenlage unmöglich geworden ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c3"
+        },
+        {
+          "to": "s4c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c4"
+        }
+      ],
+      "heat": 3,
+      "cost": "vernichtet die wissenschaftliche Grundlage des Gutachtens ohne Ersatz",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "akte"
+      ]
+    },
+    {
+      "id": "s3c4",
+      "group": "Der Beweisverlust",
+      "tags": [
+        "manipulation",
+        "verdacht"
+      ],
+      "situation": "Es wird deutlich, dass das Beweisstück nicht versehentlich, sondern gezielt beseitigt wurde.",
+      "characters": [
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C deutet {{ORT}} an, dass {{DING}} kurz vor Verhandlungsbeginn vernichtet werden sollte."
+        },
+        {
+          "text": "B streitet {{ANLASS}} ab, von der Löschung der digitalen Datensätze vorab gewusst zu haben."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c4"
+        },
+        {
+          "to": "s4c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c5"
+        }
+      ],
+      "heat": 4,
+      "cost": "rückt die Anklagebehörde selbst in den Verdacht der Strafvereitelung",
+      "sets": [
+        "luege"
+      ],
+      "pays": [
+        "druck"
+      ]
+    },
+    {
+      "id": "s3c5",
+      "group": "Der Beweisverlust",
+      "tags": [
+        "verwertungsverbot",
+        "streit"
+      ],
+      "situation": "Über die Verwertbarkeit der verbliebenen Reste bricht im Saal ein offener Streit aus.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A beantragt ein umfassendes Beweisverwertungsverbot für alle Schlussfolgerungen, die auf {{FUND}} beruhen."
+        },
+        {
+          "text": "B verlangt {{ORT}}, hilfsweise die handschriftlichen Vermerke der früheren Untersuchung zuzulassen."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c5"
+        },
+        {
+          "to": "s4c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c6"
+        }
+      ],
+      "heat": 4,
+      "cost": "zwingt D zu einer rechtlichen Zwischenentscheidung mit hohem Revisionsrisiko",
+      "sets": [
+        "beweis"
+      ],
+      "pays": [
+        "zweifel"
+      ]
+    },
+    {
+      "id": "s3c6",
+      "group": "Der Beweisverlust",
+      "tags": [
+        "verlustbeschluss",
+        "wende"
+      ],
+      "situation": "Das Gericht stellt förmlich fest, dass das Beweisstück dem Verfahren dauerhaft entzogen ist.",
+      "characters": [
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D verkündet {{ORT}} den Beschluss, dass der Verbleib von {{FUND}} nicht mehr aufgeklärt werden kann."
+        },
+        {
+          "text": "D stellt {{ANLASS}} klar, dass jede weitere Beweisführung ausschließlich auf Zeugenaussagen gestützt werden muss."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c1"
+        }
+      ],
+      "heat": 4,
+      "cost": "schneidet der Kammer die Möglichkeit ab, das Urteil auf materielle Spuren zu stützen",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "beweis"
+      ]
+    },
+    {
+      "id": "s4c1",
+      "group": "Der Konstruktionsfehler",
+      "tags": [
+        "hypothese",
+        "irrtum"
+      ],
+      "situation": "Ein Abgleich der Ermittlungsdaten zeigt, dass die Grundannahme über den Tathergang falsch ist.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "A weist nach, dass die angeklagte Person zur fraglichen Minute gar nicht am Tatort eintreffen konnte."
+        },
+        {
+          "text": "A legt {{DING}} vor und belegt, dass der ermittelte Fluchtweg logisch ausgeschlossen ist."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c1"
+        },
+        {
+          "to": "s5c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c2"
+        }
+      ],
+      "heat": 3,
+      "cost": "entzieht der Anklageschrift ihr zeitliches und räumliches Fundament",
+      "sets": [
+        "akte"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s4c2",
+      "group": "Der Konstruktionsfehler",
+      "tags": [
+        "verwechslung",
+        "identitaet"
+      ],
+      "situation": "Die Anklage stützt sich erkennbar auf die falsche Person als Hauptverantwortliche.",
+      "characters": [
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C gesteht {{ORT}} ein, bei der ersten Gegenüberstellung zwei Personen verwechselt zu haben."
+        },
+        {
+          "text": "B muss {{ANLASS}} einräumen, dass eine Namensgleichheit in den Meldeakten nie überprüft wurde."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c2"
+        },
+        {
+          "to": "s5c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c3"
+        }
+      ],
+      "heat": 3,
+      "cost": "bringt B in die Lage, einen Unschuldigen vor Gericht gezielt exponiert zu haben",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "zeugin"
+      ]
+    },
+    {
+      "id": "s4c3",
+      "group": "Der Konstruktionsfehler",
+      "tags": [
+        "tunnelblick",
+        "versaeumnis"
+      ],
+      "situation": "Es stellt sich heraus, dass entlastende Hinweise von Anfang an ignoriert wurden.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A zeigt auf, dass {{FUND}} bereits am ersten Ermittlungstag aktenkundig war, aber nie weiterverfolgt wurde."
+        },
+        {
+          "text": "A zitiert {{ANLASS}} aus einem internen Vermerk, der ausdrücklich vor einem Irrtum bei der Person warnte."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c3"
+        },
+        {
+          "to": "s5c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c4"
+        }
+      ],
+      "heat": 4,
+      "cost": "erschüttert das Vertrauen des Gerichts in die Unvoreingenommenheit der Ermittlungen",
+      "sets": [
+        "luege"
+      ],
+      "pays": [
+        "akte"
+      ]
+    },
+    {
+      "id": "s4c4",
+      "group": "Der Konstruktionsfehler",
+      "tags": [
+        "verteidigung",
+        "entlastung"
+      ],
+      "situation": "Die Verteidigung entlarvt den Denkfehler der Anklage vor den Augen aller Beteiligten.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A führt {{ORT}} anhand eines Zeitstrahls vor, dass der wahre Täterkreis außerhalb der Anklagebank liegen muss."
+        },
+        {
+          "text": "A konfrontiert B {{ANLASS}} mit der Tatsache, dass ein Alibi vorschnell als Gefälligkeit abgetan wurde."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c4"
+        },
+        {
+          "to": "s5c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c5"
+        }
+      ],
+      "heat": 4,
+      "cost": "bringt A in Zugzwang, sofort den tatsächlichen Geschehensablauf darzulegen",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "zweifel"
+      ]
+    },
+    {
+      "id": "s4c5",
+      "group": "Der Konstruktionsfehler",
+      "tags": [
+        "ratlosigkeit",
+        "anklage"
+      ],
+      "situation": "Die Anklagebehörde verliert die Linie und versucht ihren Konstruktionsfehler umzudeuten.",
+      "characters": [
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B beantragt eine Änderung des rechtlichen Hinweises, um die angeklagte Person wenigstens wegen Beihilfe zu belangen."
+        },
+        {
+          "text": "B behauptet {{ORT}}, der Irrtum bezüglich der Täterschaft ändere nichts am Tatbeitrag."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c5"
+        },
+        {
+          "to": "s5c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c6"
+        }
+      ],
+      "heat": 4,
+      "cost": "offenbart vor der Kammer die Schwäche und Beliebigkeit des Vorwurfs",
+      "sets": [
+        "druck"
+      ],
+      "pays": [
+        "luege"
+      ]
+    },
+    {
+      "id": "s4c6",
+      "group": "Der Konstruktionsfehler",
+      "tags": [
+        "kollaps",
+        "systemfehler"
+      ],
+      "situation": "Das Gebäude der Anklageschrift bricht in sich zusammen und lässt den Fall völlig ungelöst dastehen.",
+      "characters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D stellt {{ORT}} fest, dass die Vorwürfe gegen die angeklagte Person nach der aktuellen Beweislage nicht haltbar sind."
+        },
+        {
+          "text": "C widerruft {{ANLASS}} die letzte verbliebene Identifizierung, womit die Anklagehypothese hinfällig wird."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c1"
+        }
+      ],
+      "heat": 4,
+      "cost": "lässt das Verfahren ohne greifbaren Täter in eine Sackgasse laufen",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "urteil"
+      ]
+    },
+    {
+      "id": "s5c1",
+      "group": "Das Scheingeständnis",
+      "tags": [
+        "ausweg",
+        "angebot"
+      ],
+      "situation": "Um das Verfahren abzukürzen, wird überraschend ein Geständnis in den Raum gestellt.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "C bietet {{ORT}} an, die gesamte Schuld auf sich zu nehmen, verlangt dafür aber sofortige Haftverschonung."
+        },
+        {
+          "text": "C kündigt {{ANLASS}} an, ein schriftliches Geständnis einzureichen, das alle anderen Beteiligten entlastet."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c1"
+        },
+        {
+          "to": "s6c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c2"
+        }
+      ],
+      "heat": 4,
+      "cost": "verführt die Verfahrensbeteiligten dazu, eine bequeme Unwahrheit zu akzeptieren",
+      "sets": [
+        "luege"
+      ],
+      "pays": []
+    },
+    {
+      "id": "s5c2",
+      "group": "Das Scheingeständnis",
+      "tags": [
+        "prufung",
+        "unstimmigkeit"
+      ],
+      "situation": "Das vorgelegte Geständnis passt bei genauer Betrachtung nicht zu den gesicherten Umständen.",
+      "characters": [
+        "A",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "A weist nach, dass die geständige Person wesentliche Details des Tathergangs schlicht erfunden hat."
+        },
+        {
+          "text": "D stellt fest, dass {{DING}} an einer Stelle erwähnt wird, an der es physisch unmöglich war."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c2"
+        },
+        {
+          "to": "s6c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c3"
+        }
+      ],
+      "heat": 4,
+      "cost": "zerstört die Hoffnung auf eine schnelle prozessuale Einigung",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": [
+        "luege"
+      ]
+    },
+    {
+      "id": "s5c3",
+      "group": "Das Scheingeständnis",
+      "tags": [
+        "deal",
+        "feilschen"
+      ],
+      "situation": "Die Anklage drängt darauf, das Scheingeständnis ungeachtet der Widersprüche anzunehmen.",
+      "characters": [
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "B plädiert {{ORT}} dafür, das Geständnis als strafmildernde Reue zu werten und die Beweisaufnahme zu schließen."
+        },
+        {
+          "text": "B drängt {{ANLASS}} auf einen schnellen Schuldspruch, um die Blamage der Ermittlungen abzuwenden."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c3"
+        },
+        {
+          "to": "s6c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c4"
+        }
+      ],
+      "heat": 4,
+      "cost": "opfert die materielle Wahrheitspflicht zugunsten einer formellen Erledigung",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "druck"
+      ]
+    },
+    {
+      "id": "s5c4",
+      "group": "Das Scheingeständnis",
+      "tags": [
+        "offenbarung",
+        "motiv"
+      ],
+      "situation": "Der wahre Grund für das falsche Geständnis wird im Saal aufgedeckt.",
+      "characters": [
+        "A",
+        "C"
+      ],
+      "variants": [
+        {
+          "text": "A zwingt C {{ORT}} zur Erklärung, für wen hier eine Schutzbehauptung aufgebaut werden soll."
+        },
+        {
+          "text": "C bricht zusammen und gesteht {{ANLASS}}, dass Angehörige bedroht wurden, falls das Geständnis nicht erfolgt."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c4"
+        },
+        {
+          "to": "s6c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c5"
+        }
+      ],
+      "heat": 5,
+      "cost": "bringt die verdeckten Erpressungsstrukturen direkt vor den Richtertschtisch",
+      "sets": [
+        "druck"
+      ],
+      "pays": [
+        "zeugin"
+      ]
+    },
+    {
+      "id": "s5c5",
+      "group": "Das Scheingeständnis",
+      "tags": [
+        "ablehnung",
+        "entscheidung"
+      ],
+      "situation": "Das Gericht weigert sich, den bequemen Ausweg des Scheingeständnisses mitzutragen.",
+      "characters": [
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D verwirft das Geständnis {{ORT}} als nicht plausibel und ordnet die Fortsetzung der Verhandlung an."
+        },
+        {
+          "text": "D rügt {{ANLASS}} den Versuch der Beteiligten, das Verfahren mit einer offensichtlichen Falschaussage zu beenden."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c5"
+        },
+        {
+          "to": "s6c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c6"
+        }
+      ],
+      "heat": 5,
+      "cost": "bringt das Gericht unter immensen Zeit- und Begründungsdruck vor der Urteilsfindung",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "zweifel"
+      ]
+    },
+    {
+      "id": "s5c6",
+      "group": "Das Scheingeständnis",
+      "tags": [
+        "schlussvortrag",
+        "kollision"
+      ],
+      "situation": "Die Schlussplädoyers prallen aufeinander, während die Wahrheit ungesichert im Raum steht.",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "B beharrt {{ORT}} trotz aller Zweifel auf einer Verurteilung, während A den totalen Zusammenbruch des Falls rügt."
+        },
+        {
+          "text": "A fordert {{ANLASS}} Freispruch und nennt den wahren Schuldigen, ohne ihn noch anklagen zu können."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c6"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s6c1"
+        }
+      ],
+      "heat": 5,
+      "cost": "treibt das Verfahren unweigerlich in eine Urteilsfalle",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "druck"
+      ]
+    },
+    {
+      "id": "s6c1",
+      "group": "Das Urteil",
+      "tags": [
+        "beratung",
+        "dunkelkammer"
+      ],
+      "situation": "Die Kammer berät hinter verschlossenen Türen über einen Fall, den sie materiell nicht lösen kann.",
+      "characters": [
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D ringt {{ORT}} stundenlang um eine Formel, die den Verfahrensfehlern und der unvollständigen Beweislage gerecht wird."
+        },
+        {
+          "text": "D stellt {{ANLASS}} fest, dass weder eine sichere Verurteilung noch eine vollständige Entlastung begründbar ist."
+        }
+      ],
+      "heat": 4,
+      "cost": "zwingt das Gericht, ein Urteil auf bloßen Verfahrensregeln statt auf Gewissheit aufzubauen",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "beweis"
+      ]
+    },
+    {
+      "id": "s6c2",
+      "group": "Das Urteil",
+      "tags": [
+        "aufruf",
+        "spannung"
+      ],
+      "situation": "Die Urteilsverkündung wird aufgerufen, während der wahre Tathergang allen Anwesenden klar ist.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D betritt {{ORT}} den Saal; die Reihen sind besetzt und kein Beteiligter rechnet mit echter Gerechtigkeit."
+        },
+        {
+          "text": "D lässt {{ANLASS}} die Saaltüren schließen, um das Urteil im Namen des Volkes zu verkünden."
+        }
+      ],
+      "heat": 4,
+      "cost": "erzeugt eine bleierne Stille, die den Vertrauensverlust aller Beteiligten besiegelt",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "akte"
+      ]
+    },
+    {
+      "id": "s6c3",
+      "group": "Das Urteil",
+      "tags": [
+        "enthuellung",
+        "spät"
+      ],
+      "situation": "Unmittelbar vor der Begründung wird die volle Wahrheit ausgesprochen, doch niemand kann mehr einschreiten.",
+      "characters": [
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "C ruft {{ORT}} den entscheidenden Namen in den Saal, doch die Beweisaufnahme ist unwiderruflich geschlossen."
+        },
+        {
+          "text": "C legt {{ANLASS}} ein Papier auf die Anklagebank, das den Tathergang lückenlos auflöst, aber nicht mehr verlesen werden darf."
+        }
+      ],
+      "heat": 5,
+      "cost": "macht die Wahrheit vor aller Ohren laut, während das Gesetz ihre Verwertung verbietet",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "zeugin"
+      ]
+    },
+    {
+      "id": "s6c4",
+      "group": "Das Urteil",
+      "tags": [
+        "spruch",
+        "form"
+      ],
+      "situation": "Das Urteil wird feierlich gesprochen, obwohl der Fall in Wahrheit völlig offen bleibt.",
+      "characters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D verkündet den Freispruch aus Mangel an Beweisen {{ORT}}, während B mit versteinertem Gesicht zuhört."
+        },
+        {
+          "text": "D verliest {{ANLASS}} den Tenor und hebt den Haftbefehl auf, ohne dass die Schuldfrage beantwortet wäre."
+        }
+      ],
+      "heat": 5,
+      "cost": "entlässt den Fall ungelöst in die Rechtskraft und schützt den wahren Täter vor Verfolgung",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "urteil"
+      ]
+    },
+    {
+      "id": "s6c5",
+      "group": "Das Urteil",
+      "tags": [
+        "begruendung",
+        "ohnmacht"
+      ],
+      "situation": "In den Urteilsgründen rechnet das Gericht mit den Fehlern und Lügen des gesamten Verfahrens ab.",
+      "characters": [
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D führt {{ORT}} schonungslos aus, wie fehlerhafte Anklagekonstruktionen und Druck auf Zeugen die Aufklärung verhindert haben."
+        },
+        {
+          "text": "D erklärt {{ANLASS}}, das Gericht kenne nun die Lügen aller Seiten, müsse die Akte aber formal schließen."
+        }
+      ],
+      "heat": 5,
+      "cost": "brandmarkt Ermittler und Zeugen öffentlich, ohne eine Strafe verhängen zu können",
+      "sets": [
+        "urteil"
+      ],
+      "pays": [
+        "luege"
+      ]
+    },
+    {
+      "id": "s6c6",
+      "group": "Das Urteil",
+      "tags": [
+        "abgang",
+        "schluss"
+      ],
+      "situation": "Das Verfahren endet mit einem Urteil, das die Akte schließt, während die Wahrheit ungenutzt verhallt.",
+      "characters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "text": "D schlägt die Akte zu und verlässt {{ORT}} den Saal; zurück bleiben Parteien, die mit einem wertlosen Urteil leben müssen."
+        },
+        {
+          "text": "A und B packen {{ANLASS}} schweigend die Roben ein, während C als freie Person geht, die alles gesagt hat und nichts bewirkte."
+        }
+      ],
+      "heat": 5,
+      "cost": "besiegelt das Scheitern der juristischen Wahrheitsfindung bei formal perfektem Abschluss",
+      "sets": [],
+      "pays": [
+        "urteil"
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "number": 1,
+      "text": "Ein unerwartetes Beweisstück erzwingt im letzten Moment den Freispruch, doch das Verfahren hinterlässt irreparable Brüche im Leben aller Beteiligten.",
+      "cards": [
+        "s6c1"
+      ],
+      "requires": [
+        "beweis"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "Das entscheidende Beweismittel rettet den Angeklagten, vernichtet jedoch die Existenz jener Person, die es unter Lebensgefahr beschafft hat.",
+      "cards": [
+        "s6c1"
+      ],
+      "requires": [
+        "beweis"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "Ein gravierender Formfehler in den nachgereichten Akten bringt die Anklage zu Fall, ohne dass je geklärt wird, wer die Tat begangen hat.",
+      "cards": [
+        "s6c2"
+      ],
+      "requires": [
+        "akte"
+      ]
+    },
+    {
+      "number": 4,
+      "text": "Die Offenlegung unterschlagener Aktenbestandteile entlarvt die Staatsanwaltschaft, lässt die Opferfamilie jedoch ohne jede Gerechtigkeit zurück.",
+      "cards": [
+        "s6c2"
+      ],
+      "requires": [
+        "akte"
+      ]
+    },
+    {
+      "number": 5,
+      "text": "Die Hauptzeugin bricht im Kreuzverhör zusammen und entlarvt den Prozess als gezielte Inszenierung der eigentlichen Hintermänner.",
+      "cards": [
+        "s6c3"
+      ],
+      "requires": [
+        "zeugin"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "Eine Zeugin widerruft ihre Aussage und nimmt eine eigene Verurteilung wegen Meineids in Kauf, um einen Unschuldigen vor der Haft zu bewahren.",
+      "cards": [
+        "s6c3"
+      ],
+      "requires": [
+        "zeugin"
+      ]
+    },
+    {
+      "number": 7,
+      "text": "Eine letzte Zeugenaussage wendet das Blatt völlig unerwartet gegen einen bisher unbescholtenen Prozessbeobachter im Saal.",
+      "cards": [
+        "s6c3"
+      ],
+      "requires": [
+        "zeugin"
+      ]
+    },
+    {
+      "number": 8,
+      "text": "Das Urteil fällt streng nach Gesetz, obwohl alle Anwesenden wissen, dass hier ein Unschuldiger für das Versagen der Institutionen büßen muss.",
+      "cards": [
+        "s6c4",
+        "s6c6"
+      ],
+      "requires": [
+        "urteil"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "Der Freispruch erfolgt aus Mangel an Beweisen, doch das Urteil wäscht den Angeklagten in den Augen der Öffentlichkeit niemals rein.",
+      "cards": [
+        "s6c4",
+        "s6c6"
+      ],
+      "requires": [
+        "urteil"
+      ]
+    },
+    {
+      "number": 10,
+      "text": "Die Richterkammer einigt sich auf einen faulen Kompromissspruch, der keiner Seite Genugtuung verschafft und die Wahrheit endgültig begräbt.",
+      "cards": [
+        "s6c4",
+        "s6c6"
+      ],
+      "requires": [
+        "urteil"
+      ]
+    },
+    {
+      "number": 11,
+      "text": "Das vorgelegte Geständnis bricht als konstruierte Lüge in sich zusammen, womit die Verhandlung scheitert und das Gericht handlungsunfähig bleibt.",
+      "cards": [
+        "s6c5"
+      ],
+      "requires": [
+        "luege"
+      ]
+    },
+    {
+      "number": 12,
+      "text": "Eine kalkulierte Falschaussage entscheidet das Verfahren zugunsten des Angeklagten, während die verdrängte Wahrheit als stilles Geheimnis weiterlebt.",
+      "cards": [
+        "s6c5"
+      ],
+      "requires": [
+        "luege"
+      ]
+    }
+  ],
+  "cast": {
+    "archetypes": [
+      {
+        "symbol": "A",
+        "values": [
+          "sucht den Riss in der Beweiskette",
+          "verteidigt das Prinzip, nicht die Tat",
+          "kennt die Verfahrensregeln besser als die Wahrheit"
+        ]
+      },
+      {
+        "symbol": "B",
+        "values": [
+          "baut auf das geschlossene Bild",
+          "sieht das Geständnis als einzig sauberen Abschluss",
+          "schützt die eigene Ermittlung vor Widersprüchen"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "behält das wichtigste Detail für sich",
+          "sagt aus, um eine andere Person zu decken",
+          "erinnert sich mit jeder Frage anders"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "will die Akte ohne Revisionsgründe schließen",
+          "drängt auf Tempo gegen alle Zwischenrufe",
+          "wiegt die Glaubwürdigkeit vor dem Gesetz ab"
+        ]
+      }
+    ],
+    "traits": [
+      {
+        "label": "Haltung",
+        "values": [
+          "misstraut jedem offiziellen Protokoll",
+          "sieht das Verfahren als Kampf um Deutungshoheit",
+          "stellt den Wortlaut über den Sinn",
+          "fürchtet ein fehlerhaftes Urteil mehr als die Verzögerung",
+          "hofft auf eine schnelle Einigung ohne Beweisaufnahme",
+          "glaubt an die Unschuld bis zum Gegenbeweis"
+        ]
+      },
+      {
+        "label": "Schwäche",
+        "values": [
+          "lässt sich durch Zwischenrufe provozieren",
+          "überhört Entlastendes im falschen Moment",
+          "hängt an einer vorgefassten Theorie",
+          "verliert sich im verfahrensrechtlichen Detail",
+          "scheut den offenen Konflikt im Saal",
+          "vertraut den eigenen Aufzeichnungen zu blind"
+        ]
+      },
+      {
+        "label": "Zug",
+        "values": [
+          "stellt Fragen, deren Antwort schon feststeht",
+          "weicht bei Nachfragen auf Nebenschauplätze aus",
+          "sucht ständig den Blickkontakt zur Bank",
+          "unterbricht den Redefluss durch Formalien",
+          "senkt die Stimme, um Aufmerksamkeit zu erzwingen",
+          "notiert Widersprüche, ohne sie sofort zu rügen"
+        ]
+      },
+      {
+        "label": "Fokus",
+        "values": [
+          "fixiert auf den genauen Tatzeitpunkt",
+          "achtet nur auf Körpersprache und Tonfall",
+          "sucht nach Fehlern im polizeilichen Ermittlungsweg",
+          "konzentriert sich auf das fehlende Beweisstück",
+          "schützt das Ansehen der eigenen Institution",
+          "sucht das Motiv hinter dem Schweigen"
+        ]
+      }
+    ],
+    "magnitudes": [
+      "leicht",
+      "mäßig",
+      "sehr"
+    ],
+    "scales": [
+      {
+        "label": "Beherrschung",
+        "low": "hitzig",
+        "high": "kühl"
+      },
+      {
+        "label": "Formalismus",
+        "low": "pragmatisch",
+        "high": "pedantisch"
+      },
+      {
+        "label": "Skrupel",
+        "low": "rücksichtslos",
+        "high": "gewissenhaft"
+      },
+      {
+        "label": "Sicherheit",
+        "low": "verunsichert",
+        "high": "unbeirrbar"
+      }
+    ],
+    "synthesis": [
+      {
+        "when": {
+          "Schwäche": "lässt sich durch Zwischenrufe provozieren",
+          "Beherrschung": "sehr hitzig"
+        },
+        "say": "verliert bei Unterbrechungen die Fassung und riskiert eine Rüge des Gerichts"
+      },
+      {
+        "when": {
+          "Haltung": "stellt den Wortlaut über den Sinn",
+          "Formalismus": "sehr pedantisch"
+        },
+        "say": "zerlegt jede Zeugenaussage Wort für Wort bis zur praktischen Unbrauchbarkeit"
+      },
+      {
+        "when": {
+          "Schwäche": "hängt an einer vorgefassten Theorie",
+          "Sicherheit": "sehr unbeirrbar"
+        },
+        "say": "blendet neue, entlastende Indizien vollkommen aus und verrennt sich im eigenen Narrativ"
+      },
+      {
+        "when": {
+          "Zug": "senkt die Stimme, um Aufmerksamkeit zu erzwingen",
+          "Beherrschung": "sehr kühl"
+        },
+        "say": "schüchtert den Zeugenstand durch leise, schneidende Präzision ein"
+      },
+      {
+        "when": {
+          "Schwäche": "scheut den offenen Konflikt im Saal",
+          "Sicherheit": "sehr verunsichert"
+        },
+        "say": "zieht berechtigte Anträge beim ersten Anflug von Gegenwind kleinlaut zurück"
+      },
+      {
+        "when": {
+          "Haltung": "misstraut jedem offiziellen Protokoll",
+          "Formalismus": "sehr pragmatisch"
+        },
+        "say": "sucht außerhalb des Sitzungssaals nach Hebeln, um die Anklage auszuhebeln"
+      },
+      {
+        "when": {
+          "Schwäche": "überhört Entlastendes im falschen Moment",
+          "Skrupel": "sehr rücksichtslos"
+        },
+        "say": "opfert die Glaubwürdigkeit einer Person vor aller Augen für den taktischen Vorteil"
+      },
+      {
+        "when": {
+          "Fokus": "konzentriert sich auf das fehlende Beweisstück",
+          "Formalismus": "sehr pedantisch"
+        },
+        "say": "stellt das gesamte Verfahren wegen einer formellen Lücke in den Akten infrage"
+      },
+      {
+        "when": {
+          "Haltung": "sieht das Verfahren als Kampf um Deutungshoheit",
+          "Skrupel": "sehr rücksichtslos"
+        },
+        "say": "nutzt jede Schwäche der Gegenseite rücksichtslos vor dem anwesenden Publikum aus"
+      },
+      {
+        "when": {
+          "Zug": "unterbricht den Redefluss durch Formalien",
+          "Beherrschung": "sehr kühl"
+        },
+        "say": "stoppt gefährliche Aussagen im Keim durch eiskalte, formale Verfahrensanträge"
+      },
+      {
+        "when": {
+          "Schwäche": "verliert sich im verfahrensrechtlichen Detail",
+          "Formalismus": "sehr pedantisch"
+        },
+        "say": "übersieht den eigentlichen Kern des Falles vor lauter akribischen Aktenvermerken"
+      },
+      {
+        "when": {
+          "Fokus": "sucht das Motiv hinter dem Schweigen",
+          "Sicherheit": "sehr verunsichert"
+        },
+        "say": "ahnt ein Komplott im Saal, wagt aber nicht, den Verdacht offen auszusprechen"
+      },
+      {
+        "when": {
+          "Zug": "stellt Fragen, deren Antwort schon feststeht",
+          "Sicherheit": "sehr unbeirrbar"
+        },
+        "say": "drängt Zeugen in vorbereitete Fallen, ohne Raum für Nuancen oder Erklärungen zu lassen"
+      },
+      {
+        "when": {
+          "Haltung": "hofft auf eine schnelle Einigung ohne Beweisaufnahme",
+          "Formalismus": "sehr pragmatisch"
+        },
+        "say": "drängt hinter verschlossenen Türen auf einen Vergleich, um die peinliche Wahrheit zu begraben"
+      },
+      {
+        "when": {
+          "Fokus": "sucht nach Fehlern im polizeilichen Ermittlungsweg",
+          "Skrupel": "sehr gewissenhaft"
+        },
+        "say": "gräbt Versäumnisse der Ermittler aus, selbst wenn das die eigene Position ins Wanken bringt"
+      },
+      {
+        "when": {
+          "Zug": "notiert Widersprüche, ohne sie sofort zu rügen",
+          "Beherrschung": "sehr kühl"
+        },
+        "say": "sammelt Fehler der Gegenseite geräuschlos, um sie erst im Plädoyer vernichtend vorzutragen"
+      },
+      {
+        "when": {
+          "Schwäche": "vertraut den eigenen Aufzeichnungen zu blind",
+          "Sicherheit": "sehr unbeirrbar"
+        },
+        "say": "bemerkt nicht, dass die Gegenseite eine veraltete oder manipulierte Fassung der Beweisakte nutzt"
+      }
+    ],
+    "positions": [
+      "sieht die Verhandlung als persönliche Abrechnung",
+      "steht unter Druck von Vorgesetzten, einen schnellen Schuldigen zu liefern",
+      "hat den wahren Tathergang von Anfang an gekannt",
+      "riskiert mit einer wahrheitsgemäßen Aussage die eigene Existenz",
+      "will den Sitzungssaal verlassen, ohne selbst ins Visier zu geraten",
+      "befürchtet, dass ein eigener gravierender Fehler aufgedeckt wird",
+      "sucht nach einem formalen Grund, das Verfahren platzen zu lassen",
+      "hält das Urteil längst für gesprochen und spielt nur noch seine Rolle"
+    ],
+    "bonds": [
+      "verdächtigt {other}, das fehlende Beweisstück unterschlagen zu haben",
+      "hat mit {other} vor Prozessbeginn eine geheime Absprache getroffen",
+      "weiß von einem früheren Verfahren, in dem {other} gelogen hat",
+      "versucht verzweifelt, den Ruf von {other} im Verfahren zu schützen",
+      "will {other} im Kreuzverhör gezielt bloßstellen",
+      "ist auf das Wohlwollen von {other} im Sitzungssaal angewiesen",
+      "kennt das Geheimnis, das {other} um jeden Preis verbergen will",
+      "misstraut jedem Wort, das {other} zu Protokoll gibt"
+    ]
+  }
+}

@@ -79,3 +79,49 @@ Each line is a prompt output, and each has a check that fails loudly.
 Whether the prompt chain runs in one call or four, and whether a human edits the
 result. That is `plotergeist-60g.3` and `plotergeist-60g.5`: the pilot measures the hours
 before anything is claimed about speed.
+
+## Pilot: Gericht (2026-12-06)
+
+One sub-genre end to end, no hand wiring beyond German and the two faults named below.
+The deck is `packs/courtroom.json`: genre `mystery`, 36 cards in five stages plus a
+finale, twelve endings, cast for A to D.
+
+The sub-genre: a case the court cannot solve is solved from inside, by witnesses who
+contradict each other and by a fault in the indictment.
+
+### What the prompts produced
+
+| layer | model time | answer | faults |
+| --- | --- | --- | --- |
+| 1 ladder | 15 s | five stages of six cards, finale "Das Urteil" | genre came back as `courtroom drama`, which the schema does not allow: set to `mystery` by hand |
+| 2 cards | 76 s | 36 of 36 ids, cost on every card, heat 1 to 5 | one invented thread name (`zweitel` for `zweifel`), unified by script |
+| 3 endings | 23 s | twelve endings, every listed card already pays its `requires` | none |
+| 4 cast | 42 s | four columns of six, four scales, 17 synthesis rules, 8 positions, 8 bonds | first run answered `archetypes` as a map; the loader wants a list of objects. Prompt and schema were wrong, not the model |
+
+Total model time: 2 minutes 36 seconds. Hand work: about 25 minutes, almost all of it
+spent on the cast shape and on assembling the four answers into one pack. That is the
+real number behind "a deck in an evening": the prompts cost minutes, the plumbing costs
+the time, and the plumbing is now scripted.
+
+### What the deck does
+
+- `validate`: no problems found.
+- `report`: ready. Two threads (`druck`, `zweifel`) are required by no ending and carry
+  colour only - a note, not a fault.
+- 300 seeds, no step limit: 0 plots without an earned ending, 0 violations of
+  `Chain.Check`, 0 backward steps. Chain lengths: 6 steps 83 times, 7 steps 90,
+  8 steps 66, 9 steps 35, 10 steps 21, 11 steps 5.
+- The full test suite runs over the new deck unchanged, including the cast checks and
+  the flowchart rules.
+
+### The lesson
+
+Two of the four prompts were written from memory and were wrong about the pack shape.
+The pilot found both within one run, because the answer is fed straight into
+`validate`. Writing a prompt against the shipped deck (`packs/heist.json`) rather than
+against the prose of this document is not a nicety: `archetypes` is a list of objects,
+`traits` is a list of labelled columns, and `synthesis.when` names column values in
+full. Both are fixed in `docs/prompts/deck/04-cast.md` and its schema now.
+
+Third finding, smaller: the ladder prompt's genre line has to name the four allowed
+genres, or the model invents a sub-genre name and the loader refuses it.
