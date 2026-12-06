@@ -1,6 +1,7 @@
 # plotergeist
 
-Draws plots from Plotto, the plot catalogue W. W. Cook published in 1928.
+Draws plots from a conflict corpus: from Plotto, the plot catalogue W. W. Cook
+published in 1928, or from a deck written for a genre.
 
 Plotto does not invent stories. It lists 1462 conflicts, each with one or more
 wordings and with links to the conflicts that can follow. A plot is a chain
