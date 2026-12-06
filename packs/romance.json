@@ -132,7 +132,13 @@
         {
           "to": "na2"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "der Zufall lässt sich nicht wiederholen",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "be2",
@@ -166,7 +172,13 @@
         {
           "to": "na3"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "der erste Satz steht jetzt im Raum",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "be3",
@@ -200,7 +212,13 @@
         {
           "to": "na4"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "beim zweiten Mal sieht es aus wie Absicht",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "be4",
@@ -234,7 +252,13 @@
         {
           "to": "na5"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "niemand sagt, was verabredet war",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "be5",
@@ -269,7 +293,13 @@
         {
           "to": "na6"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "die Beobachtung wird zum Gerücht",
+      "sets": [
+        "dritte"
+      ],
+      "pays": []
     },
     {
       "id": "be6",
@@ -303,7 +333,13 @@
         {
           "to": "na7"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "danach ist die Entfernung nicht mehr dieselbe",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "be7",
@@ -337,7 +373,13 @@
         {
           "to": "na8"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Abend nimmt einen Tag von etwas anderem",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "na1",
@@ -368,7 +410,13 @@
         {
           "to": "na2"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "das Geständnis lässt sich nicht zurücknehmen",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "na2",
@@ -399,7 +447,13 @@
         {
           "to": "na3"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Ort verliert, was er nur für eine Person war",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "na3",
@@ -430,7 +484,13 @@
         {
           "to": "na4"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "die Gewohnheit fehlt, sobald jemand sie bemerkt",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "na4",
@@ -462,7 +522,13 @@
         {
           "to": "na5"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Antwort war ehrlicher als die Frage",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "na5",
@@ -493,6 +559,14 @@
         {
           "to": "na6"
         }
+      ],
+      "heat": 3,
+      "cost": "Hilfe anzunehmen macht abhängig",
+      "sets": [
+        "naehe"
+      ],
+      "pays": [
+        "zweifel"
       ]
     },
     {
@@ -524,7 +598,13 @@
         {
           "to": "na7"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "was jetzt bekannt ist, war einmal geschützt",
+      "sets": [
+        "altes"
+      ],
+      "pays": []
     },
     {
       "id": "na7",
@@ -555,7 +635,13 @@
         {
           "to": "na8"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Geschenk verlangt eine Antwort",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "na8",
@@ -587,7 +673,13 @@
         {
           "to": "na9"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Umfeld hat eine Meinung, und sie ist laut",
+      "sets": [
+        "dritte"
+      ],
+      "pays": []
     },
     {
       "id": "na9",
@@ -618,7 +710,13 @@
         {
           "to": "bruch1"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der Kuss macht aus einer Möglichkeit einen Termin",
+      "sets": [
+        "naehe"
+      ],
+      "pays": []
     },
     {
       "id": "reibung1",
@@ -652,7 +750,13 @@
         {
           "to": "reibung2"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Differenz bleibt, auch wenn niemand sie ausspricht",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "reibung2",
@@ -687,7 +791,13 @@
         {
           "to": "reibung3"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die alte Geschichte bekommt einen Platz zwischen zwei Menschen",
+      "sets": [
+        "altes"
+      ],
+      "pays": []
     },
     {
       "id": "reibung3",
@@ -721,7 +831,13 @@
         {
           "to": "reibung4"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Warten wird zur Gewohnheit",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": []
     },
     {
       "id": "reibung4",
@@ -756,7 +872,13 @@
         {
           "to": "reibung5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "C merkt, dass es wirkt",
+      "sets": [
+        "dritte"
+      ],
+      "pays": []
     },
     {
       "id": "reibung5",
@@ -791,7 +913,13 @@
         {
           "to": "reibung6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Versprechen war älter als die Bekanntschaft",
+      "sets": [
+        "altes"
+      ],
+      "pays": []
     },
     {
       "id": "reibung6",
@@ -825,7 +953,13 @@
         {
           "to": "reibung7"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Satz bleibt hängen, auch halb gemeint",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "reibung7",
@@ -859,7 +993,13 @@
         {
           "to": "reibung8"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Kleinigkeit wird zum Beweis",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": []
     },
     {
       "id": "reibung8",
@@ -893,7 +1033,13 @@
         {
           "to": "reibung9"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "eine der beiden Zusagen wird gebrochen",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": []
     },
     {
       "id": "reibung9",
@@ -924,7 +1070,13 @@
         {
           "to": "bruch1"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Frage stellt sich jetzt bei jedem Abend",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "bruch1",
@@ -955,7 +1107,13 @@
         {
           "to": "bruch2"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Entscheidung ist gefallen, ohne dass jemand gefragt hat",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": []
     },
     {
       "id": "bruch2",
@@ -987,7 +1145,13 @@
         {
           "to": "bruch3"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Geständnis kommt nach der Entscheidung",
+      "sets": [
+        "altes"
+      ],
+      "pays": []
     },
     {
       "id": "bruch3",
@@ -1018,7 +1182,13 @@
         {
           "to": "bruch4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Streit lässt beide mit einem Argument zurück",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "bruch4",
@@ -1049,7 +1219,13 @@
         {
           "to": "bruch5"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "die Erklärung fehlt und bleibt die wichtigste Frage",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": []
     },
     {
       "id": "bruch5",
@@ -1081,6 +1257,14 @@
         {
           "to": "bruch6"
         }
+      ],
+      "heat": 5,
+      "cost": "die Wahrheit ist jetzt ein Werkzeug in fremder Hand",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": [
+        "dritte"
       ]
     },
     {
@@ -1112,7 +1296,13 @@
         {
           "to": "bruch7"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "was fehlt, ist nicht das, was gesucht wurde",
+      "sets": [
+        "altes"
+      ],
+      "pays": []
     },
     {
       "id": "bruch7",
@@ -1143,7 +1333,13 @@
         {
           "to": "bruch8"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Nachricht steht unbeantwortet im Raum",
+      "sets": [
+        "schweigen"
+      ],
+      "pays": []
     },
     {
       "id": "bruch8",
@@ -1175,7 +1371,13 @@
         {
           "to": "entscheidung5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "C erzählt es weiter, bevor A fragen kann",
+      "sets": [
+        "dritte"
+      ],
+      "pays": []
     },
     {
       "id": "entscheidung1",
@@ -1206,6 +1408,12 @@
         {
           "to": "entscheidung2"
         }
+      ],
+      "heat": 5,
+      "cost": "die Wahl streicht eine der beiden Seiten",
+      "sets": [],
+      "pays": [
+        "zweifel"
       ]
     },
     {
@@ -1237,7 +1445,13 @@
         {
           "to": "entscheidung3"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Schritt zurück lässt einen Platz offen",
+      "sets": [
+        "zweifel"
+      ],
+      "pays": []
     },
     {
       "id": "entscheidung3",
@@ -1268,6 +1482,12 @@
         {
           "to": "entscheidung4"
         }
+      ],
+      "heat": 4,
+      "cost": "der Ort war einmal ein Versprechen",
+      "sets": [],
+      "pays": [
+        "schweigen"
       ]
     },
     {
@@ -1299,6 +1519,12 @@
         {
           "to": "entscheidung5"
         }
+      ],
+      "heat": 5,
+      "cost": "der Satz lässt sich nicht mehr zurücknehmen",
+      "sets": [],
+      "pays": [
+        "naehe"
       ]
     },
     {
@@ -1331,7 +1557,13 @@
         {
           "to": "entscheidung6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Entscheidung nimmt beiden die Wahl",
+      "sets": [
+        "dritte"
+      ],
+      "pays": []
     },
     {
       "id": "entscheidung6",
@@ -1363,6 +1595,12 @@
         {
           "to": "entscheidung7"
         }
+      ],
+      "heat": 5,
+      "cost": "die Pflicht verliert ihren Namen",
+      "sets": [],
+      "pays": [
+        "altes"
       ]
     },
     {
@@ -1394,6 +1632,12 @@
         {
           "to": "entscheidung8"
         }
+      ],
+      "heat": 4,
+      "cost": "der Koffer bleibt gepackt stehen",
+      "sets": [],
+      "pays": [
+        "schweigen"
       ]
     },
     {
@@ -1425,6 +1669,12 @@
         {
           "to": "entscheidung9"
         }
+      ],
+      "heat": 4,
+      "cost": "das Zögern dauert länger als der Mut",
+      "sets": [],
+      "pays": [
+        "zweifel"
       ]
     },
     {
@@ -1456,6 +1706,12 @@
         {
           "to": "ende10"
         }
+      ],
+      "heat": 5,
+      "cost": "was gezeigt wird, lässt sich nicht erklären",
+      "sets": [],
+      "pays": [
+        "naehe"
       ]
     },
     {
@@ -1483,7 +1739,13 @@
           "to": "ende1"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "der Preis wird nicht verhandelt",
+      "sets": [],
+      "pays": [
+        "zweifel"
+      ]
     },
     {
       "id": "ende2",
@@ -1510,7 +1772,13 @@
           "to": "ende2"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "der Anfang verlangt eine Antwort auf morgen",
+      "sets": [],
+      "pays": [
+        "naehe"
+      ]
     },
     {
       "id": "ende3",
@@ -1537,7 +1805,13 @@
           "to": "ende3"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "beide Argumente bleiben stehen",
+      "sets": [],
+      "pays": [
+        "zweifel"
+      ]
     },
     {
       "id": "ende4",
@@ -1564,7 +1838,13 @@
           "to": "ende4"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "das Gesagte lässt sich nicht ungesagt machen",
+      "sets": [],
+      "pays": [
+        "schweigen"
+      ]
     },
     {
       "id": "ende5",
@@ -1591,7 +1871,13 @@
           "to": "ende5"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "der Verzicht nimmt beiden etwas weg",
+      "sets": [],
+      "pays": [
+        "naehe"
+      ]
     },
     {
       "id": "ende6",
@@ -1619,7 +1905,13 @@
           "to": "ende6"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "die Pflicht bekommt ein Datum",
+      "sets": [],
+      "pays": [
+        "altes"
+      ]
     },
     {
       "id": "ende7",
@@ -1646,7 +1938,13 @@
           "to": "ende7"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "der Abschied nimmt beiden etwas weg",
+      "sets": [],
+      "pays": [
+        "schweigen"
+      ]
     },
     {
       "id": "ende8",
@@ -1673,7 +1971,13 @@
           "to": "ende8"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "die späte Gelegenheit ist nur einmal da",
+      "sets": [],
+      "pays": [
+        "altes"
+      ]
     },
     {
       "id": "ende9",
@@ -1700,7 +2004,13 @@
           "to": "ende9"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 3,
+      "cost": "der neue Zustand hat keinen Namen",
+      "sets": [],
+      "pays": [
+        "zweifel"
+      ]
     },
     {
       "id": "ende10",
@@ -1727,7 +2037,13 @@
           "to": "ende10"
         }
       ],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 3,
+      "cost": "die Geschichte bleibt offen, und das kostet Geduld",
+      "sets": [],
+      "pays": [
+        "dritte"
+      ]
     }
   ],
   "endings": [
@@ -1737,6 +2053,9 @@
       "cards": [
         "ende1",
         "ende5"
+      ],
+      "requires": [
+        "zweifel"
       ]
     },
     {
@@ -1745,6 +2064,9 @@
       "cards": [
         "ende2",
         "ende9"
+      ],
+      "requires": [
+        "naehe"
       ]
     },
     {
@@ -1753,6 +2075,9 @@
       "cards": [
         "ende3",
         "ende7"
+      ],
+      "requires": [
+        "zweifel"
       ]
     },
     {
@@ -1761,6 +2086,9 @@
       "cards": [
         "ende4",
         "ende2"
+      ],
+      "requires": [
+        "schweigen"
       ]
     },
     {
@@ -1769,6 +2097,9 @@
       "cards": [
         "ende5",
         "ende7"
+      ],
+      "requires": [
+        "naehe"
       ]
     },
     {
@@ -1777,6 +2108,9 @@
       "cards": [
         "ende6",
         "ende5"
+      ],
+      "requires": [
+        "altes"
       ]
     },
     {
@@ -1785,6 +2119,9 @@
       "cards": [
         "ende7",
         "ende3"
+      ],
+      "requires": [
+        "schweigen"
       ]
     },
     {
@@ -1793,6 +2130,9 @@
       "cards": [
         "ende8",
         "ende4"
+      ],
+      "requires": [
+        "altes"
       ]
     },
     {
@@ -1801,6 +2141,9 @@
       "cards": [
         "ende9",
         "ende8"
+      ],
+      "requires": [
+        "zweifel"
       ]
     },
     {
@@ -1809,6 +2152,9 @@
       "cards": [
         "ende10",
         "ende8"
+      ],
+      "requires": [
+        "dritte"
       ]
     },
     {
@@ -1817,6 +2163,9 @@
       "cards": [
         "ende2",
         "ende4"
+      ],
+      "requires": [
+        "schweigen"
       ]
     },
     {
@@ -1825,7 +2174,32 @@
       "cards": [
         "ende7",
         "ende10"
+      ],
+      "requires": [
+        "schweigen"
       ]
+    }
+  ],
+  "bridges": [
+    {
+      "when": "naehe",
+      "say": "Zwischen den beiden ist etwas offen, das keiner benennt."
+    },
+    {
+      "when": "zweifel",
+      "say": "Der Zweifel steht im Raum, und beide gehen daran vorbei."
+    },
+    {
+      "when": "dritte",
+      "say": "Jemand Drittes hat eine Meinung, und sie ist nicht leise."
+    },
+    {
+      "when": "altes",
+      "say": "Was vorher war, sitzt mit am Tisch."
+    },
+    {
+      "when": "schweigen",
+      "say": "Es ist still zwischen den beiden, und die Stille hat einen Grund."
     }
   ]
 }
