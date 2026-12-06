@@ -286,8 +286,8 @@ that keeps a plot from reading like seven unrelated moments.
 The parts:
 
 - `cost` is what the step takes, one clause, third person, no subject. It is
-  printed under the card text as "preis: ...". Every card of the heist deck
-  carries one.
+  printed under the card text as "preis: ...". All four decks carry one on every
+  card.
 - `sets` opens a thread, `pays` closes one. A thread is a name the deck makes up
   ("gesehen", "schuld", "geld", "verrat", "beweis", "blut"), and a plot carries
   the open ones from card to card.
@@ -307,6 +307,10 @@ What the walk does with it:
   answering its own questions instead of only visiting the next stage.
 - A carry-on may win against a lead-up. That is what keeps the jumps in a pack
   alive: the heist deck has 78 carry-on links, and the old walk never took one.
+  Each deck carries its own thread vocabulary (heist: gesehen, schuld, geld,
+  verrat, beweis, blut; romance: naehe, zweifel, dritte, altes, schweigen;
+  mystery: verdacht, widerspruch, spur, zeuge, geheimnis, druck; adventure:
+  gefahr, verlust, schuld, gegner, geheimnis, zeit).
 - A jump may skip at most two stages, may not land on a card that goes nowhere,
   and may not reach the last stage before the plot has body.
 - `-steps 0` (the default) runs until the corpus ends, so a plot is never cut

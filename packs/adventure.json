@@ -24,43 +24,47 @@
   "cast": {
     "traits": [
       {
-        "label": "Eigenschaft",
-        "values": [
-          "packt, bevor es nachdenkt",
-          "rechnet mit dem Weg, nicht mit dem Wetter",
-          "redet mit Tieren",
-          "kann nicht stillsitzen",
-          "trägt zu viel mit sich herum"
-        ]
-      },
-      {
         "label": "Haltung",
         "values": [
-          "hält ein Versprechen auch dann",
-          "glaubt an Glück und nennt es Können",
-          "will niemandem etwas schuldig bleiben",
-          "hasst es, um Hilfe zu bitten",
-          "nimmt jede Abkürzung, auch die falsche"
+          "hält ein Versprechen für eine Wegmarke",
+          "glaubt, dass man Umwege bezahlen muss",
+          "nimmt Warnungen ernst und geht trotzdem",
+          "will erst sehen, dann glauben",
+          "hält Geld für ein Werkzeug und nicht für ein Ziel",
+          "hält Schweigen für eine Form von Respekt"
         ]
       },
       {
         "label": "Schwäche",
         "values": [
-          "kann nicht schwimmen und sagt es nicht",
-          "verliert die Orientierung, sobald es dunkel wird",
-          "nimmt Dinge persönlich",
-          "wird unvorsichtig, wenn es eilig ist",
-          "gibt zu früh auf und kommt zurück"
+          "kann nicht umkehren, solange jemand zusieht",
+          "verliert die Geduld, wenn etwas erklärt wird",
+          "glaubt jeder Karte, die alt genug ist",
+          "kann Hilfe nur annehmen, wenn sie nicht so heißt",
+          "hält an einem Plan fest, der schon Geschichte ist",
+          "nimmt jede Warnung persönlich"
         ]
       },
       {
         "label": "Zug",
         "values": [
-          "hat immer eine Karte dabei",
-          "pfeift bei Gefahr",
-          "trägt eine Narbe, die niemand erklären kann",
-          "zählt Schritte",
-          "spricht mit Fremden wie mit alten Freunden"
+          "prüft jeden Knoten zweimal",
+          "isst nur, wenn die anderen auch essen",
+          "zählt beim Gehen die Schritte bis zur nächsten Marke",
+          "trägt etwas mit, das niemand braucht",
+          "sagt bei jedem Aufbruch dasselbe Wort",
+          "schläft mit den Schuhen an"
+        ]
+      },
+      {
+        "label": "Vorgeschichte",
+        "values": [
+          "hat einmal eine Gruppe zurückgebracht, ohne den Grund zu nennen",
+          "ist als Kind zu weit gegangen und zurückgekommen",
+          "hat eine Ausbildung abgebrochen, weil ein Weg wartete",
+          "hat einem Menschen versprochen, nicht wieder zu gehen",
+          "kennt den Weg von einer Karte, die nicht mehr existiert",
+          "hat einmal etwas gefunden und nichts davon behalten"
         ]
       }
     ],
@@ -97,6 +101,108 @@
           "die Nachbarin, die zuerst von der Sache erzählt hat"
         ]
       }
+    ],
+    "magnitudes": [
+      "leicht",
+      "mäßig",
+      "sehr"
+    ],
+    "scales": [
+      {
+        "label": "Mut",
+        "low": "vorsichtig",
+        "high": "waghalsig"
+      },
+      {
+        "label": "Ausdauer",
+        "low": "erschöpft",
+        "high": "ausdauernd"
+      },
+      {
+        "label": "Misstrauen",
+        "low": "vertrauensselig",
+        "high": "misstrauisch"
+      },
+      {
+        "label": "Ordnung",
+        "low": "chaotisch",
+        "high": "ordentlich"
+      }
+    ],
+    "synthesis": [
+      {
+        "when": {
+          "Mut": "sehr waghalsig",
+          "Haltung": "nimmt Warnungen ernst und geht trotzdem"
+        },
+        "say": "geht, weil gewarnt wurde, und nicht obwohl"
+      },
+      {
+        "when": {
+          "Schwäche": "kann nicht umkehren, solange jemand zusieht",
+          "Misstrauen": "sehr misstrauisch"
+        },
+        "say": "geht weiter, weil keiner zugeben will, dass es zu weit ist"
+      },
+      {
+        "when": {
+          "Ausdauer": "sehr erschöpft",
+          "Haltung": "hält ein Versprechen für eine Wegmarke"
+        },
+        "say": "geht, was noch fehlt, und redet nicht darüber"
+      },
+      {
+        "when": {
+          "Ordnung": "sehr ordentlich",
+          "Mut": "sehr vorsichtig"
+        },
+        "say": "packt alles doppelt und prüft es dreimal"
+      },
+      {
+        "when": {
+          "Schwäche": "glaubt jeder Karte, die alt genug ist"
+        },
+        "say": "folgt Linien, die niemand nachgeprüft hat"
+      },
+      {
+        "when": {
+          "Zug": "zählt beim Gehen die Schritte bis zur nächsten Marke"
+        },
+        "say": "kennt jede Strecke in Zahlen"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "hat einem Menschen versprochen, nicht wieder zu gehen"
+        },
+        "say": "geht, und das Versprechen geht mit"
+      },
+      {
+        "when": {
+          "Misstrauen": "sehr misstrauisch",
+          "Ausdauer": "sehr ausdauernd"
+        },
+        "say": "traut niemandem und hält deshalb länger durch"
+      }
+    ],
+    "positions": [
+      "will das Ziel sehen, bevor das Geld ausgeht",
+      "braucht einen Weg, der auch zurückführt",
+      "will das Versprechen einlösen und danach gehen",
+      "sucht die Person, die die Karte gezeichnet hat",
+      "will nicht der Grund sein, warum jemand zurückbleibt",
+      "braucht einen Tag ohne Entscheidung",
+      "will wissen, ob der Gegenspieler recht hat",
+      "will zurückkommen und es nicht erklären müssen"
+    ],
+    "bonds": [
+      "kennt {other} von einem Weg, der nicht zurückführte",
+      "hat {other} einmal getragen, als es nicht mehr ging",
+      "schuldet {other} ein Versprechen",
+      "misstraut {other}, seit eine Karte nicht stimmte",
+      "hat {other} das Gehen beigebracht",
+      "wurde von {other} einmal zurückgelassen",
+      "teilt mit {other} einen Abend, über den beide schweigen",
+      "hat {other} nie verziehen, dass geschwiegen wurde"
     ]
   },
   "cards": [

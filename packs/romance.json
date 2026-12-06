@@ -24,43 +24,47 @@
   "cast": {
     "traits": [
       {
-        "label": "Eigenschaft",
-        "values": [
-          "merkt sich kleine Dinge",
-          "sagt Wichtiges später, aber richtig",
-          "ist früh wach und abends genervt",
-          "lacht an unpassenden Stellen",
-          "kann nicht zuhören, ohne zu unterbrechen"
-        ]
-      },
-      {
         "label": "Haltung",
         "values": [
-          "hält Zusagen, auch die kleinen",
-          "will geliebt werden, ohne gelobt zu werden",
-          "glaubt an zweite Versuche",
-          "fürchtet den ersten Schritt und geht trotzdem los",
-          "hält Distanz für eine Form von Höflichkeit"
+          "hält Freundlichkeit für eine Entscheidung",
+          "glaubt, dass man über Gefühle nicht verhandelt",
+          "nimmt Absagen persönlich und sagt es nicht",
+          "glaubt nur, was zweimal passiert",
+          "hält Schweigen für eine Antwort",
+          "sagt lieber zu viel als zu wenig"
         ]
       },
       {
         "label": "Schwäche",
         "values": [
-          "schiebt Wichtiges auf",
-          "wird laut, wenn es verletzt ist",
-          "bleibt zu lange",
-          "will alles erklären",
-          "kann nicht um Hilfe bitten"
+          "kann nicht bleiben, wenn es still wird",
+          "entschuldigt sich und meint es halb",
+          "will immer zuerst gehen",
+          "glaubt jedem, der gut erzählt",
+          "hält an einer Version fest, die längst widerlegt ist",
+          "kann Zuneigung nur als Gefallen ertragen"
         ]
       },
       {
         "label": "Zug",
         "values": [
-          "trägt eine Zeitschrift im Rucksack",
-          "hat einen Klingelton, der nie klingelt",
-          "geht immer denselben Weg",
-          "nennt keine Daten",
-          "schickt Nachrichten nur nach Mitternacht"
+          "legt das Telefon mit dem Bild nach unten",
+          "sagt bei jedem Abschied dasselbe Wort",
+          "trinkt Kaffee, um etwas mit den Händen zu tun",
+          "zählt im Aufzug die Stockwerke",
+          "schreibt Nachrichten und löscht die Hälfte davon",
+          "steht früher auf, als nötig wäre"
+        ]
+      },
+      {
+        "label": "Vorgeschichte",
+        "values": [
+          "hat einmal ein Zimmer für jemand anderen geräumt",
+          "ist in einer Stadt aufgewachsen, in der jeder jeden kannte",
+          "hat einen Beruf gelernt, der nicht der eigene ist",
+          "war zwei Jahre mit jemandem zusammen, das nichts erzählt hat",
+          "hat einmal einen Zug genommen, ohne zu sagen wohin",
+          "hat sich nie von einem Umzug verabschiedet"
         ]
       }
     ],
@@ -97,6 +101,107 @@
           "die Person von früher, die einen Satz nie gesagt hat"
         ]
       }
+    ],
+    "magnitudes": [
+      "leicht",
+      "mäßig",
+      "sehr"
+    ],
+    "scales": [
+      {
+        "label": "Nähe",
+        "low": "verschlossen",
+        "high": "offen"
+      },
+      {
+        "label": "Tempo",
+        "low": "bedächtig",
+        "high": "schnell"
+      },
+      {
+        "label": "Mut",
+        "low": "vorsichtig",
+        "high": "waghalsig"
+      },
+      {
+        "label": "Ordnung",
+        "low": "chaotisch",
+        "high": "ordentlich"
+      }
+    ],
+    "synthesis": [
+      {
+        "when": {
+          "Schwäche": "will immer zuerst gehen",
+          "Nähe": "sehr offen"
+        },
+        "say": "geht früh, und alle hören, dass es schwerfällt"
+      },
+      {
+        "when": {
+          "Haltung": "hält Schweigen für eine Antwort",
+          "Nähe": "sehr verschlossen"
+        },
+        "say": "schweigt, und das Schweigen wird zur längsten Aussage des Abends"
+      },
+      {
+        "when": {
+          "Mut": "sehr vorsichtig",
+          "Vorgeschichte": "hat einmal einen Zug genommen, ohne zu sagen wohin"
+        },
+        "say": "rechnet jeden Schritt durch und ist trotzdem einmal ohne Plan gefahren"
+      },
+      {
+        "when": {
+          "Tempo": "sehr schnell",
+          "Ordnung": "sehr ordentlich"
+        },
+        "say": "will alles gleichzeitig und hat dafür eine Liste"
+      },
+      {
+        "when": {
+          "Haltung": "hält Freundlichkeit für eine Entscheidung"
+        },
+        "say": "ist freundlich, und es ist Arbeit"
+      },
+      {
+        "when": {
+          "Schwäche": "kann nicht bleiben, wenn es still wird"
+        },
+        "say": "füllt jede Pause, bevor sie auffällt"
+      },
+      {
+        "when": {
+          "Zug": "schreibt Nachrichten und löscht die Hälfte davon"
+        },
+        "say": "sagt das Wichtige nie beim ersten Versuch"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "hat sich nie von einem Umzug verabschiedet"
+        },
+        "say": "verabschiedet sich bis heute nicht richtig"
+      }
+    ],
+    "positions": [
+      "will dieses Mal bleiben, bis es jemand ausspricht",
+      "braucht einen Grund, den niemand nachfragen muss",
+      "will die alte Zusage endlich zurückgeben",
+      "sucht jemanden, die oder der zuerst sagt, was fehlt",
+      "will nicht wieder die Person sein, die zuerst geht",
+      "braucht einen Abend ohne Erklärung",
+      "will wissen, ob es auch ohne Publikum hält",
+      "will einen Satz zurücknehmen, der zu spät kam"
+    ],
+    "bonds": [
+      "kennt {other} aus einem Zimmer, in dem es lange still war",
+      "hat {other} einmal angelogen und danach nicht mehr",
+      "schuldet {other} eine Erklärung",
+      "hat mit {other} einen Abend geteilt, über den beide schweigen",
+      "kennt {other} von früher und tut, als wäre es Zufall",
+      "hat {other} gesehen, bevor es wichtig wurde",
+      "wurde von {other} einmal sehr spät angerufen",
+      "teilt mit {other} eine Freundschaft, die beide überfordert"
     ]
   },
   "cards": [

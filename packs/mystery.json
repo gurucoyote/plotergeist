@@ -28,43 +28,47 @@
   "cast": {
     "traits": [
       {
-        "label": "Eigenschaft",
-        "values": [
-          "merkt sich, wer zuerst ging",
-          "fragt nach, bis es weh tut",
-          "liest Papiere zweimal",
-          "lässt Fragen offen stehen",
-          "kennt jede Abkürzung im Ort"
-        ]
-      },
-      {
         "label": "Haltung",
         "values": [
-          "will die Wahrheit, nicht eine Lösung",
-          "hält Schweigen für eine Aussage",
-          "glaubt an Zufälle",
-          "traut niemandem, der zu freundlich ist",
-          "gibt zu, wenn es falsch lag"
+          "hält Ordnung für eine Form von Höflichkeit",
+          "glaubt niemandem, der zu schnell antwortet",
+          "nimmt jeden Irrtum persönlich",
+          "will den Fall lieber klein halten",
+          "hält Zufall für eine Ausrede",
+          "sagt die Wahrheit, auch wenn sie schadet"
         ]
       },
       {
         "label": "Schwäche",
         "values": [
-          "kann nicht aufhören",
-          "wird persönlich, sobald Kinder im Spiel sind",
-          "steht nachts auf und prüft alles noch einmal",
-          "will gefallen",
-          "verliert das Gefühl für Zeit"
+          "kann eine offene Frage nicht stehen lassen",
+          "verliert die Geduld, wenn jemand schweigt",
+          "muss immer der Person glauben, die zuerst spricht",
+          "kann nicht zugeben, dass etwas nicht zu klären ist",
+          "hält an der ersten Erklärung fest",
+          "will gelobt werden, nicht verstanden"
         ]
       },
       {
         "label": "Zug",
         "values": [
-          "stellt sich nie selbst vor",
-          "trägt ein Notizbuch mit fehlenden Seiten",
-          "fragt dieselbe Frage dreimal",
-          "kennt die Regeln des Hauses",
-          "schweigt, wenn die Wahrheit zu nah kommt"
+          "notiert Uhrzeiten, die niemand abfragt",
+          "stellt dieselbe Frage zweimal, anders formuliert",
+          "schaut auf die Schuhe, nicht in die Gesichter",
+          "trägt einen Stift, der nicht schreibt",
+          "räumt fremde Schreibtische auf",
+          "sagt bei jedem Namen die Rolle mit"
+        ]
+      },
+      {
+        "label": "Vorgeschichte",
+        "values": [
+          "hat einmal einen Fall verloren, der klar war",
+          "ist in dem Ort aufgewachsen, in dem jetzt ermittelt wird",
+          "hat eine Ausbildung abgebrochen, um hier zu sein",
+          "war einmal selbst verdächtig",
+          "hat einen Vorgesetzten gedeckt und es nie bereut",
+          "kennt die Akten besser als die Menschen"
         ]
       }
     ],
@@ -109,6 +113,108 @@
           "die Person vom Kreis, die nur einmal vorbeikommt"
         ]
       }
+    ],
+    "magnitudes": [
+      "leicht",
+      "mäßig",
+      "sehr"
+    ],
+    "scales": [
+      {
+        "label": "Aufmerksamkeit",
+        "low": "zerstreut",
+        "high": "aufmerksam"
+      },
+      {
+        "label": "Geduld",
+        "low": "ungeduldig",
+        "high": "geduldig"
+      },
+      {
+        "label": "Nähe",
+        "low": "verschlossen",
+        "high": "offen"
+      },
+      {
+        "label": "Härte",
+        "low": "weich",
+        "high": "hart"
+      }
+    ],
+    "synthesis": [
+      {
+        "when": {
+          "Geduld": "sehr ungeduldig",
+          "Härte": "sehr weich"
+        },
+        "say": "drängt zum Schluss und entschuldigt sich danach"
+      },
+      {
+        "when": {
+          "Haltung": "sagt die Wahrheit, auch wenn sie schadet",
+          "Nähe": "sehr verschlossen"
+        },
+        "say": "sagt alles, was nötig ist, und nichts darüber hinaus"
+      },
+      {
+        "when": {
+          "Schwäche": "kann eine offene Frage nicht stehen lassen",
+          "Geduld": "sehr ungeduldig"
+        },
+        "say": "fragt weiter, auch wenn die Antwort längst da ist"
+      },
+      {
+        "when": {
+          "Aufmerksamkeit": "sehr aufmerksam",
+          "Härte": "sehr hart"
+        },
+        "say": "sieht jedes Detail und schont niemanden damit"
+      },
+      {
+        "when": {
+          "Schwäche": "hält an der ersten Erklärung fest"
+        },
+        "say": "verteidigt eine Erklärung, die schon Risse hat"
+      },
+      {
+        "when": {
+          "Zug": "stellt dieselbe Frage zweimal, anders formuliert"
+        },
+        "say": "prüft Menschen an der zweiten Antwort"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "hat einmal einen Fall verloren, der klar war"
+        },
+        "say": "misstraut jedem Fall, der zu klar aussieht"
+      },
+      {
+        "when": {
+          "Nähe": "sehr offen",
+          "Härte": "sehr weich"
+        },
+        "say": "lässt alle an sich heran und niemanden an den Fall"
+      }
+    ],
+    "positions": [
+      "will den Fall lösen, bevor jemand anders ihn schließt",
+      "braucht einen Namen, der zu den Spuren passt",
+      "will den ersten Irrtum ungeschehen machen",
+      "muss wissen, ob der Ort schuld ist oder ein Mensch",
+      "will diesmal die Akte nicht allein tragen",
+      "braucht eine Antwort, die niemanden beschädigt",
+      "will den alten Fall endlich zu Ende bringen",
+      "sucht den Satz, auf den alles stehen kann"
+    ],
+    "bonds": [
+      "kennt {other} aus einem alten Fall",
+      "hat {other} einmal gedeckt",
+      "misstraut {other}, seit eine Aussage platzte",
+      "schuldet {other} einen Gefallen und weiß es",
+      "hat {other} zuerst befragt und nie vergessen",
+      "kennt {other} von früher und sagt es nicht",
+      "hat {other} einmal beim Lügen erwischt",
+      "teilt mit {other} eine Akte, die niemand mehr findet"
     ]
   },
   "cards": [
