@@ -256,6 +256,8 @@ one bridge between the two projects: bookcraft reads the graph and the path,
 plotergeist stays the tool that draws them.
 
     ./plotergeist chart -data packs/heist.json -out /tmp/heist-chart.json
+    ./plotergeist chart -data packs/heist.json -background packs/backgrounds/heist-kleinstadt.json \
+        -seed 8 -out /tmp/heist-chart-filled.json
     ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -seed 8 -path-only
 
 The first writes 54 nodes and 126 edges; the cards are the nodes, the pack's links
@@ -265,7 +267,12 @@ forward or filed under an ending is an exit. Node kinds are derived: a card that
 pays a thread is a reveal, one with two carry-ons a hub, one that leaves its stage
 several ways a decision, the rest a scene.
 
-The second prints the chain as `job5;crew5;plan5;...`, which is the line
+The second form fills the pack's `{{TOKENS}}` from one scene, because a prompt with
+an open placeholder is refused by bookcraft (`plan session --dry-run` fails with
+"die Ausgabe enthaelt noch offene {{...}}-Klammern"). Without a background the chart
+keeps the tokens and is a structure only.
+
+The third prints the chain as `job5;crew5;plan5;...`, which is the line
 bookcraft's `plan session --path` takes. Both come from the same chain, so the
 printed plot and the path cannot disagree.
 

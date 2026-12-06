@@ -243,6 +243,9 @@ func runChart(args []string) error {
 	fs := flag.NewFlagSet("chart", flag.ExitOnError)
 	data := dataFlag(fs)
 	out := fs.String("out", "", "file to write; stdout without it")
+	background := fs.String("background", "", "fill the pack's {{TOKENS}} so a prompt can render")
+	seed := fs.Uint64("seed", 0, "seed for the background's scene")
+	cross := fs.Bool("cross", false, "use a background written for another genre")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -252,6 +255,19 @@ func runChart(args []string) error {
 	chart, err := plotto.BuildChart(db)
 	if err != nil {
 		return err
+	}
+	// A card text with {{ZIEL}} in it cannot be rendered into a prompt, and
+	// bookcraft refuses a prompt that keeps such a placeholder. Filling it here
+	// means the chart and the plot play in the same scene.
+	if *background != "" {
+		bg, err := plotto.LoadBackground(*background)
+		if err != nil {
+			return err
+		}
+		if err := plotto.CheckBackgroundAllowing(db, bg, *cross); err != nil {
+			return fmt.Errorf("background %s: %w", *background, err)
+		}
+		plotto.FillChart(chart, plotto.NewResolver(bg, rand.New(rand.NewPCG(*seed, *seed^0x517cc1b727220a95))))
 	}
 	raw, err := json.MarshalIndent(chart, "", "  ")
 	if err != nil {

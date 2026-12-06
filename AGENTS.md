@@ -193,7 +193,10 @@ it honest:
 nodes, links are edges with the target's cost as the consequence, entries are the
 first stage plus every card nothing points at, exits are cards without a way
 forward or filed under an ending. `plot -path-only` prints the chain as the path
-`plan session --path` reads. Bookcraft's own `check flowchart` is the judge: the
+`plan session --path` reads. A card text that still holds `{{ZIEL}}` cannot be
+rendered into a prompt, so a chart meant for bookcraft is exported with
+`-background` (one scene, one seed), and bookcraft refuses the prompt otherwise.
+Bookcraft's own `check flowchart` is the judge: the
 four decks must stay at zero findings, and the Plotto export is expected to name
 its own three isolated conflicts (843, 1020, 1125) and its one broken link. Do not
 convert this tool to bookcraft's flags and exit codes without a decision; it stays

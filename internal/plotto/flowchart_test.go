@@ -2,6 +2,7 @@ package plotto
 
 import (
 	"math/rand/v2"
+	"strings"
 	"testing"
 )
 
@@ -120,6 +121,42 @@ func TestThePlottoChartNamesItsIsolatedCards(t *testing.T) {
 	}
 	if chart.Dropped != 1 {
 		t.Errorf("%d links dropped, the corpus has exactly one broken reference", chart.Dropped)
+	}
+}
+
+// A chart that still holds {{ZIEL}} cannot become a prompt: bookcraft refuses it
+// (measured with plan session --dry-run). Every deck has a background for this,
+// so the export has no excuse to ship placeholders.
+func TestAFilledChartHoldsNoPlaceholder(t *testing.T) {
+	pairs := []struct{ deck, bg string }{
+		{"heist", "heist-kleinstadt"}, {"heist", "heist-grossstadt"},
+		{"romance", "romance-kleinstadt"}, {"romance", "romance-grossstadt"},
+		{"mystery", "mystery-kleinstadt"}, {"mystery", "mystery-grossstadt"},
+		{"adventure", "adventure-wildnis"}, {"adventure", "adventure-hafenstadt"},
+	}
+	for _, p := range pairs {
+		t.Run(p.deck+"/"+p.bg, func(t *testing.T) {
+			db := loadPackFile(t, "../../packs/"+p.deck+".json")
+			bg, err := LoadBackground("../../packs/backgrounds/" + p.bg + ".json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := CheckBackgroundAllowing(db, bg, false); err != nil {
+				t.Fatal(err)
+			}
+			chart, err := BuildChart(db)
+			if err != nil {
+				t.Fatal(err)
+			}
+			FillChart(chart, NewResolver(bg, rand.New(rand.NewPCG(8, 8))))
+			for _, n := range chart.Nodes {
+				for _, field := range []string{n.Title, n.Goal, n.Conflict} {
+					if strings.Contains(field, "{{") {
+						t.Fatalf("node %s still holds a placeholder: %s", n.ID, field)
+					}
+				}
+			}
+		})
 	}
 }
 

@@ -144,6 +144,21 @@ func BuildChart(db *DB) (*Chart, error) {
 	return out, nil
 }
 
+// FillChart replaces the pack's {{TOKENS}} in every node with the values of one
+// scene, so a chart can become a prompt. bookcraft refuses a prompt that still
+// holds a placeholder, and the chart must play in the same scene as the plot it
+// was drawn with.
+func FillChart(chart *Chart, res *Resolver) {
+	if res == nil {
+		return
+	}
+	for i := range chart.Nodes {
+		chart.Nodes[i].Title = res.Text(chart.Nodes[i].Title)
+		chart.Nodes[i].Goal = res.Text(chart.Nodes[i].Goal)
+		chart.Nodes[i].Conflict = res.Text(chart.Nodes[i].Conflict)
+	}
+}
+
 // ChartUnreachable names the cards no entry can reach. A pack must return none;
 // the Plotto export has three (843, 1020, 1125) that only link among themselves.
 // It is a finding about the corpus, so it is reported and never repaired here.
