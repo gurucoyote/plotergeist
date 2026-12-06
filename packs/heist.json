@@ -26,17 +26,49 @@
     }
   ],
   "cast": {
-    "traits": [
+    "archetypes": [
       {
-        "label": "Eigenschaft",
+        "symbol": "A",
         "values": [
-          "redet leise, wenn es wichtig wird",
-          "rechnet immer mit dem schlechtesten Fall",
-          "merkt sich Gesichter, keine Namen",
-          "trinkt zu viel Kaffee und gibt es nicht zu",
-          "ist freundlich, bis es teuer wird"
+          "der Kopf, der rechnet, bevor jemand fragt",
+          "die Person, die den Plan behält und nicht aufschreibt",
+          "die Person, die zuerst fragt und zuletzt entscheidet"
         ]
       },
+      {
+        "symbol": "B",
+        "values": [
+          "die Hände des Auftrags, die jede Tür öffnen",
+          "die Person mit dem eigenen Werkzeugkoffer",
+          "die Person, die etwas nur einmal erklärt"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "das Gesicht, das den Auftrag gibt und nicht mitkommt",
+          "die Person mit dem guten Ruf und dem schlechten Gedächtnis",
+          "die Stimme am Telefon, die jeden Boten selbst prüft"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "die Person mit denselben Kontakten",
+          "die Person, die zuerst da war",
+          "die Person, die schneller ist und es zeigt"
+        ]
+      },
+      {
+        "symbol": "E",
+        "values": [
+          "die Person, die zuhört und nichts notiert",
+          "die Person, die den Fall längst gelöst hat",
+          "die Person, die keine Akten mehr hat"
+        ]
+      }
+    ],
+    "traits": [
       {
         "label": "Haltung",
         "values": [
@@ -44,7 +76,8 @@
           "nimmt Geld persönlich",
           "glaubt, dass Regeln für andere gelten",
           "will einmal im Leben bewundert werden",
-          "misstraut allen, die zu schnell ja sagen"
+          "misstraut allen, die zu schnell ja sagen",
+          "hält Schweigen für eine Antwort"
         ]
       },
       {
@@ -53,8 +86,9 @@
           "kann nicht nein sagen, wenn jemand bittet",
           "verliert die Nerven, wenn es still wird",
           "will immer das letzte Wort",
-          "hat Angst vor engen Räumen",
-          "kann nicht zugeben, dass etwas schiefging"
+          "kann nicht zugeben, dass etwas schiefging",
+          "glaubt jeder guten Geschichte",
+          "hält zu lange an einem Plan fest, der schon tot ist"
         ]
       },
       {
@@ -64,51 +98,170 @@
           "sieht schlecht und sagt es niemandem",
           "raucht nur, wenn es ernst wird",
           "zählt beim Warten die Fliesen",
-          "sagt bei jedem Abschied dasselbe Wort"
+          "sagt bei jedem Abschied dasselbe Wort",
+          "legt das Geld vor dem Zählen in eine Reihe"
+        ]
+      },
+      {
+        "label": "Vorgeschichte",
+        "values": [
+          "hat als Kind die Kasse eines Ladens gezählt",
+          "war zwei Jahre lang unsichtbar und nennt das eine Ausbildung",
+          "hat eine Ausbildung angefangen und nie beendet",
+          "hat einmal jemanden gedeckt und es nie bereut",
+          "kommt aus einer Familie, die jeden Schritt erklärte",
+          "hat einen Namen benutzt, der nicht der eigene war"
         ]
       }
     ],
-    "archetypes": [
+    "magnitudes": [
+      "leicht",
+      "mäßig",
+      "sehr"
+    ],
+    "scales": [
       {
-        "symbol": "A",
-        "values": [
-          "die ruhige Planerin mit dem Notizbuch",
-          "der Kopf, der nie mitschreibt",
-          "die Person, die zuerst fragt und zuletzt entscheidet"
-        ]
+        "label": "Nähe",
+        "low": "verschlossen",
+        "high": "offen"
       },
       {
-        "symbol": "B",
-        "values": [
-          "der Spezialist mit dem eigenen Werkzeugkoffer",
-          "die Person, die etwas nur einmal erklärt",
-          "der Praktiker, der erst probiert und dann glaubt"
-        ]
+        "label": "Mut",
+        "low": "vorsichtig",
+        "high": "waghalsig"
       },
       {
-        "symbol": "C",
-        "values": [
-          "der Auftraggeber, der nie selbst kommt",
-          "die Auftraggeberin mit dem guten Ruf",
-          "der Mann im Hintergrund, der immer erreichbar ist"
-        ]
+        "label": "Ordnung",
+        "low": "chaotisch",
+        "high": "ordentlich"
       },
       {
-        "symbol": "D",
-        "values": [
-          "die Person mit denselben Kontakten",
-          "der Rivale, der schneller ist und es zeigt",
-          "die Person, die zuerst da war"
-        ]
-      },
-      {
-        "symbol": "E",
-        "values": [
-          "die Ermittlung, die keine Akten mehr hat",
-          "der Ermittler, der zuhört und nichts notiert",
-          "die Person, die den Fall längst gelöst hat"
-        ]
+        "label": "Härte",
+        "low": "weich",
+        "high": "hart"
       }
+    ],
+    "synthesis": [
+      {
+        "when": {
+          "Schwäche": "will immer das letzte Wort",
+          "Nähe": "sehr offen"
+        },
+        "say": "redet viel, und jedes Wort ist eine Verteidigung"
+      },
+      {
+        "when": {
+          "Mut": "sehr vorsichtig",
+          "Vorgeschichte": "hat einmal jemanden gedeckt und es nie bereut"
+        },
+        "say": "prüft jeden Ausgang und geht trotzdem, wenn es darauf ankommt"
+      },
+      {
+        "when": {
+          "Ordnung": "sehr chaotisch",
+          "Haltung": "hält Absprachen für heilig"
+        },
+        "say": "verliert jeden Zettel und hält jede Zusage"
+      },
+      {
+        "when": {
+          "Härte": "sehr weich",
+          "Zug": "raucht nur, wenn es ernst wird"
+        },
+        "say": "gibt nach, und danach brennt eine Zigarette"
+      },
+      {
+        "when": {
+          "Haltung": "hält Absprachen für heilig"
+        },
+        "say": "hat einmal eine Absprache gehalten, als es alles kostete"
+      },
+      {
+        "when": {
+          "Haltung": "nimmt Geld persönlich"
+        },
+        "say": "erinnert sich an jede Summe, die jemand schuldig blieb"
+      },
+      {
+        "when": {
+          "Haltung": "will einmal im Leben bewundert werden"
+        },
+        "say": "übt den Moment, in dem alle schauen, seit Jahren im Kopf"
+      },
+      {
+        "when": {
+          "Haltung": "misstraut allen, die zu schnell ja sagen"
+        },
+        "say": "fragt zweimal nach, und beim zweiten Mal anders"
+      },
+      {
+        "when": {
+          "Schwäche": "kann nicht nein sagen, wenn jemand bittet"
+        },
+        "say": "sagt ja und sucht danach den Ausweg"
+      },
+      {
+        "when": {
+          "Schwäche": "verliert die Nerven, wenn es still wird"
+        },
+        "say": "füllt jede Pause mit einer Frage"
+      },
+      {
+        "when": {
+          "Schwäche": "kann nicht zugeben, dass etwas schiefging"
+        },
+        "say": "erzählt die Geschichte um, bis sie passt"
+      },
+      {
+        "when": {
+          "Schwäche": "glaubt jeder guten Geschichte"
+        },
+        "say": "glaubt der falschen Geschichte zuerst"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "hat als Kind die Kasse eines Ladens gezählt"
+        },
+        "say": "zählt heute noch alles, was über den Tisch geht"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "war zwei Jahre lang unsichtbar und nennt das eine Ausbildung"
+        },
+        "say": "kennt das Warten und nennt es Arbeit"
+      },
+      {
+        "when": {
+          "Zug": "trägt immer denselben Ring"
+        },
+        "say": "nimmt den Ring ab, wenn es lügt"
+      },
+      {
+        "when": {
+          "Zug": "sagt bei jedem Abschied dasselbe Wort"
+        },
+        "say": "sagt es auch, wenn niemand mehr zuhört"
+      }
+    ],
+    "positions": [
+      "braucht das Geld für etwas, das niemand wissen darf",
+      "will aus dem Auftrag heraus, bevor jemand den Namen kennt",
+      "will beweisen, dass die alte Methode noch trägt",
+      "sucht jemanden, der seit Jahren verschwunden ist",
+      "will einmal in einem Raum stehen, in dem alle warten",
+      "hat nichts mehr zu verlieren und weiß es",
+      "will den Auftrag platzen lassen, um jemand anderen zu treffen",
+      "braucht einen Grund, morgen früh aufzustehen"
+    ],
+    "bonds": [
+      "kennt {other} von einem Job, der schiefging",
+      "schuldet {other} noch einen Gefallen",
+      "hat {other} einmal aus einer Zelle geholt",
+      "misstraut {other}, seit ein Auftrag platzte",
+      "hat {other} das Handwerk beigebracht",
+      "wurde von {other} einmal sitzen gelassen",
+      "teilt mit {other} eine Wohnung, von der niemand weiß",
+      "hat {other} nie verziehen, dass geschwiegen wurde"
     ]
   },
   "cards": [

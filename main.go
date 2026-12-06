@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"plotergeist/internal/names"
 	"plotergeist/internal/plotto"
@@ -427,17 +428,33 @@ func runPlot(args []string) error {
 	if len(figures) > 0 {
 		fmt.Printf("\ncast (%d figures):\n", len(figures))
 		for i, f := range figures {
+			name := f.Symbol
+			if i < len(drawn) && drawn[i] != "" {
+				name = drawn[i]
+			}
 			role := f.Role
 			if role == "" {
 				role = "figure"
 			}
-			if i < len(drawn) {
-				fmt.Printf("  %s (%s): %s\n", drawn[i], role, f.Archetype)
-			} else {
-				fmt.Printf("  %s (%s): %s\n", f.Symbol, role, f.Archetype)
+			fmt.Printf("\n  %s (%s): %s\n", name, role, f.Archetype)
+			// The dossier prints fragments, not full sentences: the name is the
+			// heading, so no clause needs a subject and no verb needs to agree
+			// with a gender. That is what holds German declension together.
+			for _, s := range f.Scales {
+				fmt.Printf("    Ist %s.\n", s.Value)
 			}
 			for _, t := range f.Traits {
-				fmt.Printf("    %s: %s\n", t.Label, t.Value)
+				fmt.Printf("    %s.\n", capitalize(t.Value))
+			}
+			for _, clause := range f.Synthesis {
+				fmt.Printf("    %s.\n", capitalize(clause))
+			}
+			if f.Position != "" {
+				fmt.Printf("    %s.\n", capitalize(f.Position))
+			}
+			if f.Bond != "" && f.BondOther != "" {
+				line := strings.ReplaceAll(f.Bond, "{other}", roster.Short(f.BondOther))
+				fmt.Printf("    %s.\n", capitalize(line))
 			}
 		}
 	}
@@ -503,6 +520,16 @@ func saysTheSame(summary, text string) bool {
 		}
 	}
 	return float64(shared)/float64(small) > 0.7
+}
+
+// capitalize raises the first letter of a dossier fragment, so it reads as a line
+// of its own under the figure's name.
+func capitalize(s string) string {
+	if s == "" {
+		return s
+	}
+	r, size := utf8.DecodeRuneInString(s)
+	return string(unicode.ToUpper(r)) + s[size:]
 }
 
 // resolveData turns a relative corpus path into one next to the binary when the

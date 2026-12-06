@@ -144,34 +144,62 @@ How the layer behaves:
 
 A deck can turn its letters into people. The idea comes from DiversePerspectives:
 several independent lists, one value from each, and the combination is a figure
-nobody wrote down. Two figures rarely collide, because every list multiplies the
-others.
+nobody wrote down. That system gets its depth from two things, breadth and an
+essay that reconciles the values into a life story. plotergeist has no model, so the
+essay is replaced by rules the pack carries.
 
     "cast": {
-      "traits": [
-        {"label": "Schwäche", "values": ["kann nicht nein sagen, wenn jemand bittet",
-                                        "will immer das letzte Wort"]},
-        {"label": "Zug", "values": ["trägt immer denselben Ring",
-                                   "zählt beim Warten die Fliesen"]}
-      ],
       "archetypes": [
-        {"symbol": "A", "values": ["die ruhige Planerin mit dem Notizbuch",
-                                   "der Kopf, der nie mitschreibt"]}
-      ]
+        {"symbol": "A", "values": ["die Person, die zuerst fragt und zuletzt entscheidet"]}
+      ],
+      "traits": [
+        {"label": "Schwäche", "values": ["will immer das letzte Wort"]}
+      ],
+      "magnitudes": ["leicht", "mäßig", "sehr"],
+      "scales": [
+        {"label": "Nähe", "low": "verschlossen", "high": "offen"}
+      ],
+      "synthesis": [
+        {"when": {"Schwäche": "will immer das letzte Wort", "Nähe": "sehr offen"},
+         "say": "redet viel, und jedes Wort ist eine Verteidigung"}
+      ],
+      "positions": ["braucht das Geld für etwas, das niemand wissen darf"],
+      "bonds": ["kennt {other} von einem Job, der schiefging"]
     }
 
-What we took from that system and what we left:
+The parts:
 
-- Taken: one value per list per figure, lists independent of each other, and the
-  idea that a figure is a dossier rather than a role. Archetypes come on top and are
-  bound to the letter the cards use.
-- Left: the sentence assembly. DiversePerspectives writes "I am extremely curious."
-  In German a list value has to be declined to fit an invented frame, and that
-  breaks the moment a value grows a relative clause. The traits therefore stay
-  labelled lines: "Schwäche: ...", read out at the table as they are.
+- `archetypes` say what a figure does in this story, not what it is like. A
+  temperament in the archetype would fight the scales.
+- `traits` are the concrete anchors: a bearing, a weakness, a tell, a history.
+- `scales` are bipolar pairs drawn with a magnitude, like DiversePerspectives'
+  "I am moderately generous". Both poles are predicate adjectives. The printed
+  value is magnitude plus pole, so one scale has six points for five figures.
+- `synthesis` is the stand-in for the essay. `when` names labels and the exact
+  printed values; `say` is the clause that then follows the figure's name. Rules
+  are matched in file order, so a pack puts its contradictions first. A figure
+  carries at most two clauses: one contradiction and one consequence is as much
+  as a dossier can hold.
+- `positions` say what the figure wants from this plot, `bonds` say which other
+  figure it knows. `{other}` is filled with the other figure's short name.
+
+Grammar rule, and it is a rule, not a style note: every value is a predicate.
+A trait, a position, a bond and a synthesis clause are third-person verb phrases
+without a subject ("redet leise, wenn es wichtig wird"); a scale value is a
+predicate adjective without an article ("sehr offen"). The printer puts the
+figure's name as the heading and prints fragments under it. That way no verb has
+to agree with a gender that the deck may not even have, and no noun has to be
+declined. A value that starts with a noun phrase or with "er" or "sie" breaks
+this, in German and in English alike.
+
+What we took from DiversePerspectives and what we left:
+
+- Taken: independent lists, one value from each, scales with a magnitude, and the
+  idea that a figure is a dossier rather than a role.
+- Left: the essay. It is written by a model there; here the pack writes the few
+  bridges that matter, and they are finite and reviewable.
 - Changed: a column is drawn without repetition across the figures. With five
   figures and five weaknesses, two of them sharing one reads like a copying error.
-  Archetypes are still drawn per figure, since each letter has its own list.
 
 Rules the loader and `validate` enforce:
 
@@ -179,6 +207,14 @@ Rules the loader and `validate` enforce:
   a symbol the deck knows. A figure without an archetype is the letter this layer
   is meant to replace.
 - Every trait list needs a label, at least two values and no empty ones.
+- A label is shared between traits and scales, so a duplicate label is refused: a
+  synthesis rule naming it would be ambiguous.
+- A scale needs two different poles and exactly three magnitudes.
+- A synthesis condition must name a label the cast defines and a value the draw can
+  actually print. A rule that can never fire looks right in the file and would
+  never be noticed.
+- `positions` and `bonds` are optional, but when present they need at least two
+  values and no empty ones.
 - The cast is part of the pack file. `-cast` prints it:
 
       ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 4 -seed 8 -cast

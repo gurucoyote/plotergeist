@@ -194,3 +194,152 @@ func TestRomanceCastCarriesNoGender(t *testing.T) {
 		}
 	}
 }
+
+// scaleTestDB is a small deck with one scale, so the drawing rules can be checked
+// without depending on a pack.
+func scaleTestDB() *DB {
+	symbols := []CharacterSymbol{
+		{Symbol: "A"}, {Symbol: "B"}, {Symbol: "C"}, {Symbol: "D"}, {Symbol: "E"},
+	}
+	var archetypes []Archetype
+	for _, s := range symbols {
+		archetypes = append(archetypes, Archetype{Symbol: s.Symbol, Values: []string{"one", "two"}})
+	}
+	return &DB{
+		CharacterSymbols: symbols,
+		Cast: &Cast{
+			Traits:     []TraitList{{Label: "Schwäche", Values: []string{"a", "b", "c", "d", "e"}}},
+			Scales:     []Scale{{Label: "Nähe", Low: "verschlossen", High: "offen"}},
+			Magnitudes: []string{"leicht", "mäßig", "sehr"},
+			Positions:  []string{"will weg", "will bleiben"},
+			Bonds:      []string{"kennt {other}"},
+			Archetypes: archetypes,
+		},
+	}
+}
+
+// A scale has six printable points for five figures, so no two figures may land on
+// the same one. That is what makes the magnitude part of the draw.
+func TestTheScaleIsDrawnWithoutRepetition(t *testing.T) {
+	for seed := uint64(0); seed < 50; seed++ {
+		db := scaleTestDB()
+		figures := DrawCast(db, rand.New(rand.NewPCG(seed, seed)))
+		seen := map[string]string{}
+		for _, f := range figures {
+			if len(f.Scales) != 1 {
+				t.Fatalf("seed %d: figure %s has %d scale values", seed, f.Symbol, len(f.Scales))
+			}
+			v := f.Scales[0].Value
+			if other, ok := seen[v]; ok {
+				t.Fatalf("seed %d: %s and %s share %q", seed, other, f.Symbol, v)
+			}
+			seen[v] = f.Symbol
+		}
+	}
+}
+
+// The synthesis clause is the stand-in for the essay, so it must appear exactly
+// when its conditions hold and never otherwise.
+func TestSynthesisFiresOnlyWhenItsValuesMeet(t *testing.T) {
+	db := scaleTestDB()
+	db.Cast.Synthesis = []Synthesis{{
+		When: map[string]string{"Schwäche": "a", "Nähe": "sehr offen"},
+		Say:  "sagt wenig und meint es ernst",
+	}}
+	seen := 0
+	for seed := uint64(0); seed < 200; seed++ {
+		for _, f := range DrawCast(db, rand.New(rand.NewPCG(seed, seed))) {
+			matched := f.Traits[0].Value == "a" && f.Scales[0].Value == "sehr offen"
+			if matched {
+				seen++
+				if len(f.Synthesis) == 0 {
+					t.Fatalf("seed %d: %s matches but carries no synthesis clause", seed, f.Symbol)
+				}
+				for _, clause := range f.Synthesis {
+					if clause != "sagt wenig und meint es ernst" {
+						t.Fatalf("seed %d: wrong clause %q", seed, clause)
+					}
+				}
+			} else if len(f.Synthesis) != 0 {
+				t.Fatalf("seed %d: %s does not match but carries %q", seed, f.Symbol, f.Synthesis)
+			}
+		}
+	}
+	if seen == 0 {
+		t.Fatal("the rule never fired in 200 seeds, so the test proves nothing")
+	}
+}
+
+// A bond that named its own figure would read as a person remembering themselves.
+func TestABondAlwaysNamesAnotherFigure(t *testing.T) {
+	db := scaleTestDB()
+	db.Cast.Bonds = []string{"kennt {other}", "schuldet {other} Geld"}
+	for seed := uint64(0); seed < 20; seed++ {
+		for _, f := range DrawCast(db, rand.New(rand.NewPCG(seed, seed))) {
+			if f.Bond == "" || f.BondOther == "" {
+				t.Fatalf("seed %d: %s has no bond", seed, f.Symbol)
+			}
+			if f.BondOther == f.Symbol {
+				t.Fatalf("seed %d: %s is bound to itself", seed, f.Symbol)
+			}
+		}
+	}
+}
+
+// A synthesis rule that names a value the draw can never produce would look right
+// in the file and never fire.
+func TestCastCheckCatchesScaleAndSynthesisFaults(t *testing.T) {
+	db := &DB{
+		CharacterSymbols: []CharacterSymbol{{Symbol: "A"}, {Symbol: "B"}},
+		Cast: &Cast{
+			Traits:     []TraitList{{Label: "Zug", Values: []string{"a", "b"}}},
+			Scales:     []Scale{{Label: "Mut", Low: "vorsichtig", High: "vorsichtig"}},
+			Magnitudes: []string{"leicht", "sehr"},
+			Synthesis: []Synthesis{
+				{When: map[string]string{"Gibt es nicht": "a"}, Say: "x"},
+				{When: map[string]string{"Zug": "nie gezogen"}, Say: "x"},
+				{When: map[string]string{}, Say: "immer"},
+				{When: map[string]string{"Zug": "a"}, Say: ""},
+			},
+			Positions:  []string{"nur eine"},
+			Bonds:      []string{""},
+			Archetypes: []Archetype{{Symbol: "A", Values: []string{"a", "b"}}},
+		},
+	}
+	var joined strings.Builder
+	for _, p := range CheckCast(db) {
+		joined.WriteString(p.String() + "\n")
+	}
+	for _, want := range []string{
+		"both poles are the same word",
+		"needs exactly three",
+		"which no trait or scale defines",
+		"can never be",
+		"would always fire",
+		"a rule without a clause",
+		"fewer than two values",
+		"an empty value",
+	} {
+		if !strings.Contains(joined.String(), want) {
+			t.Errorf("missing finding %q in:\n%s", want, joined.String())
+		}
+	}
+}
+
+// A figure without a synthesis clause is back to being a list of lines. The heist
+// pack has to keep enough rules that nearly every figure gets one.
+func TestNearlyEveryHeistFigureCarriesASynthesis(t *testing.T) {
+	db := decksOfPacks(t)["heist"]
+	figures, with := 0, 0
+	for seed := uint64(0); seed < 200; seed++ {
+		for _, f := range DrawCast(db, rand.New(rand.NewPCG(seed, seed))) {
+			figures++
+			if len(f.Synthesis) > 0 {
+				with++
+			}
+		}
+	}
+	if got := 100 * with / figures; got < 90 {
+		t.Fatalf("only %d%% of figures carry a synthesis clause, the pack has too few rules", got)
+	}
+}

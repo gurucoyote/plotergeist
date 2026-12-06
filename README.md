@@ -115,29 +115,39 @@ into the cards, so nobody has to replace A and B by hand:
         Rosi legt die Hand auf Christas Arm, um etwas zu zeigen, und lässt die Hand dort.
 
     cast (5 figures):
-      Ulfrik Lundvik (die planende Person): die ruhige Planerin mit dem Notizbuch
-        Eigenschaft: ist freundlich, bis es teuer wird
-    ...
+      Ulfrik Lundvik (die planende Person): die Person, die zuerst fragt
+        Ist mäßig verschlossen.
+        Hält Absprachen für heilig.
+        ...
 
 ### Figures
 
-Every deck carries a cast: an archetype list per letter plus trait columns
-(weakness, bearing, tell). One value per column per figure, drawn without
-repetition inside a column, so five figures are five people:
+Every deck carries a cast: an archetype per letter, trait columns (bearing,
+weakness, tell, history), bipolar scales drawn with a strength, and the lines that
+bind a figure to the plot. One value per list per figure, drawn without repetition
+inside a list, so five figures are five people:
 
     $ ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -steps 4 -seed 8 -cast
     cast (5 figures):
-      A - die planende Person: die ruhige Planerin mit dem Notizbuch
-        Eigenschaft: ist freundlich, bis es teuer wird
-        Haltung: glaubt, dass Regeln für andere gelten
-        Schwäche: hat Angst vor engen Räumen
-        Zug: raucht nur, wenn es ernst wird
-      ...
+      Rosi (die planende Person): die Person, die zuerst fragt und zuletzt entscheidet
+        Ist mäßig verschlossen.
+        Ist leicht waghalsig.
+        Ist sehr chaotisch.
+        Ist mäßig hart.
+        Hält Absprachen für heilig.
+        Verliert die Nerven, wenn es still wird.
+        Zählt beim Warten die Fliesen.
+        Hat einmal jemanden gedeckt und es nie bereut.
+        Hat einmal eine Absprache gehalten, als es alles kostete.
+        Braucht das Geld für etwas, das niemand wissen darf.
+        Kennt Manfred von einem Job, der schiefging.
 
 The layer comes from DiversePerspectives: independent lists, one value each, and
-the combination is a stranger than any single list. What it does not do is build
-sentences out of the values - German declension would break - so the traits stay
-labelled lines. The rules are in docs/pack-format.md.
+the combination is a stranger than any single list. That system gets depth from a
+long essay a model writes about the values; plotergeist has no model, so the pack
+carries the bridges itself ("synthesis"). They explain how a figure lives with a
+contradiction, and they only appear when the values actually meet. The rules are in
+docs/pack-format.md.
 
 ### Which setting fits which deck
 

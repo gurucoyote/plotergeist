@@ -9,15 +9,25 @@ import (
 
 // A cast turns the letters a deck uses into people. It takes the idea of
 // DiversePerspectives: several independent lists, one value from each, and the
-// combination is a figure nobody would have written down. Two figures rarely
-// collide, because each list multiplies the others.
+// combination is a figure nobody would have written down.
 //
-// What it does not do is join the values into a sentence. German declension
-// breaks as soon as a list value has to fit an invented frame, so the traits stay
-// labelled lines on a card: the table reads "Schwäche: ...", not a sentence the
-// generator made up.
+// DiversePerspectives gets its depth from two things: breadth (many lists, and
+// bipolar scales drawn with a magnitude) and an essay that reconciles the values
+// into a life story. plotergeist may not use model text, so the essay is replaced by
+// Synthesis rules: pack-authored clauses that only appear when several drawn
+// values meet, and that explain how one person lives with the contradiction.
+//
+// The values are predicates, never noun phrases: a trait is a third-person verb
+// phrase ("redet leise, wenn es wichtig wird"), a scale value is a predicate
+// adjective ("sehr offen"). Printed as dossier fragments under the figure's name,
+// they need no declension, which is what keeps a German sentence intact.
 type Cast struct {
 	Traits     []TraitList `json:"traits"`
+	Scales     []Scale     `json:"scales"`
+	Magnitudes []string    `json:"magnitudes"`
+	Synthesis  []Synthesis `json:"synthesis"`
+	Positions  []string    `json:"positions"`
+	Bonds      []string    `json:"bonds"`
 	Archetypes []Archetype `json:"archetypes"`
 }
 
@@ -27,6 +37,35 @@ type TraitList struct {
 	Values []string `json:"values"`
 }
 
+// Scale is a bipolar pair drawn with a magnitude, like DiversePerspectives'
+// "I am moderately generous". Both poles have to be predicate adjectives, so the
+// printed value fits every gender and needs no article.
+type Scale struct {
+	Label string `json:"label"`
+	Low   string `json:"low"`
+	High  string `json:"high"`
+}
+
+// Values returns every printable value of the scale, low pole first, one per
+// magnitude. Drawing from this list makes the magnitude part of the draw instead
+// of a decoration.
+func (s Scale) Values(magnitudes []string) []string {
+	out := make([]string, 0, 2*len(magnitudes))
+	for _, m := range magnitudes {
+		out = append(out, m+" "+s.Low, m+" "+s.High)
+	}
+	return out
+}
+
+// Synthesis is the stand-in for DiversePerspectives' essay. When holds labels and
+// the exact printed values, Say is a third-person verb phrase that then follows
+// the figure's name. The map is only a set of conditions, and matching walks the
+// rules in file order, so the same seed always picks the same clause.
+type Synthesis struct {
+	When map[string]string `json:"when"`
+	Say  string            `json:"say"`
+}
+
 // Archetype is the column that belongs to one letter of the deck: who that figure
 // is before any trait is drawn.
 type Archetype struct {
@@ -34,12 +73,23 @@ type Archetype struct {
 	Values []string `json:"values"`
 }
 
-// Figure is one drawn person: its letter, its archetype and one value per list.
+// Figure is one drawn person: its letter, its archetype, one value per list, and
+// the lines the pack derives from them.
 type Figure struct {
 	Symbol    string
 	Role      string
 	Archetype string
 	Traits    []FigureTrait
+	Scales    []FigureTrait
+	// Synthesis holds the clauses the pack derives from the drawn values, in file
+	// order. Up to two: one contradiction and one consequence is the most a figure
+	// can carry without the dossier turning into a speech.
+	Synthesis []string
+	Position  string
+	Bond      string
+	// BondOther is the symbol of the figure the bond names. The roster fills in
+	// the short name at print time.
+	BondOther string
 }
 
 type FigureTrait struct {
@@ -51,6 +101,7 @@ type FigureTrait struct {
 // by hand at the table.
 type Roster struct {
 	bySymbol map[string]string
+	shorts   map[string]string
 	patterns []struct {
 		re   *regexp.Regexp
 		name string
@@ -64,7 +115,7 @@ var skipWords = map[string]bool{"Es": true}
 // NewRoster pairs the figures of a cast with drawn names. Fewer names than figures
 // is allowed: the last ones keep their letter instead of getting a wrong name.
 func NewRoster(figures []Figure, names []string) *Roster {
-	r := &Roster{bySymbol: map[string]string{}}
+	r := &Roster{bySymbol: map[string]string{}, shorts: map[string]string{}}
 	for i, f := range figures {
 		if i >= len(names) || f.Symbol == "" || names[i] == "" {
 			continue
@@ -76,6 +127,7 @@ func NewRoster(figures []Figure, names []string) *Roster {
 		if cut, _, ok := strings.Cut(short, " "); ok {
 			short = cut
 		}
+		r.shorts[f.Symbol] = short
 		// A symbol appears as "A" and as "As" (the genitive the deck writes without
 		// an apostrophe), so both have to be caught in one pattern.
 		re := regexp.MustCompile(`\b` + regexp.QuoteMeta(f.Symbol) + `(s?)\b`)
@@ -93,6 +145,19 @@ func (r *Roster) Name(symbol string) string {
 		return symbol
 	}
 	if name, ok := r.bySymbol[symbol]; ok {
+		return name
+	}
+	return symbol
+}
+
+// Short is the given name of a symbol, or the symbol itself when it has none. A
+// bond names another figure by this, because a full name inside a clause reads
+// like a form and not like a memory.
+func (r *Roster) Short(symbol string) string {
+	if r == nil {
+		return symbol
+	}
+	if name, ok := r.shorts[symbol]; ok {
 		return name
 	}
 	return symbol
@@ -120,39 +185,128 @@ func (r *Roster) Apply(s string) string {
 	return s
 }
 
-// DrawnCast fills every role of the deck with a figure. Values are drawn per
-// figure, not per deck: the archetypes and the traits of A and B are independent,
-// which is what makes the cast feel assembled rather than repeated.
+// DrawCast fills every role of the deck with a figure. Values are drawn per
+// figure, not per deck: the archetypes, traits and scales of A and B are
+// independent, which is what makes the cast feel assembled rather than repeated.
 func DrawCast(db *DB, rng *rand.Rand) []Figure {
 	if db.Cast == nil {
 		return nil
 	}
+	c := db.Cast
 	roleOf := map[string]string{}
 	for _, s := range db.CharacterSymbols {
 		roleOf[s.Symbol] = s.Description
 	}
-	// Each trait list is drawn without repetition across the figures: with five
-	// figures and five values, two of them sharing a weakness reads like a copying
-	// error, not like characterisation.
-	orders := make([][]int, len(db.Cast.Traits))
-	for i, t := range db.Cast.Traits {
+	// Each list is drawn without repetition across the figures: with five figures
+	// and five values, two of them sharing a weakness reads like a copying error,
+	// not like characterisation.
+	orders := make([][]int, len(c.Traits))
+	for i, t := range c.Traits {
 		orders[i] = rng.Perm(len(t.Values))
 	}
+	// A scale has 2*magnitudes printable values, so a cast of five can occupy five
+	// different points of the same scale without falling back on the same word.
+	scaleOrders := make([][]string, len(c.Scales))
+	for i, s := range c.Scales {
+		values := s.Values(c.Magnitudes)
+		perm := rng.Perm(len(values))
+		ordered := make([]string, len(values))
+		for j, k := range perm {
+			ordered[j] = values[k]
+		}
+		scaleOrders[i] = ordered
+	}
+	positionOrder := rng.Perm(len(c.Positions))
+	bondOrder := rng.Perm(len(c.Bonds))
 	var out []Figure
-	for n, a := range db.Cast.Archetypes {
+	for n, a := range c.Archetypes {
 		f := Figure{
 			Symbol:    a.Symbol,
 			Role:      roleOf[a.Symbol],
 			Archetype: a.Values[rng.IntN(len(a.Values))],
 		}
-		for i, t := range db.Cast.Traits {
+		for i, t := range c.Traits {
 			order := orders[i]
 			f.Traits = append(f.Traits, FigureTrait{
 				Label: t.Label,
 				Value: t.Values[order[n%len(order)]],
 			})
 		}
+		for i, s := range c.Scales {
+			order := scaleOrders[i]
+			if len(order) == 0 {
+				continue
+			}
+			f.Scales = append(f.Scales, FigureTrait{
+				Label: s.Label,
+				Value: order[n%len(order)],
+			})
+		}
+		if len(c.Positions) > 0 {
+			f.Position = c.Positions[positionOrder[n%len(positionOrder)]]
+		}
+		if len(c.Bonds) > 0 {
+			f.Bond = c.Bonds[bondOrder[n%len(bondOrder)]]
+		}
 		out = append(out, f)
+	}
+	// A bond names another figure, so it can only be resolved once the whole cast
+	// exists. It never points at its own figure.
+	for i := range out {
+		if out[i].Bond == "" || len(out) < 2 {
+			continue
+		}
+		j := (i + 1 + rng.IntN(len(out)-1)) % len(out)
+		out[i].BondOther = out[j].Symbol
+	}
+	// The synthesis clause comes last: it reads the values the figure ended up
+	// with, so it can never describe a value that was not drawn.
+	for i := range out {
+		out[i].Synthesis = syntheses(c.Synthesis, out[i], 2)
+	}
+	return out
+}
+
+// figureValues is the label to printed value map a synthesis rule matches
+// against. Traits and scales share the namespace, and CheckCast refuses a
+// duplicate label, so one map is enough.
+func figureValues(f Figure) map[string]string {
+	values := map[string]string{}
+	for _, t := range f.Traits {
+		values[t.Label] = t.Value
+	}
+	for _, s := range f.Scales {
+		values[s.Label] = s.Value
+	}
+	return values
+}
+
+// syntheses returns the clauses of the first rules whose conditions all hold, up
+// to limit. File order, not map order, decides which ones win, so the pack can put
+// the contradiction rules first and the plain consequences after them.
+func syntheses(rules []Synthesis, f Figure, limit int) []string {
+	if limit <= 0 {
+		return nil
+	}
+	values := figureValues(f)
+	var out []string
+	for _, rule := range rules {
+		if len(rule.When) == 0 {
+			continue
+		}
+		matched := true
+		for label, want := range rule.When {
+			if values[label] != want {
+				matched = false
+				break
+			}
+		}
+		if matched {
+			out = append(out, rule.Say)
+			if len(out) == limit {
+				break
+			}
+		}
 	}
 	return out
 }
@@ -162,25 +316,33 @@ func CheckCast(db *DB) []Problem {
 	if db.Cast == nil {
 		return nil
 	}
+	c := db.Cast
 	var problems []Problem
 	known := map[string]bool{}
 	for _, s := range db.CharacterSymbols {
 		known[s.Symbol] = true
 	}
-	if len(db.Cast.Traits) == 0 {
-		problems = append(problems, Problem{"cast", "no trait list, so every figure would be only its archetype"})
+	if len(c.Traits) == 0 && len(c.Scales) == 0 {
+		problems = append(problems, Problem{"cast", "no trait list and no scale, so every figure would be only its archetype"})
 	}
+	// labels is what a synthesis rule may name, and its values are what it may
+	// match. The namespace is shared between traits and scales on purpose, so a
+	// duplicate would make the rule ambiguous.
+	labels := map[string][]string{}
 	seenLabel := map[string]bool{}
-	for _, t := range db.Cast.Traits {
-		where := fmt.Sprintf("cast trait %q", t.Label)
-		if strings.TrimSpace(t.Label) == "" {
+	labelProblem := func(where, label string) {
+		if strings.TrimSpace(label) == "" {
 			problems = append(problems, Problem{where, "no label"})
-			continue
+			return
 		}
-		if seenLabel[t.Label] {
+		if seenLabel[label] {
 			problems = append(problems, Problem{where, "duplicate label"})
 		}
-		seenLabel[t.Label] = true
+		seenLabel[label] = true
+	}
+	for _, t := range c.Traits {
+		where := fmt.Sprintf("cast trait %q", t.Label)
+		labelProblem(where, t.Label)
 		if len(t.Values) < 2 {
 			problems = append(problems, Problem{where, "fewer than two values, so the column always says the same"})
 		}
@@ -189,9 +351,78 @@ func CheckCast(db *DB) []Problem {
 				problems = append(problems, Problem{where, "an empty value"})
 			}
 		}
+		labels[t.Label] = t.Values
+	}
+	for _, s := range c.Scales {
+		where := fmt.Sprintf("cast scale %q", s.Label)
+		labelProblem(where, s.Label)
+		if strings.TrimSpace(s.Low) == "" || strings.TrimSpace(s.High) == "" {
+			problems = append(problems, Problem{where, "a scale needs both poles"})
+		}
+		if s.Low == s.High && s.Low != "" {
+			problems = append(problems, Problem{where, "both poles are the same word"})
+		}
+		if len(c.Magnitudes) != 3 {
+			// Three strengths is what DiversePerspectives uses (mildly, moderately,
+			// extremely), and the printed value is magnitude plus pole.
+			problems = append(problems, Problem{where,
+				fmt.Sprintf("%d magnitudes, a scale needs exactly three", len(c.Magnitudes))})
+		}
+		for _, m := range c.Magnitudes {
+			if strings.TrimSpace(m) == "" {
+				problems = append(problems, Problem{"cast magnitudes", "an empty magnitude"})
+			}
+		}
+		labels[s.Label] = s.Values(c.Magnitudes)
+	}
+	for _, rule := range c.Synthesis {
+		where := "cast synthesis"
+		if len(rule.When) == 0 {
+			problems = append(problems, Problem{where, "a rule without a condition would always fire"})
+			continue
+		}
+		if strings.TrimSpace(rule.Say) == "" {
+			problems = append(problems, Problem{where, "a rule without a clause"})
+		}
+		for label, want := range rule.When {
+			values, ok := labels[label]
+			if !ok {
+				problems = append(problems, Problem{where,
+					fmt.Sprintf("the condition names %q, which no trait or scale defines", label)})
+				continue
+			}
+			found := false
+			for _, v := range values {
+				if v == want {
+					found = true
+					break
+				}
+			}
+			if !found {
+				problems = append(problems, Problem{where,
+					fmt.Sprintf("%q can never be %q", label, want)})
+			}
+		}
+	}
+	for _, list := range []struct {
+		name   string
+		values []string
+	}{{"positions", c.Positions}, {"bonds", c.Bonds}} {
+		if len(list.values) == 0 {
+			continue
+		}
+		if len(list.values) < 2 {
+			problems = append(problems, Problem{"cast " + list.name,
+				"fewer than two values, so every figure shares the same line"})
+		}
+		for _, v := range list.values {
+			if strings.TrimSpace(v) == "" {
+				problems = append(problems, Problem{"cast " + list.name, "an empty value"})
+			}
+		}
 	}
 	seenSymbol := map[string]bool{}
-	for _, a := range db.Cast.Archetypes {
+	for _, a := range c.Archetypes {
 		where := fmt.Sprintf("cast archetypes %q", a.Symbol)
 		if !known[a.Symbol] {
 			problems = append(problems, Problem{where, "no such character in the deck"})
