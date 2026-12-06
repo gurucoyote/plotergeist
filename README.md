@@ -311,6 +311,14 @@ broken link, keeps the three cards and says both on stderr.
 
     ./plotergeist new -genre adventure -stages 9 -cards 7 -out packs/mydeck.json
     ./plotergeist validate -data packs/mydeck.json
+    ./plotergeist report -data packs/mydeck.json
+
+`report` says what a deck is, not whether it is legal: the ladder with card counts
+and dead ends, each thread with who opens and pays it and which endings require it,
+each ending with how many cards can earn it, the heat range, missing costs, the
+placeholders in use, and a verdict that lists only what would make plots dull. It
+invents no thresholds - a deck with four stages reports four. A thread that no
+ending requires is a note, not a fault.
 
 The skeleton is valid from the first line: stage groups, ids, lead-ups (including
 the skip that makes a jump possible), a carry-on inside each stage so no card is a

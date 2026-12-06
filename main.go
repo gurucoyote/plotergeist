@@ -44,6 +44,8 @@ func main() {
 		err = runName(os.Args[2:])
 	case "new":
 		err = runNew(os.Args[2:])
+	case "report":
+		err = runReport(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 	default:
@@ -66,12 +68,16 @@ func usage() {
   plotergeist chart [flags]      write the deck as bookcraft flowchart.json (5.16)
   plotergeist name [flags]       draw person names from a style
   plotergeist new [flags]        write a deck skeleton that is already valid
+  plotergeist report [flags]     say what a deck is, before the first plot
 
 name flags:
   -names PATH    name file (default packs/names/kurz.json)
   -n N           how many names (default 8)
   -seed N        fixed seed for repeatable names
   -list          only print the header and what the file can build
+
+report flags:
+  -data PATH     corpus file (default data/plotto.json)
 
 new flags:
   -genre X       the deck's genre, a background must fit it
@@ -799,5 +805,26 @@ func (l *pinList) Set(value string) error {
 		return fmt.Errorf("-pin wants a number before the colon, %q is not one", stepText)
 	}
 	l.pins = append(l.pins, plotto.Pin{Step: step, Card: card})
+	return nil
+}
+
+// runReport says what a deck is: stages, threads, endings, text health, and a
+// verdict that lists what would make plots dull. It is not a legality check -
+// validate does that - and it invents no thresholds.
+func runReport(args []string) error {
+	fs := flag.NewFlagSet("report", flag.ExitOnError)
+	data := dataFlag(fs)
+	fs.Parse(args)
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	report := plotto.NewReport(db)
+	if report.Name == "" {
+		report.Name = filepath.Base(*data)
+	}
+	for _, line := range report.Lines() {
+		fmt.Println(line)
+	}
 	return nil
 }
