@@ -112,6 +112,14 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   corpus format adds an entry, not a branch in the generator.
 - Both loaders produce the same `Conflict`/`Permutation`/`Link` model, so a pack
   gets transforms, climaxes and the neutral pass without extra code.
+- Each loader also declares `Capabilities`: price, threads, figures, heat, stages,
+  placeholders, and whether an earned ending finishes the plot. Everything that prints
+  or judges reads that table. A missing layer is named once, never silently printed as
+  an empty field, and never reported as a fault of the corpus (the Plotto export has no
+  price layer; that is the engine, not a defect).
+- A corpus that carries no figures can be given a cast file (`-cast-file`, or
+  `<corpus>-cast.json` next to it) that is attached in memory: `data/plotto-cast.json`
+  is our English cast for the Plotto export, and the third-party corpus is not edited.
 - `situation` is the line printed above the wording. Plotto fills it from its
   numbered b-clauses, a pack carries its own text.
 - `plotergeist validate` checks a corpus and exits non-zero on a fault. The shipped

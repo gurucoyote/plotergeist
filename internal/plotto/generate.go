@@ -218,13 +218,15 @@ func (g *Generator) Resume(prev Chain, add int) (Chain, error) {
 	if len(prev.Steps) == 0 {
 		return Chain{}, fmt.Errorf("the plot carries no steps to continue from")
 	}
-	if prev.Climax.Earned {
+	// Only a corpus whose ending finishes the plot refuses here. Plotto's c-clause
+	// names the outcome of the last conflict, and the web goes on after it.
+	if prev.Climax.Earned && g.db.Caps.EndingFinal {
 		return Chain{}, fmt.Errorf("%w: %q", ErrPlotClosed, prev.Climax.Text)
 	}
 	last := prev.Steps[len(prev.Steps)-1]
 	current, ok := g.db.Conflict(last.ConflictID)
 	if !ok {
-		return Chain{}, fmt.Errorf("the plot ends on %q, a card this deck does not have", last.ConflictID)
+		return Chain{}, fmt.Errorf("the plot ends on %q, a card this corpus does not have", last.ConflictID)
 	}
 	perm, ok := permutationByLetter(current, last.Permutation)
 	if !ok {

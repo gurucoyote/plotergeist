@@ -22,6 +22,7 @@ const PlotFileVersion = "plotgen-plot/1"
 // whether the cards it names are still the cards of that file.
 type PlotFile struct {
 	Version     string `json:"version"`
+	Engine      string `json:"engine"`
 	Deck        string `json:"deck"`
 	Fingerprint string `json:"fingerprint"`
 	Genre       string `json:"genre"`
@@ -64,6 +65,7 @@ func NewPlotFile(db *DB, chain Chain, deckPath, group string, seed uint64, maxSt
 	}
 	return &PlotFile{
 		Version:     PlotFileVersion,
+		Engine:      db.Format,
 		Deck:        filepath.Base(deckPath),
 		Fingerprint: fp,
 		Genre:       db.Genre,

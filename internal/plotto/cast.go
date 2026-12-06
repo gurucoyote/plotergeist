@@ -1,8 +1,10 @@
 package plotto
 
 import (
+	"encoding/json"
 	"fmt"
 	"math/rand/v2"
+	"os"
 	"regexp"
 	"strings"
 )
@@ -135,6 +137,13 @@ func NewRoster(figures []Figure, names []string) *Roster {
 			re   *regexp.Regexp
 			name string
 		}{re, short})
+		// Plotto writes a transformed figure as "A-2". The figure is the same person,
+		// so the name carries over and the suffix stays readable: "Kai-2".
+		reSuffix := regexp.MustCompile(`\b` + regexp.QuoteMeta(f.Symbol) + `-(\d+)\b`)
+		r.patterns = append(r.patterns, struct {
+			re   *regexp.Regexp
+			name string
+		}{reSuffix, short + "-$1"})
 	}
 	return r
 }
@@ -183,6 +192,49 @@ func (r *Roster) Apply(s string) string {
 		})
 	}
 	return s
+}
+
+// CastFile is the shape of a cast on disk: the figures plus the symbols they are
+// drawn for. It exists so a corpus that is not ours - the Plotto export - can be
+// given figures without editing the corpus, and so an English cast can sit next to
+// an English corpus.
+type CastFile struct {
+	Format   string            `json:"format"`
+	Language string            `json:"language"`
+	Note     string            `json:"note"`
+	Symbols  []CharacterSymbol `json:"symbols"`
+	Cast     *Cast             `json:"cast"`
+}
+
+// LoadCast reads a cast file and hands back the figures and the symbols they belong
+// to. A cast that names no archetypes is refused: it would draw nothing and print
+// an empty roster.
+func LoadCast(path string) (*Cast, []CharacterSymbol, string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, nil, "", err
+	}
+	var cf CastFile
+	if err := json.Unmarshal(data, &cf); err != nil {
+		return nil, nil, "", fmt.Errorf("parse %s as a cast: %w", path, err)
+	}
+	if cf.Cast == nil || len(cf.Cast.Archetypes) == 0 {
+		return nil, nil, "", fmt.Errorf("%s names no figures", path)
+	}
+	if len(cf.Symbols) == 0 {
+		return nil, nil, "", fmt.Errorf("%s names no symbols, so the figures have no roles", path)
+	}
+	return cf.Cast, cf.Symbols, cf.Language, nil
+}
+
+// AttachCast puts a cast onto a corpus in memory. The corpus file is not touched:
+// Plotto's export is data we do not edit, and a cast is our own text.
+func (db *DB) AttachCast(cast *Cast, symbols []CharacterSymbol) {
+	db.Cast = cast
+	if len(symbols) > 0 {
+		db.CharacterSymbols = symbols
+	}
+	db.Caps.Cast = true
 }
 
 // DrawCast fills every role of the deck with a figure. Values are drawn per

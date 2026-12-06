@@ -1,0 +1,285 @@
+{
+  "format": "plotgen-cast/1",
+  "language": "en",
+  "note": "Figures for the Plotto export. Plotto's symbols are letters with a suffix (A, A-2, B, B-3); a suffix means the same person transformed, so one figure covers the letter and the suffix stays visible.",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "the person whose story this is"
+    },
+    {
+      "symbol": "B",
+      "description": "the person A is bound to"
+    },
+    {
+      "symbol": "C",
+      "description": "the person who holds something over A"
+    },
+    {
+      "symbol": "D",
+      "description": "the person who arrives from outside"
+    },
+    {
+      "symbol": "E",
+      "description": "the person everybody else talks about"
+    }
+  ],
+  "cast": {
+    "archetypes": [
+      {
+        "symbol": "A",
+        "values": [
+          "the one who decides before feeling",
+          "the one who keeps the plan and tells nobody",
+          "the one who asks last and means it"
+        ]
+      },
+      {
+        "symbol": "B",
+        "values": [
+          "the one who stays and says nothing",
+          "the one who leaves first and writes later",
+          "the one who turns care into a debt"
+        ]
+      },
+      {
+        "symbol": "C",
+        "values": [
+          "the one who remembers every favour",
+          "the one who lends and then owns",
+          "the one who threatens by asking nicely"
+        ]
+      },
+      {
+        "symbol": "D",
+        "values": [
+          "the one who arrives useful and stays dangerous",
+          "the one who tells the truth at the worst moment",
+          "the one who has nothing left to lose and knows it"
+        ]
+      },
+      {
+        "symbol": "E",
+        "values": [
+          "the one who is never in the room",
+          "the one whose name settles arguments",
+          "the one who was loved once and used ever after"
+        ]
+      }
+    ],
+    "traits": [
+      {
+        "label": "Bearing",
+        "values": [
+          "keeps the last word in reserve",
+          "answers a question with a question",
+          "gives way and remembers it",
+          "does what is asked and nothing more",
+          "says the hard thing plainly",
+          "lets silence do the arguing"
+        ]
+      },
+      {
+        "label": "Weakness",
+        "values": [
+          "cannot say no twice",
+          "believes the polite version",
+          "counts favours out loud",
+          "mistakes loyalty for love",
+          "needs to be needed",
+          "cannot leave a debt unpaid"
+        ]
+      },
+      {
+        "label": "Method",
+        "values": [
+          "takes the shorter road and pays for it",
+          "asks until the story cracks",
+          "pays first, asks later",
+          "waits for someone else to move",
+          "writes it down and shows it",
+          "keeps two accounts"
+        ]
+      },
+      {
+        "label": "History",
+        "values": [
+          "came up in service and left it",
+          "was trusted once and lost it",
+          "grew up owed and owing",
+          "has a name from another town",
+          "tried once and was refused",
+          "learned the trade from the wrong teacher"
+        ]
+      }
+    ],
+    "magnitudes": [
+      "slightly",
+      "quite",
+      "very"
+    ],
+    "scales": [
+      {
+        "label": "Openness",
+        "low": "closed",
+        "high": "open"
+      },
+      {
+        "label": "Nerve",
+        "low": "careful",
+        "high": "reckless"
+      },
+      {
+        "label": "Order",
+        "low": "haphazard",
+        "high": "methodical"
+      },
+      {
+        "label": "Hardness",
+        "low": "soft",
+        "high": "hard"
+      }
+    ],
+    "synthesis": [
+      {
+        "when": {
+          "Weakness": "needs to be needed",
+          "Openness": "very open"
+        },
+        "say": "tells a stranger more than a friend and calls it honesty"
+      },
+      {
+        "when": {
+          "Weakness": "cannot leave a debt unpaid",
+          "Order": "very methodical"
+        },
+        "say": "returns a favour with interest and cannot be refused"
+      },
+      {
+        "when": {
+          "Weakness": "cannot say no twice",
+          "Nerve": "very careful"
+        },
+        "say": "agrees at once and then looks for the door"
+      },
+      {
+        "when": {
+          "Weakness": "believes the polite version",
+          "Hardness": "very soft"
+        },
+        "say": "is hurt and behaves as if nothing happened"
+      },
+      {
+        "when": {
+          "Weakness": "mistakes loyalty for love",
+          "Openness": "quite closed"
+        },
+        "say": "says nothing for years and then says everything"
+      },
+      {
+        "when": {
+          "Weakness": "counts favours out loud",
+          "Nerve": "quite reckless"
+        },
+        "say": "trades the one favour that should never be traded"
+      },
+      {
+        "when": {
+          "Bearing": "lets silence do the arguing",
+          "Hardness": "quite hard"
+        },
+        "say": "waits out every accusation and answers the smallest one"
+      },
+      {
+        "when": {
+          "Bearing": "answers a question with a question",
+          "Openness": "slightly closed"
+        },
+        "say": "never lies and never quite answers"
+      },
+      {
+        "when": {
+          "Bearing": "gives way and remembers it",
+          "Nerve": "slightly careful"
+        },
+        "say": "steps back once and stays back"
+      },
+      {
+        "when": {
+          "Bearing": "says the hard thing plainly",
+          "Nerve": "very reckless"
+        },
+        "say": "says it in the room and takes the consequences"
+      },
+      {
+        "when": {
+          "Method": "asks until the story cracks",
+          "Openness": "very open"
+        },
+        "say": "asks because it must know, not because it matters"
+      },
+      {
+        "when": {
+          "Method": "pays first, asks later",
+          "Hardness": "very hard"
+        },
+        "say": "buys the silence that will be used against them"
+      },
+      {
+        "when": {
+          "Method": "waits for someone else to move",
+          "Order": "quite haphazard"
+        },
+        "say": "waits until waiting is a decision"
+      },
+      {
+        "when": {
+          "Method": "keeps two accounts",
+          "Nerve": "slightly careful"
+        },
+        "say": "knows what everyone owes and says nothing until it is time"
+      },
+      {
+        "when": {
+          "History": "was trusted once and lost it",
+          "Hardness": "quite soft"
+        },
+        "say": "asks to be trusted again and cannot hear the refusal"
+      },
+      {
+        "when": {
+          "History": "learned the trade from the wrong teacher",
+          "Openness": "slightly open"
+        },
+        "say": "is honest in exactly the way that was taught, which is not honesty"
+      },
+      {
+        "when": {
+          "History": "has a name from another town",
+          "Nerve": "quite reckless"
+        },
+        "say": "uses the old name when the new one fails"
+      }
+    ],
+    "positions": [
+      "needs the money for something nobody may know about",
+      "wants out before anyone learns the name",
+      "wants to prove the old way still holds",
+      "is looking for someone gone for years",
+      "keeps a promise made to a dead person",
+      "is paying for a mistake nobody else remembers",
+      "has one more chance and knows it is the last",
+      "would rather be wrong than alone"
+    ],
+    "bonds": [
+      "knew {other} before either of them had a name to lose",
+      "still owes {other} a favour and has been reminded",
+      "was once saved by {other} and cannot say how",
+      "distrusts {other} since a job that went wrong",
+      "gave {other} the thing that is now wanted back",
+      "has {other}'s secret and has kept it badly",
+      "waited for {other} once and is still waiting",
+      "is the only person {other} answers to"
+    ]
+  }
+}

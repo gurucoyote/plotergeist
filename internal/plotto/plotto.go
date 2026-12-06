@@ -10,6 +10,19 @@ import (
 
 // DB is the parsed Plotto corpus: every conflict with its permutations and the
 // links that chain conflicts into a plot.
+// Capabilities says what a corpus format promises. A plot is always the same shape;
+// what differs between engines is which layers exist at all. Everything that prints
+// or judges a plot reads this instead of asking whether a field happens to be empty.
+type Capabilities struct {
+	Cost         bool // cards name a price
+	Threads      bool // sets/pays, bridges and earned endings
+	Cast         bool // figures can be drawn
+	Heat         bool // a loudness from 1 to 5
+	Stages       bool // groups are stages, in order
+	EndingFinal  bool // an earned ending finishes the plot instead of marking a stop
+	Placeholders bool // {{TOKEN}} values that a background fills
+}
+
 type DB struct {
 	Meta             Meta              `json:"meta"`
 	Language         string            `json:"-"`
@@ -32,6 +45,11 @@ type DB struct {
 	// EndRequires maps an ending number to the threads it needs closed. An ending
 	// without requirements keeps the old rule: it is filed under finale cards.
 	EndRequires map[int][]string `json:"-"`
+
+	// Format is the loader that read the file, and Caps is what that format
+	// promises. A reader must not treat an absent layer as a fault of the corpus.
+	Format string       `json:"-"`
+	Caps   Capabilities `json:"-"`
 
 	byID        map[string]*Conflict
 	byGroup     map[string][]*Conflict

@@ -53,6 +53,9 @@ type Report struct {
 	// not wrong - a thread no ending requires is colour, not a defect.
 	Faults []string
 	Notes  []string
+	// Layers says which layers this corpus carries at all, so a reader does not
+	// read an absent layer as a defect.
+	Layers string
 }
 
 var placeholderRe = regexp.MustCompile(`\{\{([A-Z_]+)\}\}`)
@@ -62,13 +65,13 @@ var placeholderRe = regexp.MustCompile(`\{\{([A-Z_]+)\}\}`)
 func NewReport(db *DB) Report {
 	r := Report{
 		Name:         db.Meta.Source,
-		Format:       "plotto-json",
+		Format:       db.Format,
 		Genre:        db.Genre,
 		Language:     db.Language,
 		Cards:        len(db.Conflicts),
 		Placeholders: map[string]int{},
 	}
-	if db.IsPack() {
+	if r.Format == "" && db.IsPack() {
 		r.Format = "plotgen-cards/1"
 	}
 	// Meta.Source is the file's own note; a pack that carries none gets the format
@@ -185,11 +188,14 @@ func NewReport(db *DB) Report {
 	}
 
 	for _, s := range r.Stages {
-		if s.DeadEnd > 0 {
+		if db.Caps.Stages && s.DeadEnd > 0 {
 			r.Faults = append(r.Faults, fmt.Sprintf("stage %q has %d card(s) with no way on", s.Name, s.DeadEnd))
 		}
 	}
 	for _, t := range r.Threads {
+		if !db.Caps.Threads {
+			break
+		}
 		if t.Openers == 0 {
 			r.Faults = append(r.Faults, fmt.Sprintf("thread %q is never opened", t.Name))
 		}
@@ -201,14 +207,17 @@ func NewReport(db *DB) Report {
 		}
 	}
 	for _, e := range r.Endings {
-		if e.Cards > 0 && e.PayableBy == 0 {
+		if db.Caps.Threads && e.Cards > 0 && e.PayableBy == 0 {
 			r.Faults = append(r.Faults, fmt.Sprintf(
 				"ending %d cannot be earned: no card filed under it pays what it requires", e.Number))
 		}
 	}
-	if r.NoCost > 0 {
+	// Only what the format promises can be a fault. A corpus without a price layer
+	// is a different engine, not a broken one.
+	if db.Caps.Cost && r.NoCost > 0 {
 		r.Faults = append(r.Faults, fmt.Sprintf("%d card(s) name no cost", r.NoCost))
 	}
+	r.Layers = layersOf(db.Caps)
 	return r
 }
 
@@ -242,6 +251,9 @@ func (r Report) Lines() []string {
 		sort.Strings(tokens)
 		out = append(out, "placeholders: "+strings.Join(tokens, ", "))
 	}
+	if r.Layers != "" {
+		out = append(out, "layers: "+r.Layers)
+	}
 	for _, n := range r.Notes {
 		out = append(out, "note: "+n)
 	}
@@ -251,4 +263,19 @@ func (r Report) Lines() []string {
 		out = append(out, "verdict: "+strings.Join(r.Faults, "; "))
 	}
 	return out
+}
+
+// layersOf names what a corpus promises, so the report reads the same for both
+// engines: a layer that is not there is named once, and its absence is not a fault.
+func layersOf(c Capabilities) string {
+	ja := func(v bool, name string) string {
+		if v {
+			return name
+		}
+		return "no " + name
+	}
+	return strings.Join([]string{
+		ja(c.Cost, "price"), ja(c.Threads, "threads"), ja(c.Cast, "figures"),
+		ja(c.Heat, "heat"), ja(c.Placeholders, "placeholders"),
+	}, ", ")
 }

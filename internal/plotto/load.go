@@ -32,11 +32,24 @@ type loader struct {
 	format  string
 	matches func(raw []byte) bool
 	decode  func(raw []byte) (payload, error)
+	// caps is the promise of the format, not of one file: the Plotto export has no
+	// cost layer in any of its 1462 conflicts, and no deck is missing one.
+	caps Capabilities
 }
 
 var loaders = []loader{
-	{format: "plotto-json", matches: isPlottoExport, decode: decodePlotto},
-	{format: "plotgen-cards/1", matches: isCards, decode: decodeCards},
+	{
+		format: "plotto-json", matches: isPlottoExport, decode: decodePlotto,
+		// Plotto's output is a long web of moments: no price, no threads, no
+		// heat, no figures. A c-clause names the outcome of the last conflict, not
+		// the end of the plot, so a Plotto plot may always be continued.
+		caps: Capabilities{Stages: true, EndingFinal: false},
+	},
+	{
+		format: "plotgen-cards/1", matches: isCards, decode: decodeCards,
+		caps: Capabilities{Cost: true, Threads: true, Cast: true, Heat: true,
+			Stages: true, EndingFinal: true, Placeholders: true},
+	},
 }
 
 // Load reads a corpus file and applies the first loader that recognises it.
@@ -67,7 +80,15 @@ func load(raw []byte, path string) (*DB, error) {
 		if lang == "" && l.format == "plotto-json" {
 			lang = "en"
 		}
+		caps := l.caps
+		if caps.Cast && p.Cast == nil {
+			// A deck without figures is legal; the format can draw them, this file
+			// does not carry them.
+			caps.Cast = false
+		}
 		db := &DB{
+			Format:           l.format,
+			Caps:             caps,
 			Meta:             p.Meta,
 			Language:         lang,
 			Genre:            p.Genre,

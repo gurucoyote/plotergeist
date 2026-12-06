@@ -363,6 +363,7 @@ func runPlot(args []string) error {
 	clues := fs.Int("clues", 0, "draw N clue cards (decks with a clue layer only)")
 	cast := fs.Bool("cast", false, "print the figures the deck's cast draws")
 	nameFile := fs.String("names", "", "name file that gives the figures their names")
+	castFile := fs.String("cast-file", "", "cast file for a corpus that carries none (default: <corpus>-cast.json)")
 	pathOnly := fs.Bool("path-only", false, "print only the path line, for bookcraft's plan session --path")
 	out := fs.String("out", "", "write the plot to FILE (plotgen-plot/1) and print from that file")
 	from := fs.String("from", "", "continue the plot in FILE instead of drawing a new one")
@@ -482,6 +483,27 @@ func runPlot(args []string) error {
 	if *keepCast && *redrawCast {
 		return fmt.Errorf("-keep-cast and -redraw-cast say the opposite; choose one")
 	}
+	// A corpus that is not a deck can still be given figures: an English cast next to
+	// the English corpus, attached in memory, with the corpus file untouched.
+	if *cast && db.Cast == nil {
+		pfad := *castFile
+		if pfad == "" {
+			sidecar := strings.TrimSuffix(*data, filepath.Ext(*data)) + "-cast.json"
+			if _, statErr := os.Stat(sidecar); statErr == nil {
+				pfad = sidecar
+			}
+		}
+		if pfad != "" {
+			figures, symbols, lang, err := plotto.LoadCast(pfad)
+			if err != nil {
+				return fmt.Errorf("cast %s: %w", pfad, err)
+			}
+			if lang != "" && lang != db.Language {
+				fmt.Printf("cast %s is %s, the corpus is %s\n", filepath.Base(pfad), lang, db.Language)
+			}
+			db.AttachCast(figures, symbols)
+		}
+	}
 	if *cast {
 		switch {
 		case storedCast != nil && len(storedCast.Figures) > 0 && !*redrawCast:
@@ -490,7 +512,7 @@ func runPlot(args []string) error {
 			figures = storedCast.Figures
 			drawn = storedCast.Names
 		case db.Cast == nil:
-			return fmt.Errorf("this deck carries no cast, so -cast would draw nothing")
+			return fmt.Errorf("this corpus carries no figures, so -cast would draw nothing")
 		default:
 			figures = plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3)))
 			if *nameFile != "" {
@@ -557,6 +579,23 @@ func runPlot(args []string) error {
 	} else {
 		fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
 	}
+	// A corpus without a price or a thread layer is a different engine, not a broken
+	// plot: say it once, so an empty line is not read as an error.
+	if !db.Caps.Cost || !db.Caps.Threads {
+		var fehlt []string
+		if !db.Caps.Cost {
+			fehlt = append(fehlt, "no price")
+		}
+		if !db.Caps.Threads {
+			fehlt = append(fehlt, "no threads")
+		}
+		if !db.Caps.Heat {
+			fehlt = append(fehlt, "no heat")
+		}
+		fmt.Printf("this corpus has %s: the text of each step is the whole scene\n",
+			strings.Join(fehlt, ", "))
+	}
+
 	if res != nil {
 		// Printed once, so a reader sees why the same prop or place comes back in a
 		// later card: the whole plot plays in one scene.
@@ -670,7 +709,14 @@ func runPlot(args []string) error {
 			// heading, so no clause needs a subject and no verb needs to agree
 			// with a gender. That is what holds German declension together.
 			for _, s := range f.Scales {
-				fmt.Printf("    Ist %s.\n", s.Value)
+				// English prints the scale as a fragment ("very open."); German
+				// prints a verb ("Ist sehr offen."), because a bare adjective there
+				// reads like a missing sentence.
+				if db.Language == "de" {
+					fmt.Printf("    Ist %s.\n", s.Value)
+				} else {
+					fmt.Printf("    %s.\n", s.Value)
+				}
 			}
 			for _, t := range f.Traits {
 				fmt.Printf("    %s.\n", capitalize(t.Value))

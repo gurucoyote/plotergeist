@@ -414,3 +414,37 @@ Three rules the file keeps:
 `examples/heist-plot.json` is a working example: three steps, a figure edited by hand,
 open enough to be continued. `TestTheExamplePlotStillLoads` loads it on every test run,
 so it cannot rot.
+
+## Two engines, one output
+
+A plot is the same shape whatever corpus drew it: steps with a situation, a wording, the
+characters, under a group heading, ending in a climax. The difference between the two
+engines is which layers exist at all, and the tool says so instead of printing nothing:
+
+| layer | the German decks | the Plotto export |
+| --- | --- | --- |
+| price per card | yes | no |
+| threads (`sets`/`pays`, bridges) | yes | no |
+| heat 1 to 5 | yes | no |
+| figures | yes | not in the corpus, supplied by `-cast-file` |
+| placeholders | yes, filled from a background | no |
+| ending finishes the plot | yes | no: a c-clause ends the last conflict, the web goes on |
+| length | 6 to 11 steps | 6 to 168, 74 on average |
+
+Each format declares that table in `load.go` (`Capabilities`). The printer names a
+missing layer once - "this corpus has no price, no threads, no heat: the text of each
+step is the whole scene" - `report` prints a `layers:` line and judges only what the
+format promises, and resuming is refused only where the ending is final.
+
+Plotto is therefore another engine, not a legacy corpus. It is English, it is long, and
+its scenes are moments rather than priced cards. What it lacks in state it has in
+breadth: 1462 conflicts, 61 of 62 situations in use, and the `A-2` transformations that
+no deck has.
+
+Figures for a corpus that carries none:
+
+    ./plotergeist plot -data data/plotto.json -steps 6 -cast -names packs/names/english.json
+
+`data/plotto-cast.json` is our own English cast, attached in memory - the third-party
+corpus file is never edited. A symbol with a suffix keeps its figure: `A-2` prints as
+`Ida-2`, because Plotto's suffix means the same person transformed, not a new one.
