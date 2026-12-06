@@ -187,6 +187,17 @@ it honest:
 - Text comes from the corpus. Never invent or smooth a conflict to make a plot
   read better - the whole point is that the plot is drawn, not written.
 
+## The bridge to bookcraft
+
+`plotergeist chart` writes a deck as bookcraft's flowchart.json (5.16): cards are
+nodes, links are edges with the target's cost as the consequence, entries are the
+first stage plus every card nothing points at, exits are cards without a way
+forward or filed under an ending. `plot -path-only` prints the chain as the path
+`plan session --path` reads. Bookcraft's own `check flowchart` is the judge: the
+four decks must stay at zero findings, and the Plotto export is expected to name
+its own three isolated conflicts (843, 1020, 1125) and its one broken link. Do not
+convert this tool to bookcraft's flags and exit codes without a decision; it stays
+standalone and speaks one format.
 ## Check rule
 
 A finding about the corpus is a statement only with a test behind it: the count,

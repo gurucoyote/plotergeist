@@ -2,6 +2,7 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"math/rand/v2"
@@ -35,6 +36,8 @@ func main() {
 		err = runShow(os.Args[2:])
 	case "plot":
 		err = runPlot(os.Args[2:])
+	case "chart":
+		err = runChart(os.Args[2:])
 	case "name":
 		err = runName(os.Args[2:])
 	case "-h", "--help", "help":
@@ -56,6 +59,7 @@ func usage() {
   plotergeist validate           check a corpus for shape errors
   plotergeist show <id>          one conflict with all permutations
   plotergeist plot [flags]       draw a plot
+  plotergeist chart [flags]      write the deck as bookcraft flowchart.json (5.16)
   plotergeist name [flags]       draw person names from a style
 
 name flags:
@@ -231,6 +235,48 @@ func linkTargets(links []plotto.Link) string {
 	return strings.Join(parts, " ")
 }
 
+// runChart writes the deck in bookcraft's flowchart format, so its own
+// `check flowchart` judges the export and `plan session --path` can cut scenes
+// from it. The format has no slot for genre, threads or heat; those stay in the
+// pack and in the plot file.
+func runChart(args []string) error {
+	fs := flag.NewFlagSet("chart", flag.ExitOnError)
+	data := dataFlag(fs)
+	out := fs.String("out", "", "file to write; stdout without it")
+	fs.Parse(args)
+
+	db, err := load(*data)
+	if err != nil {
+		return err
+	}
+	chart, err := plotto.BuildChart(db)
+	if err != nil {
+		return err
+	}
+	raw, err := json.MarshalIndent(chart, "", "  ")
+	if err != nil {
+		return err
+	}
+	raw = append(raw, '\n')
+	if *out == "" {
+		_, err := os.Stdout.Write(raw)
+		return err
+	}
+	if err := os.WriteFile(*out, raw, 0o644); err != nil {
+		return err
+	}
+	fmt.Fprintf(os.Stderr, "chart: %d nodes, %d edges, %d entries, %d exits -> %s\n",
+		len(chart.Nodes), len(chart.Edges), len(chart.EntryNodes), len(chart.ExitNodes), *out)
+	if chart.Dropped > 0 {
+		fmt.Fprintf(os.Stderr, "chart: %d link(s) dropped, the corpus has no such target\n", chart.Dropped)
+	}
+	if loose := plotto.ChartUnreachable(chart); len(loose) > 0 {
+		fmt.Fprintf(os.Stderr, "chart: %d card(s) unreachable from any entry: %s\n",
+			len(loose), strings.Join(loose, ", "))
+	}
+	return nil
+}
+
 func runName(args []string) error {
 	fs := flag.NewFlagSet("name", flag.ExitOnError)
 	path := fs.String("names", "packs/names/kurz.json", "name file")
@@ -276,6 +322,7 @@ func runPlot(args []string) error {
 	clues := fs.Int("clues", 0, "draw N clue cards (decks with a clue layer only)")
 	cast := fs.Bool("cast", false, "print the figures the deck's cast draws")
 	nameFile := fs.String("names", "", "name file that gives the figures their names")
+	pathOnly := fs.Bool("path-only", false, "print only the path line, for bookcraft's plan session --path")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -351,6 +398,13 @@ func runPlot(args []string) error {
 		resolve(s.Text)
 	}
 
+	// The path line is what bookcraft's `plan session --path` reads: card ids in
+	// order, semicolons between them. It comes from the same chain that is
+	// printed below, so plot and path cannot disagree.
+	if *pathOnly {
+		fmt.Println(plotto.PathOf(chain))
+		return nil
+	}
 	fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
 	if res != nil {
 		// Printed once, so a reader sees why the same prop or place comes back in a

@@ -248,6 +248,33 @@ and what gets in the way. The rules for writing a background, including why it n
 declines a word and why all its token lists are equally long, are in
 docs/pack-format.md.
 
+## Handing a plot to bookcraft
+
+A deck is a staged graph already, so it can be written in the flowchart format of
+bookcraft (`spec/werkzeugkasten.txt` 5.16, `schemas/flowchart.json`). This is the
+one bridge between the two projects: bookcraft reads the graph and the path,
+plotergeist stays the tool that draws them.
+
+    ./plotergeist chart -data packs/heist.json -out /tmp/heist-chart.json
+    ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -seed 8 -path-only
+
+The first writes 54 nodes and 126 edges; the cards are the nodes, the pack's links
+are the edges (unconditional, with the target's cost as the consequence), the first
+stage and every card nothing points at are the entries, every card without a way
+forward or filed under an ending is an exit. Node kinds are derived: a card that
+pays a thread is a reveal, one with two carry-ons a hub, one that leaves its stage
+several ways a decision, the rest a scene.
+
+The second prints the chain as `job5;crew5;plan5;...`, which is the line
+bookcraft's `plan session --path` takes. Both come from the same chain, so the
+printed plot and the path cannot disagree.
+
+The four decks export clean: `bookcraft check flowchart` reports 0 findings on all
+of them (measured 2026-12-06). The Plotto export does not, and that is its own
+text: one link points at conflict 3633, which the corpus does not have, and three
+conflicts (843, 1020, 1125) are only linked among themselves. `chart` drops the
+broken link, keeps the three cards and says both on stderr.
+
 ## Data
 
 `data/plotto.json` - 1462 conflicts, 1852 permutations, 62 b-clauses, 54 character
