@@ -340,6 +340,8 @@ func runPlot(args []string) error {
 	nameFile := fs.String("names", "", "name file that gives the figures their names")
 	pathOnly := fs.Bool("path-only", false, "print only the path line, for bookcraft's plan session --path")
 	out := fs.String("out", "", "write the plot to FILE (plotgen-plot/1) and print from that file")
+	from := fs.String("from", "", "continue the plot in FILE instead of drawing a new one")
+	add := fs.Int("add", 3, "steps to add when -from is given")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -381,9 +383,34 @@ func runPlot(args []string) error {
 		resolve = func(s string) string { return s }
 	}
 	gen := plotto.NewGenerator(db, rnd, *steps)
-	chain, err := gen.Chain(*group)
-	if err != nil {
-		return fmt.Errorf("%w (known: %s)", err, strings.Join(db.Groups(), ", "))
+	var chain plotto.Chain
+	var resumedFrom string
+	if *from != "" {
+		if *add <= 0 {
+			return fmt.Errorf("-from needs -add with a positive number, it is %d", *add)
+		}
+		pf, err := plotto.LoadPlotFile(*from)
+		if err != nil {
+			return err
+		}
+		if err := pf.CheckDeck(*data); err != nil {
+			return err
+		}
+		// The plot names the group it started in; -group would contradict it.
+		if *group != "Love and Courtship" && *group != pf.Group {
+			return fmt.Errorf("this plot started in %q, not in %q", pf.Group, *group)
+		}
+		chain, err = gen.Resume(pf.Chain, *add)
+		if err != nil {
+			return fmt.Errorf("%s: %w", *from, err)
+		}
+		*group = pf.Group
+		resumedFrom = *from
+	} else {
+		chain, err = gen.Chain(*group)
+		if err != nil {
+			return fmt.Errorf("%w (known: %s)", err, strings.Join(db.Groups(), ", "))
+		}
 	}
 
 	// The cast is drawn before anything is printed, so the cards can carry the
@@ -444,7 +471,11 @@ func runPlot(args []string) error {
 		fmt.Println(plotto.PathOf(chain))
 		return nil
 	}
-	fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
+	if resumedFrom != "" {
+		fmt.Printf("plot continued from %s in %q, %d step(s), seed %d\n", resumedFrom, *group, len(chain.Steps), *seed)
+	} else {
+		fmt.Printf("plot in %q, %d step(s), seed %d\n", *group, len(chain.Steps), *seed)
+	}
 	if res != nil {
 		// Printed once, so a reader sees why the same prop or place comes back in a
 		// later card: the whole plot plays in one scene.

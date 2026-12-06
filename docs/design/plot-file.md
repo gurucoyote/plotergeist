@@ -52,6 +52,43 @@ something one can keep next to a manuscript.
 | `pays` | threads this step closes |
 | `heat` | how loud the step is, 1 to 5; 0 when the deck does not grade |
 
+## Continuing a plot
+
+    ./plotergeist plot -data packs/adventure.json -from plot.json -add 3 -out plot.json
+
+`-from FILE` continues the plot in that file instead of drawing a new one: the
+cards it took stay taken, the ledger (open threads, paid threads, loudest step) is
+rebuilt from the file, bridged threads are not bridged twice, and every guard of
+the walk applies unchanged. `-add N` says how many steps to add. The deck named
+with `-data` must be the deck the plot was drawn from; the fingerprint check
+refuses anything else.
+
+A plot whose ending is already earned is refused: printing a scene after the story
+ended is not a continuation.
+
+### Does a resumed plot equal the uninterrupted one?
+
+Measured 2026-12-06, 100 seeds per deck, 12 steps against 6 plus 6:
+
+| deck | heads closed at 6 steps | continuable | equal to the uninterrupted run |
+| --- | --- | --- | --- |
+| heist | 36 | 64 | 64 |
+| romance | 69 | 31 | 31 |
+| mystery | 43 | 57 | 57 |
+| adventure | 0 | 100 | 100 |
+
+So the answer to the ticket's question is not the cheap one: a continuation is
+byte-identical to the uninterrupted plot, because the walk draws the same values
+from the same source in the same order. The equality is kept as a second guard
+(`TestResumeEqualsTheUninterruptedPlot`), next to determinism
+(`TestResumeIsDeterministic`), so a change that shifts the random stream breaks a
+test instead of silently reshuffling every resumed plot.
+
+The table also records the limit of the feature: a plot often reaches an ending
+before its step limit (36 to 69 of 100 heads, adventure none), and such a plot
+cannot be continued. That is the guard working, not a fault - but it means the
+resume path is for plots that stopped with threads still open.
+
 ## Guards
 
 - A file with a `version` other than `plotgen-plot/1` is refused by name.

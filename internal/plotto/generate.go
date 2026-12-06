@@ -9,6 +9,10 @@ import (
 // ErrUnknownGroup is returned when a group name is not in the corpus.
 var ErrUnknownGroup = errors.New("unknown group")
 
+// ErrPlotClosed is returned when a plot is to be continued although it already
+// reached an ending. Extending it would print a scene after the story ended.
+var ErrPlotClosed = errors.New("the plot already has an ending")
+
 // Step is one conflict of a generated plot, taken with one of its permutations.
 type Step struct {
 	ConflictID  string   `json:"conflict_id"`
@@ -102,12 +106,18 @@ func (t *trail) holds(thread string) bool {
 // remembers the loudest step. A thread that is closed and opened again later is a
 // new thread with the same name, which is how a plot gets a second betrayal.
 func (t *trail) touch(c *Conflict) {
-	for _, s := range c.Sets {
+	t.apply(c.Sets, c.Pays, c.Heat)
+}
+
+// apply is touch for the three things a step carries, so a step read from a plot
+// file moves the ledger the same way a step read from the deck does.
+func (t *trail) apply(sets, pays []string, heat int) {
+	for _, s := range sets {
 		if !t.holds(s) {
 			t.open = append(t.open, s)
 		}
 	}
-	for _, p := range c.Pays {
+	for _, p := range pays {
 		for i, o := range t.open {
 			if o == p {
 				t.open = append(t.open[:i], t.open[i+1:]...)
@@ -116,8 +126,8 @@ func (t *trail) touch(c *Conflict) {
 			}
 		}
 	}
-	if c.Heat > t.heat {
-		t.heat = c.Heat
+	if heat > t.heat {
+		t.heat = heat
 	}
 }
 
@@ -135,12 +145,96 @@ func (g *Generator) Chain(group string) (Chain, error) {
 	}
 	current := pool[g.rnd.IntN(len(pool))]
 	perm := pickPermutation(g.rnd, current, nil)
-	via := "start"
+	return g.extend(Chain{}, current, perm, "start", map[string]bool{}, trail{}, ""), nil
+}
 
-	seen := map[string]bool{current.ID: true}
-	var chain Chain
-	var t trail
-	pendingTransform := ""
+// Resume continues a plot that already exists. The cards it already took are
+// taken, the ledger (open, paid, loudest step) is the one the chain reports, and
+// every guard of follow applies unchanged: no card twice, no bounce back a stage,
+// and an ending only when its threads are closed.
+//
+// The same file and the same seed give the same continuation, always. Whether the
+// continuation equals the uninterrupted plot is a different question and answered
+// in docs/design/plot-file.md with a measured number.
+func (g *Generator) Resume(prev Chain, add int) (Chain, error) {
+	if add <= 0 {
+		return Chain{}, fmt.Errorf("nothing to add: %d step(s)", add)
+	}
+	if len(prev.Steps) == 0 {
+		return Chain{}, fmt.Errorf("the plot carries no steps to continue from")
+	}
+	if prev.Climax.Earned {
+		return Chain{}, fmt.Errorf("%w: %q", ErrPlotClosed, prev.Climax.Text)
+	}
+	last := prev.Steps[len(prev.Steps)-1]
+	current, ok := g.db.Conflict(last.ConflictID)
+	if !ok {
+		return Chain{}, fmt.Errorf("the plot ends on %q, a card this deck does not have", last.ConflictID)
+	}
+	perm, ok := permutationByLetter(current, last.Permutation)
+	if !ok {
+		// A permulation letter the deck no longer carries: start that card again
+		// rather than pretend, and let the printed plot show the wording it uses.
+		perm = pickPermutation(g.rnd, current, nil)
+	}
+	seen := make(map[string]bool, len(prev.Steps))
+	for _, s := range prev.Steps {
+		seen[s.ConflictID] = true
+	}
+	t := g.TrailFor(prev)
+	chain := Chain{Steps: append([]Step(nil), prev.Steps...), Terminal: prev.Terminal}
+	g.maxSteps = len(prev.Steps) + add
+
+	next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps))
+	if !ok {
+		chain.Terminal = true
+		chain.Climax = g.climaxFor(last.ConflictID, &t)
+		chain.Open = append([]string(nil), t.open...)
+		chain.Paid = t.paid
+		return chain, nil
+	}
+	seen[next.ID] = true
+	return g.extend(chain, next, nextPerm, nextVia, seen, t, transform), nil
+}
+
+// TrailFor rebuilds the ledger a chain had when it stopped: the threads its steps
+// opened and closed, the loudest step, and the threads whose bridge already
+// printed. The ledger in the file wins over the replay, because a plot is edited
+// between the halves and what the file says was paid is what the reader intends.
+func (g *Generator) TrailFor(chain Chain) trail {
+	t := trail{bridged: map[string]bool{}}
+	for _, s := range chain.Steps {
+		if s.Bridge != "" {
+			for _, b := range g.db.Bridges {
+				if b.Say == s.Bridge {
+					t.bridged[b.When] = true
+				}
+			}
+		}
+		t.apply(s.Sets, s.Pays, s.Heat)
+	}
+	if len(chain.Open) > 0 || len(chain.Paid) > 0 {
+		t.open = append([]string(nil), chain.Open...)
+		t.paid = append([]string(nil), chain.Paid...)
+	}
+	return t
+}
+
+// permutationByLetter finds the wording a step recorded, so a resumed plot keeps
+// the same wording for the same card.
+func permutationByLetter(c *Conflict, letter string) (Permutation, bool) {
+	for _, p := range c.Permutations {
+		if p.Letter == letter {
+			return p, true
+		}
+	}
+	return Permutation{}, false
+}
+
+// extend is the walk itself: it takes the next card, appends it, and follows the
+// links until the step limit or the corpus ends.
+func (g *Generator) extend(chain Chain, current *Conflict, perm Permutation, via string, seen map[string]bool, t trail, pendingTransform string) Chain {
+	seen[current.ID] = true
 	for {
 		step := g.step(current, perm, via)
 		step.Transform = pendingTransform
@@ -156,7 +250,7 @@ func (g *Generator) Chain(group string) (Chain, error) {
 			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID, &t)
 			chain.Open = append([]string(nil), t.open...)
 			chain.Paid = t.paid
-			return chain, nil
+			return chain
 		}
 		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps))
 		if !ok {
@@ -164,7 +258,7 @@ func (g *Generator) Chain(group string) (Chain, error) {
 			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID, &t)
 			chain.Open = append([]string(nil), t.open...)
 			chain.Paid = t.paid
-			return chain, nil
+			return chain
 		}
 		seen[next.ID] = true
 		current, perm, via = next, nextPerm, nextVia

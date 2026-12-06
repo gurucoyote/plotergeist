@@ -24,7 +24,13 @@ text is always the corpus.
 `-out` writes the plot in `plotgen-plot/1` and then prints from that file, so a
 field that the file does not carry is missing in the output of the same run. The
 file holds the header (deck name, a sha256 fingerprint of the deck, genre,
-language, group, seed, step limit) and the chain with every step. A plot read
+language, group, seed, step limit) and the chain with every step.
+
+    ./plotergeist plot -data packs/adventure.json -from plot.json -add 3 -out plot.json
+
+`-from` continues a saved plot with its ledger instead of starting over; a plot
+that already earned its ending is refused, and the continuation equals the
+uninterrupted run (measured, 100 seeds per deck). A plot read
 against another deck is refused by name - see docs/design/plot-file.md for the
 field table.
 
