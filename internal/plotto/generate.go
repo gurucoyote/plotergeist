@@ -539,7 +539,7 @@ func (g *Generator) pinMissReason(from *Conflict, pin string, step int, seen map
 // but stable ranks, which is all the jump limits need.
 //
 // The rank is the index of the group's first card, not a stage number, and the
-// jump guard compares these ranks - see plotergeist-<ticket>: the two units differ,
+// jump guard compares these ranks - see plotergeist-8ub: the two units differ,
 // so "at most two stages ahead" really means "at most two cards ahead". Fixing it
 // changes every plot and breaks the earned-ending measurement until the four decks
 // are retuned, so it is its own ticket.
