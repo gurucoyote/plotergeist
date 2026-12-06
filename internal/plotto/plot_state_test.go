@@ -51,62 +51,84 @@ func TestTheWalkTakesJumpsAndVariesInLength(t *testing.T) {
 }
 
 // An ending says which thread has to be closed. Drawing one anyway was the bug the
-// old generator had; a plot without a reachable ending must say so instead.
+// old generator had; a plot without a reachable ending must say so instead. The
+// bound is the same for every deck, so a deck whose endings stop fitting its
+// threads breaks here and not at the table.
 func TestAnEndingIsOnlyGivenWhenItsThreadIsClosed(t *testing.T) {
-	db := loadPackFile(t, "../../packs/heist.json")
-	none, total := 0, 0
-	for _, ch := range heistChains(t, 200) {
-		total++
-		if ch.Climax.Clause == 0 {
-			none++
-			if ch.Climax.Text != "" {
-				t.Fatalf("a plot without an ending carries text %q", ch.Climax.Text)
+	for _, name := range []string{"heist", "romance", "mystery", "adventure"} {
+		t.Run(name, func(t *testing.T) {
+			db := loadPackFile(t, "../../packs/"+name+".json")
+			none, total := 0, 0
+			for seed := uint64(0); seed < 300; seed++ {
+				ch, err := NewGenerator(db, rand.New(rand.NewPCG(seed, seed)), 0).Chain(startGroup(db))
+				if err != nil {
+					t.Fatalf("%s: %v", name, err)
+				}
+				total++
+				if ch.Climax.Clause == 0 {
+					none++
+					if ch.Climax.Text != "" {
+						t.Fatalf("a plot without an ending carries text %q", ch.Climax.Text)
+					}
+					continue
+				}
+				for _, thread := range db.EndRequires[ch.Climax.Clause] {
+					if !containsString(ch.Paid, thread) {
+						t.Fatalf("ending %d was given while %q is unpaid", ch.Climax.Clause, thread)
+					}
+				}
 			}
-			continue
-		}
-		for _, thread := range db.EndRequires[ch.Climax.Clause] {
-			if !containsString(ch.Paid, thread) {
-				t.Fatalf("ending %d was given while %q is unpaid", ch.Climax.Clause, thread)
+			if pct := 100 * none / total; pct > 10 {
+				t.Errorf("%d%% of plots reached no ending, the deck leaves too many threads open", pct)
 			}
-		}
+			t.Logf("%d of %d plots reached no ending", none, total)
+		})
 	}
-	if pct := 100 * none / total; pct > 10 {
-		t.Errorf("%d%% of plots reached no ending, the deck leaves too many threads open", pct)
-	}
-	t.Logf("%d of %d plots reached no ending", none, total)
+}
+
+// startGroup is the first stage of a deck: the group of its first card. Sorted
+// group names are not the stage order, so a test must not take Groups()[0].
+func startGroup(db *DB) string {
+	return db.Conflicts[0].Group
 }
 
 // A bridge is the line that makes a step answer an earlier one. Printed twice it
 // reads like a stutter, printed without its thread it would be a lie.
 func TestABridgePrintsOnceAndOnlyWhileItsThreadIsOpen(t *testing.T) {
-	for _, ch := range heistChains(t, 100) {
-		opened := map[string]bool{}
-		printed := map[string]bool{}
-		for _, s := range ch.Steps {
-			if s.Bridge != "" {
-				if printed[s.Bridge] {
-					t.Fatalf("%q was printed twice in one plot", s.Bridge)
-				}
-				printed[s.Bridge] = true
-			}
-			for _, set := range s.Sets {
-				opened[set] = true
-			}
-		}
-		// Every printed bridge has to belong to a thread the plot opened.
-		db := loadPackFile(t, "../../packs/heist.json")
-		for text := range printed {
-			found := false
+	for _, name := range []string{"heist", "romance", "mystery", "adventure"} {
+		t.Run(name, func(t *testing.T) {
+			db := loadPackFile(t, "../../packs/"+name+".json")
+			byText := map[string]string{}
 			for _, b := range db.Bridges {
-				if b.Say == text && opened[b.When] {
-					found = true
-					break
+				byText[b.Say] = b.When
+			}
+			for seed := uint64(0); seed < 100; seed++ {
+				ch, err := NewGenerator(db, rand.New(rand.NewPCG(seed, seed)), 0).Chain(startGroup(db))
+				if err != nil {
+					t.Fatalf("%s: %v", name, err)
+				}
+				opened := map[string]bool{}
+				printed := map[string]bool{}
+				for _, s := range ch.Steps {
+					if s.Bridge != "" {
+						if printed[s.Bridge] {
+							t.Fatalf("seed %d: %q was printed twice in one plot", seed, s.Bridge)
+						}
+						printed[s.Bridge] = true
+						thread, known := byText[s.Bridge]
+						if !known {
+							t.Fatalf("seed %d: bridge %q belongs to no thread", seed, s.Bridge)
+						}
+						if !opened[thread] {
+							t.Fatalf("seed %d: bridge %q printed before %q was opened", seed, s.Bridge, thread)
+						}
+					}
+					for _, set := range s.Sets {
+						opened[set] = true
+					}
 				}
 			}
-			if !found {
-				t.Fatalf("bridge %q printed without its thread being opened", text)
-			}
-		}
+		})
 	}
 }
 
@@ -155,5 +177,33 @@ func checkStateLayer(t *testing.T, name string) {
 	}
 	if len(db.EndRequires) != len(db.CClauseNumbers()) {
 		t.Errorf("%d of %d endings carry a requirement", len(db.EndRequires), len(db.CClauseNumbers()))
+	}
+}
+
+// The guard has to bite, not just pass: a deck whose finale cannot close the
+// thread its ending needs must report no ending at all.
+func TestAnEndingIsWithheldWhenItsThreadStaysOpen(t *testing.T) {
+	db := &DB{
+		Conflicts: []Conflict{
+			{ID: "a", Group: "start", Sets: []string{"offen"},
+				Permutations: []Permutation{{Text: "a", LeadUps: []Link{{TargetConflict: "f"}}}}},
+			{ID: "f", Group: "ende", Permutations: []Permutation{{Text: "f"}}},
+		},
+		Masterplot: Masterplot{
+			CClauses:     []Clause{{Number: 1, Text: "es endet"}},
+			CClauseIndex: map[string][]string{"1": {"f"}},
+		},
+		EndRequires: map[int][]string{1: {"offen"}},
+	}
+	db.build()
+	ch, err := NewGenerator(db, rand.New(rand.NewPCG(1, 1)), 0).Chain("start")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ch.Climax.Clause != 0 || ch.Climax.Text != "" {
+		t.Fatalf("ending %d %q was given while \"offen\" is unpaid", ch.Climax.Clause, ch.Climax.Text)
+	}
+	if !containsString(ch.Open, "offen") {
+		t.Fatalf("the open thread is not reported: %v", ch.Open)
 	}
 }
