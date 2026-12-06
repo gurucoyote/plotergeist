@@ -66,7 +66,7 @@ name flags:
 
 plot flags:
   -group NAME    starting group (default "Love and Courtship")
-  -steps N       conflicts per plot (default 4)
+  -steps N       conflicts per plot, 0 runs until the corpus ends (default 0)
   -seed N        fixed seed for a repeatable plot (default: current time)
   -clean         drop the annotations like "(130 ch A to A-2)" from the text
   -neutral       rewrite he/she and roles into they/them
@@ -266,7 +266,7 @@ func runPlot(args []string) error {
 	fs := flag.NewFlagSet("plot", flag.ExitOnError)
 	data := dataFlag(fs)
 	group := fs.String("group", "Love and Courtship", "starting group")
-	steps := fs.Int("steps", 4, "items per plot")
+	steps := fs.Int("steps", 0, "items per plot, 0 means until the corpus ends")
 	seed := fs.Uint64("seed", uint64(time.Now().UnixNano()), "random seed")
 	clean := fs.Bool("clean", false, "drop Plotto's parenthetical annotations")
 	neutral := fs.Bool("neutral", false, "rewrite gendered wording into they/them")
@@ -373,6 +373,11 @@ func runPlot(args []string) error {
 		if s.Subgroup != "" {
 			label += ": " + s.Subgroup
 		}
+		// The bridge belongs above the card it answers: it is what the previous step
+		// left behind, and it prints only while that thread is still open.
+		if s.Bridge != "" {
+			fmt.Printf("\n    inzwischen: %s\n", say(s.Bridge))
+		}
 		fmt.Printf("\n[%d] %s %s - %s\n", i+1, s.ConflictID, s.Via, label)
 		// The situation is the line above the wording. When it only paraphrases the
 		// wording, printing both reads like a stutter, so it is skipped then.
@@ -403,6 +408,9 @@ func runPlot(args []string) error {
 		if roster.Empty() {
 			fmt.Printf("    characters: %s\n", strings.Join(characters, ", "))
 		}
+		if s.Cost != "" {
+			fmt.Printf("    preis: %s\n", say(s.Cost))
+		}
 		if *applyTransform && s.Transform != "" {
 			fmt.Printf("    transform: %s\n", s.Transform)
 		}
@@ -411,8 +419,20 @@ func runPlot(args []string) error {
 	if *neutral {
 		climax = plotto.Neutralize(climax)
 	}
-	if db.IsPack() {
-		fmt.Printf("\n%s %d: %s\n", ending, chain.Climax.Clause, climax)
+	if chain.Climax.Clause == 0 {
+		// No ending was reachable: the plot stopped with threads still open, and
+		// drawing one anyway is what used to happen.
+		fmt.Printf("\n%s: none earned", ending)
+		if len(chain.Open) > 0 {
+			fmt.Printf(" - still open: %s", strings.Join(chain.Open, ", "))
+		}
+		fmt.Println()
+	} else if db.IsPack() {
+		mark := ""
+		if len(db.EndRequires) > 0 {
+			mark = " (earned)"
+		}
+		fmt.Printf("\n%s %d%s: %s\n", ending, chain.Climax.Clause, mark, climax)
 	} else {
 		source := "c-clause"
 		if !chain.Climax.Planned {

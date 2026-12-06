@@ -297,7 +297,13 @@
         {
           "to": "verr1"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "der Mittelsmann hat jetzt eine Nummer, die zu einem Namen führt",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "job2",
@@ -332,7 +338,13 @@
         {
           "to": "verr2"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "die Summe weckt eine Erwartung, die niemand erfüllen kann",
+      "sets": [
+        "geld"
+      ],
+      "pays": []
     },
     {
       "id": "job3",
@@ -363,7 +375,13 @@
         {
           "to": "komp1"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Ort kennt A schon, und der Ort redet",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "job4",
@@ -398,7 +416,13 @@
         {
           "to": "verr3"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "jemand führt Buch über den ersten Versuch",
+      "sets": [
+        "beweis"
+      ],
+      "pays": []
     },
     {
       "id": "job5",
@@ -433,7 +457,13 @@
         {
           "to": "verr2"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der zweite Interessent hat Zeit und Geduld",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "job6",
@@ -470,7 +500,13 @@
         {
           "to": "komp4"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Termin macht jede Verzögerung teuer",
+      "sets": [
+        "geld"
+      ],
+      "pays": []
     },
     {
       "id": "crew1",
@@ -504,7 +540,13 @@
         {
           "to": "verr2"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "die Person, die etwas kann, will dafür etwas, das nicht im Plan steht",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "crew2",
@@ -538,7 +580,13 @@
         {
           "to": "verr3"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "die alte Crew erinnert sich an das, was damals schiefging",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "crew3",
@@ -572,7 +620,13 @@
         {
           "to": "verr4"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Neue will zeigen, dass er besser ist",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "crew4",
@@ -607,7 +661,11 @@
         {
           "to": "verr5"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "zwei Leute halten sich für den Kopf, und beide haben recht",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "crew5",
@@ -640,7 +698,13 @@
         {
           "to": "plan7"
         }
-      ]
+      ],
+      "heat": 1,
+      "cost": "die Familie fragt, wo das Geld herkommt",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "crew6",
@@ -676,6 +740,12 @@
         {
           "to": "verr1"
         }
+      ],
+      "heat": 2,
+      "cost": "wer den Anteil neu verteilt, hat einen Grund dafür",
+      "sets": [],
+      "pays": [
+        "schuld"
       ]
     },
     {
@@ -714,7 +784,13 @@
         {
           "to": "verr2"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Frage bleibt im Raum stehen, auch als niemand antwortet",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "plan1",
@@ -748,7 +824,11 @@
         {
           "to": "zange4"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Weg, den alle für sicher halten, hat keine zweite Tür",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "plan2",
@@ -782,7 +862,13 @@
         {
           "to": "zange5"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Kauf steht in einem Ladenbuch, und das Buch bleibt",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "plan3",
@@ -816,7 +902,11 @@
         {
           "to": "zange6"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "das Zeitfenster lässt keinen zweiten Versuch zu",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "plan4",
@@ -850,7 +940,13 @@
         {
           "to": "zange7"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Kamera hat schon aufgenommen, was sie gesehen hat",
+      "sets": [
+        "beweis"
+      ],
+      "pays": []
     },
     {
       "id": "plan5",
@@ -885,6 +981,12 @@
         {
           "to": "zange1"
         }
+      ],
+      "heat": 2,
+      "cost": "die Menge merkt sich Gesichter besser als jeder Wachmann",
+      "sets": [],
+      "pays": [
+        "gesehen"
       ]
     },
     {
@@ -919,7 +1021,13 @@
         {
           "to": "zange2"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "wer nichts davon weiß, kann später nicht sagen, dass er nichts wusste",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "plan7",
@@ -953,7 +1061,11 @@
         {
           "to": "zange3"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Ersatz ist eingeplant und trotzdem nicht da",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "plan8",
@@ -987,7 +1099,11 @@
         {
           "to": "zange4"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der Widerspruch fällt erst auf, wenn beide Teile laufen",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "komp1",
@@ -1021,7 +1137,13 @@
         {
           "to": "zange1"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der Nachbar kennt jetzt ein Gesicht",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "komp2",
@@ -1055,7 +1177,13 @@
         {
           "to": "zange2"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der falsche Code hat den Alarm leiser gemacht, nicht aus",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "komp3",
@@ -1089,7 +1217,13 @@
         {
           "to": "zange3"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der Kollege hat ein Alibi, das nicht zu seinem Auto passt",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "komp4",
@@ -1123,7 +1257,13 @@
         {
           "to": "zange4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "was im Koffer liegt, gehört jemandem, der es suchen lässt",
+      "sets": [
+        "beweis"
+      ],
+      "pays": []
     },
     {
       "id": "komp5",
@@ -1157,7 +1297,13 @@
         {
           "to": "zange5"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Werkzeug liegt jetzt dort, wo es nicht liegen darf",
+      "sets": [
+        "beweis"
+      ],
+      "pays": []
     },
     {
       "id": "komp6",
@@ -1192,7 +1338,13 @@
         {
           "to": "zange6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die andere Person war zuerst da und hat es eilig",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "komp7",
@@ -1226,7 +1378,13 @@
         {
           "to": "zange7"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Wort war für jemanden bestimmt, der zuhört",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "komp8",
@@ -1260,7 +1418,13 @@
         {
           "to": "zange1"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Polizei hat einen Wagen zu viel vor der Tür",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "komp9",
@@ -1295,7 +1459,11 @@
         {
           "to": "zange2"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Entscheidung nimmt dem nächsten Schritt jede Rückversicherung",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "komp10",
@@ -1329,7 +1497,13 @@
         {
           "to": "zange3"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Fehler stand die ganze Zeit im Plan, und alle haben ihn gelesen",
+      "sets": [
+        "beweis"
+      ],
+      "pays": []
     },
     {
       "id": "komp11",
@@ -1364,7 +1538,13 @@
         {
           "to": "zange4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Plan liegt jetzt bei jemandem, der ihn nicht geschrieben hat",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "komp12",
@@ -1398,7 +1578,11 @@
         {
           "to": "zange5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "was jetzt liegen bleibt, bleibt für immer liegen",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "verr1",
@@ -1430,7 +1614,13 @@
         {
           "to": "fin1"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Telefonat hat eine Nummer hinterlassen",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "verr2",
@@ -1461,6 +1651,14 @@
         {
           "to": "fin2"
         }
+      ],
+      "heat": 4,
+      "cost": "der zweite Plan braucht Leute, die nichts davon wissen",
+      "sets": [
+        "verrat"
+      ],
+      "pays": [
+        "schuld"
       ]
     },
     {
@@ -1493,6 +1691,14 @@
         {
           "to": "fin3"
         }
+      ],
+      "heat": 4,
+      "cost": "die Versicherung hat eine Akte angelegt",
+      "sets": [
+        "beweis"
+      ],
+      "pays": [
+        "gesehen"
       ]
     },
     {
@@ -1525,7 +1731,13 @@
         {
           "to": "fin4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Ausstieg hinterlässt eine Lücke, die jemand füllen muss",
+      "sets": [
+        "verrat"
+      ],
+      "pays": []
     },
     {
       "id": "verr5",
@@ -1557,6 +1769,14 @@
         {
           "to": "fin1"
         }
+      ],
+      "heat": 5,
+      "cost": "wer den Anteil streicht, macht sich zum Ziel",
+      "sets": [
+        "geld"
+      ],
+      "pays": [
+        "verrat"
       ]
     },
     {
@@ -1590,6 +1810,14 @@
         {
           "to": "fin2"
         }
+      ],
+      "heat": 5,
+      "cost": "die Wahrheit nimmt dem Auftrag seinen Grund",
+      "sets": [
+        "beweis"
+      ],
+      "pays": [
+        "verrat"
       ]
     },
     {
@@ -1621,7 +1849,13 @@
         {
           "to": "zange2"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Rückweg war der einzige, den alle kannten",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "zange2",
@@ -1653,7 +1887,13 @@
         {
           "to": "zange4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Alarm läuft weiter, auch wenn niemand kommt",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "zange3",
@@ -1684,7 +1924,11 @@
         {
           "to": "fin4"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "die eine Handlung schließt die andere aus",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "zange4",
@@ -1716,7 +1960,11 @@
         {
           "to": "zange5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Hälfte der Crew hört die andere Hälfte nicht mehr",
+      "sets": [],
+      "pays": []
     },
     {
       "id": "zange5",
@@ -1747,7 +1995,13 @@
         {
           "to": "zange6"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "die Tür war die einzige, die nach draußen ging",
+      "sets": [
+        "gesehen"
+      ],
+      "pays": []
     },
     {
       "id": "zange6",
@@ -1778,6 +2032,12 @@
         {
           "to": "zange7"
         }
+      ],
+      "heat": 5,
+      "cost": "E kennt A, und A weiß jetzt, dass E es weiß",
+      "sets": [],
+      "pays": [
+        "gesehen"
       ]
     },
     {
@@ -1809,7 +2069,13 @@
         {
           "to": "fin8"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "wer zurückgeht, wird beim Namen genannt",
+      "sets": [
+        "blut"
+      ],
+      "pays": []
     },
     {
       "id": "fin1",
@@ -1832,7 +2098,15 @@
       ],
       "subgroup": "Der Auftraggeber",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "der Auftraggeber steht dort, wo der Ausgang war",
+      "sets": [
+        "geld"
+      ],
+      "pays": [
+        "verrat"
+      ]
     },
     {
       "id": "fin2",
@@ -1855,7 +2129,14 @@
       ],
       "subgroup": "Die zwei Aufträge",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "einer der beiden Aufträge war nie zu erfüllen",
+      "sets": [],
+      "pays": [
+        "geld",
+        "schuld"
+      ]
     },
     {
       "id": "fin3",
@@ -1878,7 +2159,14 @@
       ],
       "subgroup": "Die Wahl",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "die Wahl lässt eine der beiden Seiten zurück",
+      "sets": [],
+      "pays": [
+        "geld",
+        "blut"
+      ]
     },
     {
       "id": "fin4",
@@ -1903,7 +2191,13 @@
       ],
       "subgroup": "Der Verräter",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "der Verrat wird offen, und jeder hört ihn",
+      "sets": [],
+      "pays": [
+        "verrat"
+      ]
     },
     {
       "id": "fin5",
@@ -1926,7 +2220,13 @@
       ],
       "subgroup": "Flucht",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "die Menge macht aus jedem Schritt ein Gedächtnis",
+      "sets": [],
+      "pays": [
+        "gesehen"
+      ]
     },
     {
       "id": "fin6",
@@ -1948,7 +2248,13 @@
       ],
       "subgroup": "Der Zeuge",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "der Zeuge entscheidet, und niemand kann ihn zwingen",
+      "sets": [],
+      "pays": [
+        "beweis"
+      ]
     },
     {
       "id": "fin7",
@@ -1971,7 +2277,14 @@
       ],
       "subgroup": "A und E",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "der Raum hat eine Tür und keine Ausrede",
+      "sets": [],
+      "pays": [
+        "gesehen",
+        "blut"
+      ]
     },
     {
       "id": "fin8",
@@ -1994,7 +2307,13 @@
       ],
       "subgroup": "Die Beute",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "das Geld liegt da, und jede Ausgabe davon wird nachverfolgt",
+      "sets": [],
+      "pays": [
+        "geld"
+      ]
     }
   ],
   "endings": [
@@ -2005,6 +2324,9 @@
         "fin1",
         "fin3",
         "fin5"
+      ],
+      "requires": [
+        "gesehen"
       ]
     },
     {
@@ -2014,6 +2336,9 @@
         "fin3",
         "fin5",
         "fin8"
+      ],
+      "requires": [
+        "blut"
       ]
     },
     {
@@ -2023,6 +2348,9 @@
         "fin2",
         "fin6",
         "fin7"
+      ],
+      "requires": [
+        "geld"
       ]
     },
     {
@@ -2031,6 +2359,9 @@
       "cards": [
         "fin1",
         "fin4"
+      ],
+      "requires": [
+        "verrat"
       ]
     },
     {
@@ -2039,6 +2370,9 @@
       "cards": [
         "fin7",
         "fin2"
+      ],
+      "requires": [
+        "gesehen"
       ]
     },
     {
@@ -2047,6 +2381,9 @@
       "cards": [
         "fin2",
         "fin4"
+      ],
+      "requires": [
+        "geld"
       ]
     },
     {
@@ -2055,6 +2392,9 @@
       "cards": [
         "fin1",
         "fin8"
+      ],
+      "requires": [
+        "geld"
       ]
     },
     {
@@ -2063,6 +2403,9 @@
       "cards": [
         "fin3",
         "fin6"
+      ],
+      "requires": [
+        "beweis"
       ]
     },
     {
@@ -2071,6 +2414,9 @@
       "cards": [
         "fin4",
         "fin7"
+      ],
+      "requires": [
+        "verrat"
       ]
     },
     {
@@ -2079,6 +2425,9 @@
       "cards": [
         "fin4",
         "fin6"
+      ],
+      "requires": [
+        "verrat"
       ]
     },
     {
@@ -2087,6 +2436,9 @@
       "cards": [
         "fin6",
         "fin5"
+      ],
+      "requires": [
+        "beweis"
       ]
     },
     {
@@ -2095,7 +2447,36 @@
       "cards": [
         "fin8",
         "fin2"
+      ],
+      "requires": [
+        "geld"
       ]
+    }
+  ],
+  "bridges": [
+    {
+      "when": "gesehen",
+      "say": "Seit jemand die Crew gesehen hat, arbeitet sie ohne Telefon."
+    },
+    {
+      "when": "schuld",
+      "say": "Die Schuld steht zwischen ihnen, und keiner spricht sie aus."
+    },
+    {
+      "when": "geld",
+      "say": "Das Geld ist schon ausgegeben, bevor es da ist."
+    },
+    {
+      "when": "verrat",
+      "say": "Einer in der Crew rechnet seit gestern anders."
+    },
+    {
+      "when": "beweis",
+      "say": "Was sie hinterlassen haben, liegt jetzt in einer Schublade."
+    },
+    {
+      "when": "blut",
+      "say": "Jemand blutet, und es ist noch nicht vorbei."
     }
   ]
 }

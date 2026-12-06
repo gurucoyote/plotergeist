@@ -76,12 +76,19 @@ happens in a modern city or in a small town.
 
     ./plotergeist validate -data packs/heist.json
     ./plotergeist plot -data packs/heist.json -background packs/backgrounds/heist-kleinstadt.json \
-        -group "Der Auftrag" -steps 8 -seed 7
+        -group "Der Auftrag" -seed 7
 
-Eight steps is the full length: a chain starts at the offer, goes through crew,
-plan, complication, betrayal and the squeeze, and ends on a finale card. The
-tests pin that every card is reachable from the first stage, that 300 seeds all
-reach a finale, and that at least eight of the twelve endings show up.
+A plot starts at the offer and runs until the deck's links end, usually seven to
+ten cards: crew, plan, complication, betrayal, the squeeze, the finale. Every card
+says what it costs ("preis: ..."), and the cards that close a thread open a line
+above the next one ("inzwischen: Seit jemand die Crew gesehen hat, arbeitet sie
+ohne Telefon."). The ending is earned: it needs its thread closed, and when no
+ending qualifies the tool says so instead of drawing one.
+
+Six threads carry the plot (gesehen, schuld, geld, verrat, beweis, blut). The
+tests pin that every card is reachable from the first stage, that 300 seeds reach a
+finale, that jumps between stages are actually taken, that fewer than five percent
+of plots earn no ending, and that at least eight of the twelve endings show up.
 
 ### Names
 

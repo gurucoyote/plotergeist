@@ -25,6 +25,14 @@ type DB struct {
 	Clues    []Clue    `json:"clues"`
 	Suspects []Suspect `json:"suspects"`
 
+	// Bridges are the pack's answers to an open thread: the line printed above the
+	// card that follows while the thread is still open. A corpus without threads
+	// simply has none.
+	Bridges []Bridge `json:"-"`
+	// EndRequires maps an ending number to the threads it needs closed. An ending
+	// without requirements keeps the old rule: it is filed under finale cards.
+	EndRequires map[int][]string `json:"-"`
+
 	byID        map[string]*Conflict
 	byGroup     map[string][]*Conflict
 	bClauses    map[int]string
@@ -104,6 +112,21 @@ type Conflict struct {
 	// BClause names which); a pack writes its own text.
 	Situation string   `json:"-"`
 	Tags      []string `json:"-"`
+
+	// Cost is what this step takes from someone, one clause. Sets opens a thread,
+	// Pays closes one, Heat says how loud the step is (1 quiet .. 5 loud). A
+	// corpus that does not use the state layer leaves all four empty.
+	Cost string   `json:"-"`
+	Sets []string `json:"-"`
+	Pays []string `json:"-"`
+	Heat int      `json:"-"`
+}
+
+// Bridge is a pack's line for an open thread. It is printed above the next card,
+// so a step can answer what an earlier step left behind.
+type Bridge struct {
+	When string `json:"when"`
+	Say  string `json:"say"`
 }
 
 func (db *DB) build() {

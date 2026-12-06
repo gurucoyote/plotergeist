@@ -22,13 +22,13 @@ type packCase struct {
 }
 
 var packCases = []packCase{
-	{name: "heist", file: "../../packs/heist.json", start: "Der Auftrag", last: "Finale", steps: 8,
+	{name: "heist", file: "../../packs/heist.json", start: "Der Auftrag", last: "Finale", steps: 0,
 		backgrounds: "../../packs/backgrounds/heist-*.json"},
-	{name: "romance", file: "../../packs/romance.json", start: "Begegnung", last: "Ende", steps: 8,
+	{name: "romance", file: "../../packs/romance.json", start: "Begegnung", last: "Ende", steps: 0,
 		backgrounds: "../../packs/backgrounds/romance-*.json"},
-	{name: "mystery", file: "../../packs/mystery.json", start: "Der Fund", last: "Auflösung", steps: 9,
+	{name: "mystery", file: "../../packs/mystery.json", start: "Der Fund", last: "Auflösung", steps: 0,
 		backgrounds: "../../packs/backgrounds/mystery-*.json"},
-	{name: "adventure", file: "../../packs/adventure.json", start: "Der Aufbruch", last: "Der Höhepunkt", steps: 9,
+	{name: "adventure", file: "../../packs/adventure.json", start: "Der Aufbruch", last: "Der Höhepunkt", steps: 0,
 		backgrounds: "../../packs/backgrounds/adventure-*.json"},
 }
 
@@ -131,7 +131,7 @@ func TestChainsArriveAtTheLastStage(t *testing.T) {
 	for _, pc := range packCases {
 		t.Run(pc.name, func(t *testing.T) {
 			db := loadPackFile(t, pc.file)
-			short := 0
+			short, unearned := 0, 0
 			for seed := uint64(0); seed < 300; seed++ {
 				chain, err := NewGenerator(db, rand.New(rand.NewPCG(seed, seed)), pc.steps).Chain(pc.start)
 				if err != nil {
@@ -145,12 +145,19 @@ func TestChainsArriveAtTheLastStage(t *testing.T) {
 					t.Errorf("seed %d: chain of %d steps is too short", seed, len(chain.Steps))
 				}
 				if chain.Climax.Text == "" {
-					t.Errorf("seed %d: no ending", seed)
+					// A deck with thread requirements can reach a plot that earns no
+					// ending, and that is a finding the tool reports. It has to stay
+					// rare, so it is counted instead of ignored.
+					unearned++
 				}
 			}
 			if short > 30 {
 				t.Errorf("%d of 300 chains never reached %q", short, pc.last)
 			}
+			if unearned > 15 {
+				t.Errorf("%d of 300 chains earned no ending", unearned)
+			}
+			t.Logf("%d of 300 chains earned no ending", unearned)
 			t.Logf("%d of 300 chains ended before %q", short, pc.last)
 		})
 	}

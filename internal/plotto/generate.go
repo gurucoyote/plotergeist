@@ -21,23 +21,42 @@ type Step struct {
 	Via         string // "start", "lead-up" or "carry-on"
 	Characters  []string
 	Transform   string // Plotto's character operation to reach this step
+
+	// Bridge is the pack's line for a thread that is still open when this step is
+	// reached. It is what makes a step answer an earlier one instead of ignoring
+	// it.
+	Bridge string
+	// Cost is what this step takes from someone, in the pack's own words.
+	Cost string
+	// Sets and Pays are the threads this step opens and closes.
+	Sets []string
+	Pays []string
+	// Heat is how loud the step is, 1 quiet to 5 loud. Zero means the deck does
+	// not grade its steps.
+	Heat int
 }
 
-// Climax is the c-clause a plot ends in: one of the fifteen ways Plotto lets a
-// story finish. Planned is true when the corpus files the last conflict under
-// that climax; false means no entry existed and any climax was drawn.
+// Climax is the ending a plot runs into: one of the fifteen ways Plotto lets a
+// story finish, or one of the endings a pack defines. Planned is true when the
+// corpus files the last conflict under that ending; Earned is true when the
+// ending's requirements are met by the plot. Clause zero means the plot reached no
+// ending at all, which is a finding, not a plot.
 type Climax struct {
 	Clause  int
 	Text    string
 	Planned bool
+	Earned  bool
 }
 
 // Chain is a plot: a starting conflict, the conflicts it leads into and the
-// climax it ends in.
+// climax it ends in. Open and Paid are the threads the plot carried; Open holds
+// what is still unpaid when the plot stops.
 type Chain struct {
 	Steps    []Step
 	Terminal bool // true when the last step has no follow-up in the corpus
 	Climax   Climax
+	Open     []string
+	Paid     []string
 }
 
 // Generator draws plots from the corpus with a seeded source, so the same seed
@@ -46,19 +65,69 @@ type Generator struct {
 	db       *DB
 	rnd      *rand.Rand
 	maxSteps int
+	stages   map[string]int
+	lastRank int
 }
 
-// NewGenerator returns a generator for at most maxSteps conflicts per plot.
+// NewGenerator returns a generator for at most maxSteps conflicts per plot. Zero
+// means no limit beyond the corpus: the plot runs until the links end.
 func NewGenerator(db *DB, rnd *rand.Rand, maxSteps int) *Generator {
-	if maxSteps < 1 {
-		maxSteps = 1
+	if maxSteps < 0 {
+		maxSteps = 0
 	}
-	return &Generator{db: db, rnd: rnd, maxSteps: maxSteps}
+	return &Generator{db: db, rnd: rnd, maxSteps: maxSteps, lastRank: -1}
 }
 
-// Chain starts in group and follows the corpus links until the chain ends or
-// maxSteps is reached. Every conflict appears at most once, so a chain cannot
-// loop.
+// trail is the state a plot carries from one step to the next: the threads it
+// opened, the ones it paid, and the loudest step so far.
+type trail struct {
+	open []string
+	paid []string
+	heat int
+	// bridged remembers the threads whose bridge already printed: a line repeated
+	// at every following step reads like a stutter, not like a consequence.
+	bridged map[string]bool
+}
+
+func (t *trail) holds(thread string) bool {
+	for _, o := range t.open {
+		if o == thread {
+			return true
+		}
+	}
+	return false
+}
+
+// touch applies a step: it opens what the card opens, closes what it closes, and
+// remembers the loudest step. A thread that is closed and opened again later is a
+// new thread with the same name, which is how a plot gets a second betrayal.
+func (t *trail) touch(c *Conflict) {
+	for _, s := range c.Sets {
+		if !t.holds(s) {
+			t.open = append(t.open, s)
+		}
+	}
+	for _, p := range c.Pays {
+		for i, o := range t.open {
+			if o == p {
+				t.open = append(t.open[:i], t.open[i+1:]...)
+				t.paid = append(t.paid, p)
+				break
+			}
+		}
+	}
+	if c.Heat > t.heat {
+		t.heat = c.Heat
+	}
+}
+
+// Chain starts in group and follows the corpus links until the plot ends. Every
+// conflict appears at most once, so a chain cannot loop.
+//
+// The walk is no longer the corpus' staircase: a follow-up that closes an open
+// thread is preferred, a carry-on may win against a lead-up, and a step that drops
+// the tension by more than one is avoided while another candidate exists. That is
+// what makes lengths differ and what keeps the jumps in the data alive.
 func (g *Generator) Chain(group string) (Chain, error) {
 	pool := g.db.InGroup(group)
 	if len(pool) == 0 {
@@ -70,19 +139,31 @@ func (g *Generator) Chain(group string) (Chain, error) {
 
 	seen := map[string]bool{current.ID: true}
 	var chain Chain
+	var t trail
 	pendingTransform := ""
 	for {
 		step := g.step(current, perm, via)
 		step.Transform = pendingTransform
+		step.Bridge = g.bridgeFor(&t)
+		step.Cost = current.Cost
+		step.Sets = current.Sets
+		step.Pays = current.Pays
+		step.Heat = current.Heat
 		chain.Steps = append(chain.Steps, step)
-		if len(chain.Steps) >= g.maxSteps {
-			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID)
+		t.touch(current)
+
+		if g.maxSteps > 0 && len(chain.Steps) >= g.maxSteps {
+			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID, &t)
+			chain.Open = append([]string(nil), t.open...)
+			chain.Paid = t.paid
 			return chain, nil
 		}
-		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, seen)
+		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps))
 		if !ok {
 			chain.Terminal = true
-			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID)
+			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID, &t)
+			chain.Open = append([]string(nil), t.open...)
+			chain.Paid = t.paid
 			return chain, nil
 		}
 		seen[next.ID] = true
@@ -108,22 +189,80 @@ func (g *Generator) step(c *Conflict, p Permutation, via string) Step {
 	return s
 }
 
-// climaxFor picks the c-clause the plot ends in. Where the corpus files the last
-// conflict under specific climaxes, one of those is drawn; otherwise any of the
-// fifteen.
-func (g *Generator) climaxFor(conflictID string) Climax {
-	if numbers := g.db.ClimaxesFor(conflictID); len(numbers) > 0 {
-		n := numbers[g.rnd.IntN(len(numbers))]
-		return Climax{Clause: n, Text: g.db.CClause(n), Planned: true}
+// bridgeFor returns the pack's line for the newest open thread that has one, or
+// the empty string. Newest first: the most recent thing that happened is what a
+// reader expects to be picked up.
+func (g *Generator) bridgeFor(t *trail) string {
+	if len(g.db.Bridges) == 0 || len(t.open) == 0 {
+		return ""
 	}
-	all := g.db.CClauseNumbers()
-	n := all[g.rnd.IntN(len(all))]
-	return Climax{Clause: n, Text: g.db.CClause(n)}
+	if t.bridged == nil {
+		t.bridged = map[string]bool{}
+	}
+	for i := len(t.open) - 1; i >= 0; i-- {
+		if t.bridged[t.open[i]] {
+			continue
+		}
+		for _, b := range g.db.Bridges {
+			if b.When == t.open[i] {
+				t.bridged[t.open[i]] = true
+				return b.Say
+			}
+		}
+	}
+	return ""
 }
 
-// follow picks an unused target from the lead-ups, or a carry-on when no lead-up
-// is available. The returned string names which kind was taken.
-func (g *Generator) follow(c *Conflict, p Permutation, seen map[string]bool) (*Conflict, Permutation, string, string, bool) {
+// climaxFor picks the ending the plot runs into. An ending is available when the
+// threads it needs are closed and, where the corpus files endings under cards,
+// when the last card is one of those. Nothing is drawn from all endings as a
+// fallback: a plot without a reachable ending reports clause zero instead of
+// inventing one.
+func (g *Generator) climaxFor(conflictID string, t *trail) Climax {
+	filed := g.db.ClimaxesFor(conflictID)
+	candidates := filed
+	if len(candidates) == 0 {
+		candidates = g.db.CClauseNumbers()
+	}
+	var eligible []Climax
+	for _, n := range candidates {
+		if needs, ok := g.db.EndRequires[n]; ok {
+			met := true
+			for _, thread := range needs {
+				if !containsString(t.paid, thread) {
+					met = false
+					break
+				}
+			}
+			if !met {
+				continue
+			}
+		}
+		eligible = append(eligible, Climax{
+			Clause:  n,
+			Text:    g.db.CClause(n),
+			Planned: len(filed) > 0,
+			Earned:  true,
+		})
+	}
+	if len(eligible) == 0 {
+		return Climax{}
+	}
+	return eligible[g.rnd.IntN(len(eligible))]
+}
+
+// follow picks the next step. Weights do the work a preference order used to do:
+// closing an open thread counts double, and the tension may not drop by more than
+// one while a better candidate exists.
+func (g *Generator) follow(c *Conflict, p Permutation, t *trail, seen map[string]bool, taken int) (*Conflict, Permutation, string, string, bool) {
+	type candidate struct {
+		next      *Conflict
+		via       string
+		perm      []string
+		transform string
+		weight    int
+	}
+	var all []candidate
 	kinds := []struct {
 		name  string
 		links []Link
@@ -131,29 +270,154 @@ func (g *Generator) follow(c *Conflict, p Permutation, seen map[string]bool) (*C
 		{"lead-up", p.LeadUps},
 		{"carry-on", p.CarryOns},
 	}
+	// Links are stored per permutation, and a corpus may leave one variant empty
+	// while another carries the follow-ups. Falling back to every permutation keeps
+	// such a corpus walkable.
+	if len(p.LeadUps) == 0 && len(p.CarryOns) == 0 {
+		for _, other := range c.Permutations {
+			kinds[0].links = append(kinds[0].links, other.LeadUps...)
+			kinds[1].links = append(kinds[1].links, other.CarryOns...)
+		}
+	}
+	last := g.lastStage()
 	for _, kind := range kinds {
-		var candidates []Link
 		for _, l := range kind.links {
 			if seen[l.TargetConflict] {
 				continue
 			}
-			if _, ok := g.db.Conflict(l.TargetConflict); !ok {
+			next, ok := g.db.Conflict(l.TargetConflict)
+			if !ok {
 				continue
 			}
-			candidates = append(candidates, l)
+			if kind.name == "carry-on" {
+				// A jump is a path, not a trap: it may skip at most two stages, it may
+				// not land on a card that goes nowhere, and it may not reach the last
+				// stage before the plot has body.
+				delta := g.stageOf(next.Group) - g.stageOf(c.Group)
+				if delta > 2 {
+					continue
+				}
+				// A same-stage detour is a second card of the same stage: fine once,
+				// not as a way to stall a plot that already has body.
+				if delta == 0 && taken > len(g.db.Groups())+2 {
+					continue
+				}
+				if delta > 0 && g.lastStageReached(next.Group, last) && taken < 4 {
+					continue
+				}
+				if !g.hasWayOn(next) && !g.lastStageReached(next.Group, last) {
+					continue
+				}
+			}
+			weight := 2
+			if kind.name == "lead-up" {
+				// The next stage is the ordinary move; a jump has to earn its place.
+				weight = 3
+			}
+			for _, pay := range next.Pays {
+				if t.holds(pay) {
+					// A step that answers an open question is worth more than the next
+					// stage: a plot that never closes anything ends in nothing.
+					weight += 6
+					break
+				}
+			}
+			all = append(all, candidate{next: next, via: kind.name, perm: l.TargetPermutations,
+				transform: transformOf(l), weight: weight})
 		}
-		if len(candidates) == 0 {
+	}
+	if len(all) == 0 {
+		return nil, Permutation{}, "", "", false
+	}
+	var kept []candidate
+	for _, k := range all {
+		if k.next.Heat > 0 && t.heat >= 3 && k.next.Heat < t.heat-1 {
 			continue
 		}
-		link := candidates[g.rnd.IntN(len(candidates))]
-		next, _ := g.db.Conflict(link.TargetConflict)
-		transform := ""
-		if link.Transform != nil {
-			transform = *link.Transform
-		}
-		return next, pickPermutation(g.rnd, next, link.TargetPermutations), kind.name, transform, true
+		kept = append(kept, k)
 	}
-	return nil, Permutation{}, "", "", false
+	if len(kept) == 0 {
+		kept = all
+	}
+	total := 0
+	for _, k := range kept {
+		total += k.weight
+	}
+	pick := g.rnd.IntN(total)
+	chosen := kept[len(kept)-1]
+	for _, k := range kept {
+		if pick < k.weight {
+			chosen = k
+			break
+		}
+		pick -= k.weight
+	}
+	return chosen.next, pickPermutation(g.rnd, chosen.next, chosen.perm), chosen.via,
+		chosen.transform, true
+}
+
+// stageOf ranks the group of a card by where the group first appears in the
+// corpus. Packs write their cards stage by stage, so this is the stage order
+// without a field for it; a corpus whose groups are not ordered gets arbitrary
+// but stable ranks, which is all the jump limits need.
+func (g *Generator) stageOf(group string) int {
+	if g.stages == nil {
+		g.stages = map[string]int{}
+		for i, c := range g.db.Conflicts {
+			if _, ok := g.stages[c.Group]; !ok {
+				g.stages[c.Group] = i
+			}
+		}
+	}
+	return g.stages[group]
+}
+
+// lastStage is the rank of the final group: the one that holds the cards filed
+// under endings.
+func (g *Generator) lastStage() int {
+	if g.lastRank < 0 {
+		g.lastRank = 0
+		for _, c := range g.db.Conflicts {
+			if len(g.db.ClimaxesFor(c.ID)) == 0 {
+				continue
+			}
+			if r := g.stageOf(c.Group); r > g.lastRank {
+				g.lastRank = r
+			}
+		}
+	}
+	return g.lastRank
+}
+
+func (g *Generator) lastStageReached(group string, last int) bool {
+	return g.lastRank >= 0 && g.stageOf(group) >= last
+}
+
+// hasWayOn says whether a card has any follow-up at all, so a chain does not
+// jump into a dead end while the corpus still had somewhere to go.
+func (g *Generator) hasWayOn(c *Conflict) bool {
+	for _, p := range c.Permutations {
+		if len(p.LeadUps) > 0 || len(p.CarryOns) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func transformOf(l Link) string {
+	if l.Transform != nil {
+		return *l.Transform
+	}
+	return ""
+}
+
+func containsString(list []string, want string) bool {
+	for _, s := range list {
+		if s == want {
+			return true
+		}
+	}
+	return false
 }
 
 // pickPermutation returns one permutation of c, restricted to the given letters

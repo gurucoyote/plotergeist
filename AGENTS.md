@@ -120,9 +120,16 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   (`NewGenerator`, `Chain`). `main.go` is CLI only: flags, output, exit codes.
 - The generator takes a seeded `*rand.Rand`; the same seed and group always give
   the same plot, which is what makes a plot repeatable at the table.
-- A chain visits each conflict at most once, so it cannot loop. It follows
-  lead-ups first and falls back to carry-ons. `Terminal` says the corpus has no
-  follow-up; otherwise a chain ends at the step limit.
+- A chain visits each conflict at most once, so it cannot loop. The walk is
+  weighted, not ordered: a follow-up that closes an open thread counts most, a
+  lead-up beats a carry-on, and a jump may skip at most two stages, never into a
+  dead end and never to the last stage before the plot has body. `-steps 0` is the
+  default and means until the corpus ends.
+- A card carries `cost` (what the step takes), `sets` and `pays` (the threads it
+  opens and closes) and `heat` (1..5). The plot carries the open threads, prints
+  the pack's bridge for the newest open one above the next card, and gives an
+  ending only when its `requires` threads are closed. No ending is drawn as a
+  fallback; a plot that earns none says so.
 - No interface, no registry, no plugin layer. One loader, one generator.
 
 ## Known traps in the data

@@ -266,11 +266,72 @@ Drawing:
   the table, not in the tool, is on purpose: the theory is told by the players.
 - A deck without a clue layer refuses `-clues` instead of drawing nothing.
 
+## The state layer
+
+A card is a scene; a plot is what the scenes do to each other. The state layer is
+what a card leaves behind and what a later card can pick up, and it is the part
+that keeps a plot from reading like seven unrelated moments.
+
+    "bridges": [
+      {"when": "gesehen", "say": "Seit jemand die Crew gesehen hat, arbeitet sie ohne Telefon."}
+    ],
+    "cards": [
+      {"id": "komp1", "cost": "der Nachbar kennt jetzt ein Gesicht", "heat": 3,
+       "sets": ["gesehen"], "pays": [], ...}
+    ],
+    "endings": [
+      {"number": 1, "requires": ["gesehen"], ...}
+    ]
+
+The parts:
+
+- `cost` is what the step takes, one clause, third person, no subject. It is
+  printed under the card text as "preis: ...". Every card of the heist deck
+  carries one.
+- `sets` opens a thread, `pays` closes one. A thread is a name the deck makes up
+  ("gesehen", "schuld", "geld", "verrat", "beweis", "blut"), and a plot carries
+  the open ones from card to card.
+- `heat` says how loud the step is, 1 quiet to 5 loud. The walk avoids a candidate
+  that drops the tension by more than one while another candidate exists, so a
+  plot climbs instead of wandering.
+- `bridges` are the lines for an open thread. The bridge of the newest open thread
+  is printed above the next card as "inzwischen: ...". A thread speaks once per
+  plot; a line repeated at every following step reads like a stutter.
+- `requires` on an ending names the threads that have to be closed. An ending is
+  given only when its threads are paid; when none is, the plot says "ending: none
+  earned" and the open threads instead of drawing one at random.
+
+What the walk does with it:
+
+- A follow-up that closes an open thread is preferred, so a plot steers into
+  answering its own questions instead of only visiting the next stage.
+- A carry-on may win against a lead-up. That is what keeps the jumps in a pack
+  alive: the heist deck has 78 carry-on links, and the old walk never took one.
+- A jump may skip at most two stages, may not land on a card that goes nowhere,
+  and may not reach the last stage before the plot has body.
+- `-steps 0` (the default) runs until the corpus ends, so a plot is never cut
+  before its ending by accident. `-steps N` still cuts and says so.
+
+Checked by `validate` (`CheckThreads`):
+
+- a thread opened by a card and closed by none,
+- a card that closes a thread no card opens,
+- a bridge for a thread no card opens, or a bridge without text,
+- a heat outside 1..5,
+- an ending requirement naming a thread no card opens, or an ending with
+  requirements and no text.
+
+A deck without the layer (no threads, no bridges, no heat) reports none of this
+and plots as before.
+
 ## How a plot is printed
 
 - The setting block comes first and prints the scene row once (place, occasion,
   prop, obligation). Every card of the plot uses the same row, which is why the same
   prop comes back in a later card.
+- A bridge line sits above the card it answers, then the card, then its price.
+- The ending line says "(earned)" when the deck has thread requirements, and
+  "none earned" with the open threads when no ending was reachable.
 - The situation line is printed only when it says more than the wording. A pack's
   situation is often a paraphrase of its own card, and printing both reads like a
   stutter; word overlap above seventy percent suppresses it.
@@ -281,12 +342,13 @@ Drawing:
 
 ## What is not in the format yet
 
-- Rules that decide which card may follow which. Today the links decide, and the
-  draw is uniform over the links of a card. Weights, forbidden transitions,
-  per-genre constraints and turn libraries are a later layer; bookcraft's project
-  profiles are the model to look at when it is built.
+- Rules that decide which card may follow which beyond the state layer. The links
+  decide, weighted by whether a card closes an open thread; forbidden
+  transitions, per-genre constraints and turn libraries are still a later layer.
+  bookcraft's project profiles are the model to look at when it is built.
 - Note for that later layer: colliope's `.kb` files are deprecated and must not be
   used as a model. colliope moved to SQLite with FTS5 and JSONL schemas.
-- Tags are carried but unused. They are the hook for that layer.
+- `tags` are still carried and unused; threads (`sets`/`pays`) are what the walk
+  reads now.
 - No clue is tied to a card, only to a stage, and nothing checks that the drawn
   clues fit the beats actually drawn. The table connects them.

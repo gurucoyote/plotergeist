@@ -22,6 +22,8 @@ type payload struct {
 	Cast       *Cast
 	Clues      []Clue
 	Suspects   []Suspect
+	Bridges    []Bridge
+	EndRequire map[int][]string
 }
 
 // loader reads one file format. Adding a format means adding a loader, not
@@ -75,6 +77,8 @@ func load(raw []byte, path string) (*DB, error) {
 			Cast:             p.Cast,
 			Clues:            p.Clues,
 			Suspects:         p.Suspects,
+			Bridges:          p.Bridges,
+			EndRequires:      p.EndRequire,
 		}
 		db.build()
 		return db, nil
@@ -121,6 +125,10 @@ type Card struct {
 	Group      string     `json:"group"`
 	Subgroup   string     `json:"subgroup"`
 	Tags       []string   `json:"tags"`
+	Cost       string     `json:"cost"`
+	Sets       []string   `json:"sets"`
+	Pays       []string   `json:"pays"`
+	Heat       int        `json:"heat"`
 	Situation  string     `json:"situation"`
 	Characters []string   `json:"characters"`
 	Variants   []Variant  `json:"variants"`
@@ -161,6 +169,9 @@ type EndCard struct {
 	Number int      `json:"number"`
 	Text   string   `json:"text"`
 	Cards  []string `json:"cards"`
+	// Requires names the threads that have to be closed before this ending is
+	// earned. An ending without requirements falls back on the card rule.
+	Requires []string `json:"requires"`
 }
 
 // Pack is the file shape of the general format.
@@ -172,6 +183,7 @@ type Pack struct {
 	Symbols  []CharacterSymbol `json:"symbols"`
 	Cards    []Card            `json:"cards"`
 	Endings  []EndCard         `json:"endings"`
+	Bridges  []Bridge          `json:"bridges"`
 	Cast     *Cast             `json:"cast"`
 	Clues    []Clue            `json:"clues"`
 	Suspects []Suspect         `json:"suspects"`
@@ -186,8 +198,13 @@ func decodeCards(raw []byte) (payload, error) {
 		Clues: p.Clues, Suspects: p.Suspects,
 		Meta: Meta{Source: p.Format, Counts: map[string]int{}}}
 	index := map[string][]string{}
+	out.Bridges = p.Bridges
+	out.EndRequire = map[int][]string{}
 	for _, e := range p.Endings {
 		out.Masterplot.CClauses = append(out.Masterplot.CClauses, Clause{Number: e.Number, Text: e.Text})
+		if len(e.Requires) > 0 {
+			out.EndRequire[e.Number] = e.Requires
+		}
 		for _, id := range e.Cards {
 			index[strconv.Itoa(e.Number)] = append(index[strconv.Itoa(e.Number)], id)
 		}
@@ -204,6 +221,10 @@ func decodeCards(raw []byte) (payload, error) {
 			Characters: c.Characters,
 			Situation:  c.Situation,
 			Tags:       c.Tags,
+			Cost:       c.Cost,
+			Sets:       c.Sets,
+			Pays:       c.Pays,
+			Heat:       c.Heat,
 		}
 		if c.Subgroup != "" {
 			sub := c.Subgroup
