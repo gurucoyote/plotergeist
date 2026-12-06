@@ -114,6 +114,17 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   are deprecated and must never be used as a model - colliope itself moved to
   SQLite with FTS5 and JSONL schemas.
 
+## The plot file
+
+- `plot -out FILE` writes `plotgen-plot/1` and prints from that file, not from the
+  chain in memory. The test is the pair: 50 seeds over four decks survive a write
+  and a read with `reflect.DeepEqual`.
+- The fingerprint is the sha256 of the deck file. A plot is checked against the
+  deck it names and refused otherwise - never re-applied, because the same id
+  means another card in another deck.
+- The format carries no rules, no cast and no names. Those would be drawn from
+  their own seed streams and would make the file a different thing.
+
 ## Design
 
 - `internal/plotto` holds the loader (`Load`, lookups) and the generator

@@ -339,6 +339,7 @@ func runPlot(args []string) error {
 	cast := fs.Bool("cast", false, "print the figures the deck's cast draws")
 	nameFile := fs.String("names", "", "name file that gives the figures their names")
 	pathOnly := fs.Bool("path-only", false, "print only the path line, for bookcraft's plan session --path")
+	out := fs.String("out", "", "write the plot to FILE (plotgen-plot/1) and print from that file")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -406,6 +407,28 @@ func runPlot(args []string) error {
 	}
 	roster := plotto.NewRoster(figures, drawn)
 	say := func(s string) string { return roster.Apply(resolve(s)) }
+
+	// A plot on disk is what a session keeps: it is written first and then read
+	// back, and everything below prints from the file. A field that does not
+	// survive the file therefore shows in the output, not two commands later.
+	if *out != "" {
+		pf, err := plotto.NewPlotFile(db, chain, *data, *group, *seed, *steps)
+		if err != nil {
+			return err
+		}
+		if err := pf.Write(*out); err != nil {
+			return err
+		}
+		back, err := plotto.LoadPlotFile(*out)
+		if err != nil {
+			return err
+		}
+		if err := back.CheckDeck(*data); err != nil {
+			return err
+		}
+		chain = back.Chain
+		fmt.Printf("plot written to %s, %d step(s)\n", *out, len(chain.Steps))
+	}
 
 	// Resolving up front fills the scene row, so the setting block shows what the
 	// whole plot uses before the first card names it.

@@ -11,29 +11,29 @@ var ErrUnknownGroup = errors.New("unknown group")
 
 // Step is one conflict of a generated plot, taken with one of its permutations.
 type Step struct {
-	ConflictID  string
-	Group       string
-	Subgroup    string
-	BClause     int
-	BClauseText string
-	Permutation string
-	Text        string
-	Via         string // "start", "lead-up" or "carry-on"
-	Characters  []string
-	Transform   string // Plotto's character operation to reach this step
+	ConflictID  string   `json:"conflict_id"`
+	Group       string   `json:"group"`
+	Subgroup    string   `json:"subgroup"`
+	BClause     int      `json:"b_clause"`
+	BClauseText string   `json:"b_clause_text"`
+	Permutation string   `json:"permutation"`
+	Text        string   `json:"text"`
+	Via         string   `json:"via"` // "start", "lead-up" or "carry-on"
+	Characters  []string `json:"characters"`
+	Transform   string   `json:"transform"` // Plotto's character operation to reach this step
 
 	// Bridge is the pack's line for a thread that is still open when this step is
 	// reached. It is what makes a step answer an earlier one instead of ignoring
 	// it.
-	Bridge string
+	Bridge string `json:"bridge"`
 	// Cost is what this step takes from someone, in the pack's own words.
-	Cost string
+	Cost string `json:"cost"`
 	// Sets and Pays are the threads this step opens and closes.
-	Sets []string
-	Pays []string
+	Sets []string `json:"sets"`
+	Pays []string `json:"pays"`
 	// Heat is how loud the step is, 1 quiet to 5 loud. Zero means the deck does
 	// not grade its steps.
-	Heat int
+	Heat int `json:"heat"`
 }
 
 // Climax is the ending a plot runs into: one of the fifteen ways Plotto lets a
@@ -42,21 +42,21 @@ type Step struct {
 // ending's requirements are met by the plot. Clause zero means the plot reached no
 // ending at all, which is a finding, not a plot.
 type Climax struct {
-	Clause  int
-	Text    string
-	Planned bool
-	Earned  bool
+	Clause  int    `json:"clause"`
+	Text    string `json:"text"`
+	Planned bool   `json:"planned"`
+	Earned  bool   `json:"earned"`
 }
 
 // Chain is a plot: a starting conflict, the conflicts it leads into and the
 // climax it ends in. Open and Paid are the threads the plot carried; Open holds
 // what is still unpaid when the plot stops.
 type Chain struct {
-	Steps    []Step
-	Terminal bool // true when the last step has no follow-up in the corpus
-	Climax   Climax
-	Open     []string
-	Paid     []string
+	Steps    []Step   `json:"steps"`
+	Terminal bool     `json:"terminal"` // true when the last step has no follow-up in the corpus
+	Climax   Climax   `json:"climax"`
+	Open     []string `json:"open"`
+	Paid     []string `json:"paid"`
 }
 
 // Generator draws plots from the corpus with a seeded source, so the same seed

@@ -17,6 +17,17 @@ text is always the corpus.
     ./plotergeist show 214
     ./plotergeist plot -group "Love and Courtship" -steps 4 -seed 42 -clean -neutral
 
+### A plot as a file
+
+    ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -seed 8 -steps 7 -out plot.json
+
+`-out` writes the plot in `plotgen-plot/1` and then prints from that file, so a
+field that the file does not carry is missing in the output of the same run. The
+file holds the header (deck name, a sha256 fingerprint of the deck, genre,
+language, group, seed, step limit) and the chain with every step. A plot read
+against another deck is refused by name - see docs/design/plot-file.md for the
+field table.
+
 Any corpus works the same way: `-data file.json`. Two formats are recognised, the
 Plotto export and our own pack format - see docs/pack-format.md. `plotergeist
 validate -data file.json` checks a corpus before you build on it.
