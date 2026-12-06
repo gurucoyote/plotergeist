@@ -114,6 +114,18 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   are deprecated and must never be used as a model - colliope itself moved to
   SQLite with FTS5 and JSONL schemas.
 
+## A new deck starts as a skeleton
+
+- `plotergeist new -genre X -stages N -cards M -out FILE` writes a deck that already
+  obeys the three structural rules (reachability, jumps, no dead end before the
+  finale), with placeholder text. `internal/plotto/skeleton.go`.
+- The command validates its own output before it says it wrote a file: a skeleton
+  that does not hold is a fault in plotergeist, not in the author's hands.
+- `packs/_template.json` is committed and pinned by `TestTheCommittedTemplateIsValid`,
+  so the template and the generator cannot drift apart.
+- A deck without cast and without threads must plot: `TestADeckWithoutCastAndThreadsStillPlots`
+  holds that path, which was untested before.
+
 ## The plot file
 
 - `plot -out FILE` writes `plotgen-plot/1` and prints from that file, not from the

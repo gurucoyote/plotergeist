@@ -40,6 +40,8 @@ func main() {
 		err = runChart(os.Args[2:])
 	case "name":
 		err = runName(os.Args[2:])
+	case "new":
+		err = runNew(os.Args[2:])
 	case "-h", "--help", "help":
 		usage()
 	default:
@@ -61,12 +63,22 @@ func usage() {
   plotergeist plot [flags]       draw a plot
   plotergeist chart [flags]      write the deck as bookcraft flowchart.json (5.16)
   plotergeist name [flags]       draw person names from a style
+  plotergeist new [flags]        write a deck skeleton that is already valid
 
 name flags:
   -names PATH    name file (default packs/names/kurz.json)
   -n N           how many names (default 8)
   -seed N        fixed seed for repeatable names
   -list          only print the header and what the file can build
+
+new flags:
+  -genre X       the deck's genre, a background must fit it
+  -stages N      stages including the finale (default 6)
+  -cards M       cards per stage (default 6)
+  -name TEXT     the deck's name
+  -language de   de or en (default de)
+  -out FILE      where the skeleton goes
+  -force         overwrite an existing file
 
 plot flags:
   -group NAME    starting group (default "Love and Courtship")
@@ -706,4 +718,49 @@ func resolveData(path string) string {
 		}
 	}
 	return path
+}
+
+// runNew writes a deck skeleton that already obeys the structural rules, so the
+// author replaces text instead of wiring links.
+func runNew(args []string) error {
+	fs := flag.NewFlagSet("new", flag.ExitOnError)
+	genre := fs.String("genre", "", "the deck's genre, a background must fit it")
+	stages := fs.Int("stages", 6, "stages including the finale")
+	cards := fs.Int("cards", 6, "cards per stage")
+	name := fs.String("name", "", "the deck's name")
+	lang := fs.String("language", "de", "de or en")
+	out := fs.String("out", "", "where the skeleton goes")
+	force := fs.Bool("force", false, "overwrite an existing file")
+	fs.Parse(args)
+
+	if *genre == "" {
+		return fmt.Errorf("-genre says what the deck is for; without it no background fits")
+	}
+	if *out == "" {
+		return fmt.Errorf("-out names the file to write")
+	}
+	if _, statErr := os.Stat(*out); statErr == nil && !*force {
+		return fmt.Errorf("%s exists; -force overwrites it", *out)
+	}
+	data, err := plotto.Skeleton(plotto.SkeletonOptions{
+		Name: *name, Genre: *genre, Language: *lang, Stages: *stages, Cards: *cards,
+	})
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(*out, data, 0o644); err != nil {
+		return err
+	}
+	// A skeleton that does not validate would be a trap, so it is checked here and
+	// not by the author two hours later.
+	db, err := plotto.Load(*out)
+	if err != nil {
+		return err
+	}
+	if problems := plotto.Validate(db); len(problems) > 0 {
+		return fmt.Errorf("the skeleton does not hold, this is a fault in plotergeist:\n%s", plotto.CheckLines(problems))
+	}
+	fmt.Printf("wrote %s: %d stages, %d cards, 12 endings, genre %s\n",
+		*out, *stages, *stages**cards, *genre)
+	return nil
 }

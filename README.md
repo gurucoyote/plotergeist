@@ -299,6 +299,21 @@ text: one link points at conflict 3633, which the corpus does not have, and thre
 conflicts (843, 1020, 1125) are only linked among themselves. `chart` drops the
 broken link, keeps the three cards and says both on stderr.
 
+## Starting a new deck
+
+    ./plotergeist new -genre adventure -stages 9 -cards 7 -out packs/mydeck.json
+    ./plotergeist validate -data packs/mydeck.json
+
+The skeleton is valid from the first line: stage groups, ids, lead-ups (including
+the skip that makes a jump possible), a carry-on inside each stage so no card is a
+dead end, a finale without links, and twelve endings filed under the finale cards.
+Every line of text is a placeholder, so the author replaces text and never wiring.
+`packs/_template.json` is the same thing, committed and tested.
+
+A deck without a cast and without threads is a legal deck: it plots, it just has no
+figures to dress and no threads to carry. `validate` refuses a half-filled layer,
+not a missing one.
+
 ## Data
 
 `data/plotto.json` - 1462 conflicts, 1852 permutations, 62 b-clauses, 54 character

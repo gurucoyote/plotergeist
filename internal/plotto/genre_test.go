@@ -15,6 +15,12 @@ func decksOfPacks(t *testing.T) map[string]*DB {
 	}
 	out := map[string]*DB{}
 	for _, file := range files {
+		// A file starting with "_" is a template, not a deck: it carries the shape
+		// with placeholder text and no layers, and the deck-wide tests below are
+		// written for the four decks we ship.
+		if strings.HasPrefix(filepath.Base(file), "_") {
+			continue
+		}
 		db := loadPackFile(t, file)
 		if db.Genre == "" {
 			t.Fatalf("%s declares no genre", filepath.Base(file))

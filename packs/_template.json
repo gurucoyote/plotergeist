@@ -1,0 +1,1044 @@
+{
+  "format": "plotgen-cards/1",
+  "name": "Musterdeck",
+  "language": "de",
+  "genre": "muster",
+  "symbols": [
+    {
+      "symbol": "A",
+      "description": "the figure the plot follows"
+    },
+    {
+      "symbol": "B",
+      "description": "the figure who stands in the way"
+    }
+  ],
+  "cards": [
+    {
+      "id": "s1c1",
+      "group": "Stufe 1",
+      "tags": [
+        "muster",
+        "stufe1"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 1, Karte 1).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s1c1."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s1c1."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c1"
+        },
+        {
+          "to": "s2c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c2"
+        }
+      ]
+    },
+    {
+      "id": "s1c2",
+      "group": "Stufe 1",
+      "tags": [
+        "muster",
+        "stufe1"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 1, Karte 2).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s1c2."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s1c2."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c2"
+        },
+        {
+          "to": "s2c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c3"
+        }
+      ]
+    },
+    {
+      "id": "s1c3",
+      "group": "Stufe 1",
+      "tags": [
+        "muster",
+        "stufe1"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 1, Karte 3).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s1c3."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s1c3."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c3"
+        },
+        {
+          "to": "s2c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c4"
+        }
+      ]
+    },
+    {
+      "id": "s1c4",
+      "group": "Stufe 1",
+      "tags": [
+        "muster",
+        "stufe1"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 1, Karte 4).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s1c4."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s1c4."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c4"
+        },
+        {
+          "to": "s2c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s1c5"
+        }
+      ]
+    },
+    {
+      "id": "s1c5",
+      "group": "Stufe 1",
+      "tags": [
+        "muster",
+        "stufe1"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 1, Karte 5).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s1c5."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s1c5."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s2c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c1"
+        }
+      ]
+    },
+    {
+      "id": "s2c1",
+      "group": "Stufe 2",
+      "tags": [
+        "muster",
+        "stufe2"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 2, Karte 1).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s2c1."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s2c1."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c1"
+        },
+        {
+          "to": "s3c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c2"
+        }
+      ]
+    },
+    {
+      "id": "s2c2",
+      "group": "Stufe 2",
+      "tags": [
+        "muster",
+        "stufe2"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 2, Karte 2).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s2c2."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s2c2."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c2"
+        },
+        {
+          "to": "s3c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c3"
+        }
+      ]
+    },
+    {
+      "id": "s2c3",
+      "group": "Stufe 2",
+      "tags": [
+        "muster",
+        "stufe2"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 2, Karte 3).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s2c3."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s2c3."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c3"
+        },
+        {
+          "to": "s3c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c4"
+        }
+      ]
+    },
+    {
+      "id": "s2c4",
+      "group": "Stufe 2",
+      "tags": [
+        "muster",
+        "stufe2"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 2, Karte 4).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s2c4."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s2c4."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c4"
+        },
+        {
+          "to": "s3c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s2c5"
+        }
+      ]
+    },
+    {
+      "id": "s2c5",
+      "group": "Stufe 2",
+      "tags": [
+        "muster",
+        "stufe2"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 2, Karte 5).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s2c5."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s2c5."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s3c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c1"
+        }
+      ]
+    },
+    {
+      "id": "s3c1",
+      "group": "Stufe 3",
+      "tags": [
+        "muster",
+        "stufe3"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 3, Karte 1).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s3c1."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s3c1."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c1"
+        },
+        {
+          "to": "s4c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c2"
+        }
+      ]
+    },
+    {
+      "id": "s3c2",
+      "group": "Stufe 3",
+      "tags": [
+        "muster",
+        "stufe3"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 3, Karte 2).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s3c2."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s3c2."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c2"
+        },
+        {
+          "to": "s4c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c3"
+        }
+      ]
+    },
+    {
+      "id": "s3c3",
+      "group": "Stufe 3",
+      "tags": [
+        "muster",
+        "stufe3"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 3, Karte 3).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s3c3."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s3c3."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c3"
+        },
+        {
+          "to": "s4c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c4"
+        }
+      ]
+    },
+    {
+      "id": "s3c4",
+      "group": "Stufe 3",
+      "tags": [
+        "muster",
+        "stufe3"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 3, Karte 4).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s3c4."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s3c4."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c4"
+        },
+        {
+          "to": "s4c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s3c5"
+        }
+      ]
+    },
+    {
+      "id": "s3c5",
+      "group": "Stufe 3",
+      "tags": [
+        "muster",
+        "stufe3"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 3, Karte 5).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s3c5."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s3c5."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s4c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c1"
+        }
+      ]
+    },
+    {
+      "id": "s4c1",
+      "group": "Stufe 4",
+      "tags": [
+        "muster",
+        "stufe4"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 4, Karte 1).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s4c1."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s4c1."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c1"
+        },
+        {
+          "to": "s5c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c2"
+        }
+      ]
+    },
+    {
+      "id": "s4c2",
+      "group": "Stufe 4",
+      "tags": [
+        "muster",
+        "stufe4"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 4, Karte 2).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s4c2."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s4c2."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c2"
+        },
+        {
+          "to": "s5c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c3"
+        }
+      ]
+    },
+    {
+      "id": "s4c3",
+      "group": "Stufe 4",
+      "tags": [
+        "muster",
+        "stufe4"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 4, Karte 3).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s4c3."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s4c3."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c3"
+        },
+        {
+          "to": "s5c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c4"
+        }
+      ]
+    },
+    {
+      "id": "s4c4",
+      "group": "Stufe 4",
+      "tags": [
+        "muster",
+        "stufe4"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 4, Karte 4).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s4c4."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s4c4."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c4"
+        },
+        {
+          "to": "s5c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s4c5"
+        }
+      ]
+    },
+    {
+      "id": "s4c5",
+      "group": "Stufe 4",
+      "tags": [
+        "muster",
+        "stufe4"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 4, Karte 5).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s4c5."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s4c5."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s5c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c1"
+        }
+      ]
+    },
+    {
+      "id": "s5c1",
+      "group": "Stufe 5",
+      "tags": [
+        "muster",
+        "stufe5"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 5, Karte 1).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s5c1."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s5c1."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c1"
+        },
+        {
+          "to": "s6c2"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c2"
+        }
+      ]
+    },
+    {
+      "id": "s5c2",
+      "group": "Stufe 5",
+      "tags": [
+        "muster",
+        "stufe5"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 5, Karte 2).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s5c2."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s5c2."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c2"
+        },
+        {
+          "to": "s6c3"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c3"
+        }
+      ]
+    },
+    {
+      "id": "s5c3",
+      "group": "Stufe 5",
+      "tags": [
+        "muster",
+        "stufe5"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 5, Karte 3).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s5c3."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s5c3."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c3"
+        },
+        {
+          "to": "s6c4"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c4"
+        }
+      ]
+    },
+    {
+      "id": "s5c4",
+      "group": "Stufe 5",
+      "tags": [
+        "muster",
+        "stufe5"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 5, Karte 4).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s5c4."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s5c4."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c4"
+        },
+        {
+          "to": "s6c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s5c5"
+        }
+      ]
+    },
+    {
+      "id": "s5c5",
+      "group": "Stufe 5",
+      "tags": [
+        "muster",
+        "stufe5"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 5, Karte 5).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s5c5."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s5c5."
+        }
+      ],
+      "leadUps": [
+        {
+          "to": "s6c5"
+        }
+      ],
+      "carryOns": [
+        {
+          "to": "s6c1"
+        }
+      ]
+    },
+    {
+      "id": "s6c1",
+      "group": "Finale",
+      "tags": [
+        "muster",
+        "stufe6"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 6, Karte 1).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s6c1."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s6c1."
+        }
+      ]
+    },
+    {
+      "id": "s6c2",
+      "group": "Finale",
+      "tags": [
+        "muster",
+        "stufe6"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 6, Karte 2).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s6c2."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s6c2."
+        }
+      ]
+    },
+    {
+      "id": "s6c3",
+      "group": "Finale",
+      "tags": [
+        "muster",
+        "stufe6"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 6, Karte 3).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s6c3."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s6c3."
+        }
+      ]
+    },
+    {
+      "id": "s6c4",
+      "group": "Finale",
+      "tags": [
+        "muster",
+        "stufe6"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 6, Karte 4).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s6c4."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s6c4."
+        }
+      ]
+    },
+    {
+      "id": "s6c5",
+      "group": "Finale",
+      "tags": [
+        "muster",
+        "stufe6"
+      ],
+      "situation": "Platzhalter: was auf dieser Karte geschieht (Stufe 6, Karte 5).",
+      "characters": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "text": "Platzhalter: die erste Formulierung der Karte s6c5."
+        },
+        {
+          "text": "Platzhalter: eine zweite Formulierung derselben Karte s6c5."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "number": 1,
+      "text": "Platzhalter: das Ende Nummer 1.",
+      "cards": [
+        "s6c1"
+      ]
+    },
+    {
+      "number": 2,
+      "text": "Platzhalter: das Ende Nummer 2.",
+      "cards": [
+        "s6c2"
+      ]
+    },
+    {
+      "number": 3,
+      "text": "Platzhalter: das Ende Nummer 3.",
+      "cards": [
+        "s6c3"
+      ]
+    },
+    {
+      "number": 4,
+      "text": "Platzhalter: das Ende Nummer 4.",
+      "cards": [
+        "s6c4"
+      ]
+    },
+    {
+      "number": 5,
+      "text": "Platzhalter: das Ende Nummer 5.",
+      "cards": [
+        "s6c5"
+      ]
+    },
+    {
+      "number": 6,
+      "text": "Platzhalter: das Ende Nummer 6.",
+      "cards": [
+        "s6c1"
+      ]
+    },
+    {
+      "number": 7,
+      "text": "Platzhalter: das Ende Nummer 7.",
+      "cards": [
+        "s6c2"
+      ]
+    },
+    {
+      "number": 8,
+      "text": "Platzhalter: das Ende Nummer 8.",
+      "cards": [
+        "s6c3"
+      ]
+    },
+    {
+      "number": 9,
+      "text": "Platzhalter: das Ende Nummer 9.",
+      "cards": [
+        "s6c4"
+      ]
+    },
+    {
+      "number": 10,
+      "text": "Platzhalter: das Ende Nummer 10.",
+      "cards": [
+        "s6c5"
+      ]
+    },
+    {
+      "number": 11,
+      "text": "Platzhalter: das Ende Nummer 11.",
+      "cards": [
+        "s6c1"
+      ]
+    },
+    {
+      "number": 12,
+      "text": "Platzhalter: das Ende Nummer 12.",
+      "cards": [
+        "s6c2"
+      ]
+    }
+  ]
+}
