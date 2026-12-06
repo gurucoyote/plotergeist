@@ -194,6 +194,54 @@
           "Härte": "sehr weich"
         },
         "say": "lässt alle an sich heran und niemanden an den Fall"
+      },
+      {
+        "when": {
+          "Haltung": "hält Ordnung für eine Form von Höflichkeit"
+        },
+        "say": "sortiert Beweise, bevor jemand sie sieht"
+      },
+      {
+        "when": {
+          "Haltung": "nimmt jeden Irrtum persönlich"
+        },
+        "say": "entschuldigt sich für Fehler, die niemand bemerkt hat"
+      },
+      {
+        "when": {
+          "Haltung": "will den Fall lieber klein halten"
+        },
+        "say": "hält den Fall klein, bis er es nicht mehr zulässt"
+      },
+      {
+        "when": {
+          "Schwäche": "verliert die Geduld, wenn jemand schweigt"
+        },
+        "say": "füllt Schweigen mit Fragen, bis jemand antwortet"
+      },
+      {
+        "when": {
+          "Schwäche": "muss immer der Person glauben, die zuerst spricht"
+        },
+        "say": "glaubt der ersten Aussage und prüft sie später"
+      },
+      {
+        "when": {
+          "Zug": "notiert Uhrzeiten, die niemand abfragt"
+        },
+        "say": "hat eine Liste, die den Fall überlebt"
+      },
+      {
+        "when": {
+          "Zug": "schaut auf die Schuhe, nicht in die Gesichter"
+        },
+        "say": "kennt die Wege der Beteiligten besser als ihre Namen"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "war einmal selbst verdächtig"
+        },
+        "say": "weiß, wie es ist, wenn alle schauen"
       }
     ],
     "positions": [

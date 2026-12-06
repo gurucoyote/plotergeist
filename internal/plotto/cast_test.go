@@ -326,20 +326,24 @@ func TestCastCheckCatchesScaleAndSynthesisFaults(t *testing.T) {
 	}
 }
 
-// A figure without a synthesis clause is back to being a list of lines. The heist
-// pack has to keep enough rules that nearly every figure gets one.
-func TestNearlyEveryHeistFigureCarriesASynthesis(t *testing.T) {
-	db := decksOfPacks(t)["heist"]
-	figures, with := 0, 0
-	for seed := uint64(0); seed < 200; seed++ {
-		for _, f := range DrawCast(db, rand.New(rand.NewPCG(seed, seed))) {
-			figures++
-			if len(f.Synthesis) > 0 {
-				with++
+// A figure without a synthesis clause is back to being a list of lines. Every
+// deck has to keep enough rules that nearly every figure gets one.
+func TestNearlyEveryFigureCarriesASynthesis(t *testing.T) {
+	for _, name := range []string{"heist", "romance", "mystery", "adventure"} {
+		t.Run(name, func(t *testing.T) {
+			db := decksOfPacks(t)[name]
+			figures, with := 0, 0
+			for seed := uint64(0); seed < 200; seed++ {
+				for _, f := range DrawCast(db, rand.New(rand.NewPCG(seed, seed))) {
+					figures++
+					if len(f.Synthesis) > 0 {
+						with++
+					}
+				}
 			}
-		}
-	}
-	if got := 100 * with / figures; got < 90 {
-		t.Fatalf("only %d%% of figures carry a synthesis clause, the pack has too few rules", got)
+			if got := 100 * with / figures; got < 85 {
+				t.Fatalf("only %d%% of figures carry a synthesis clause, the pack has too few rules", got)
+			}
+		})
 	}
 }

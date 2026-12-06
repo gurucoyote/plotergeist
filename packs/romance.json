@@ -181,6 +181,54 @@
           "Vorgeschichte": "hat sich nie von einem Umzug verabschiedet"
         },
         "say": "verabschiedet sich bis heute nicht richtig"
+      },
+      {
+        "when": {
+          "Haltung": "glaubt, dass man über Gefühle nicht verhandelt"
+        },
+        "say": "sagt einmal, was gilt, und lässt es dann stehen"
+      },
+      {
+        "when": {
+          "Haltung": "nimmt Absagen persönlich und sagt es nicht"
+        },
+        "say": "merkt sich jede Absage und keine wird erwähnt"
+      },
+      {
+        "when": {
+          "Schwäche": "entschuldigt sich und meint es halb"
+        },
+        "say": "entschuldigt sich schnell und nimmt nichts zurück"
+      },
+      {
+        "when": {
+          "Schwäche": "glaubt jedem, der gut erzählt"
+        },
+        "say": "glaubt der schönsten Version, bis eine Rechnung kommt"
+      },
+      {
+        "when": {
+          "Schwäche": "hält an einer Version fest, die längst widerlegt ist"
+        },
+        "say": "erzählt die alte Geschichte weiter, obwohl alle sie kennen"
+      },
+      {
+        "when": {
+          "Zug": "sagt bei jedem Abschied dasselbe Wort"
+        },
+        "say": "hat ein Wort, das jede Trennung kleiner macht"
+      },
+      {
+        "when": {
+          "Zug": "trinkt Kaffee, um etwas mit den Händen zu tun"
+        },
+        "say": "hält Tassen, wenn ein Gespräch zu nah kommt"
+      },
+      {
+        "when": {
+          "Vorgeschichte": "ist in einer Stadt aufgewachsen, in der jeder jeden kannte"
+        },
+        "say": "weiß, wie es ist, wenn alle mitreden"
       }
     ],
     "positions": [

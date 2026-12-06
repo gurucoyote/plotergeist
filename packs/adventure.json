@@ -182,6 +182,54 @@
           "Ausdauer": "sehr ausdauernd"
         },
         "say": "traut niemandem und hält deshalb länger durch"
+      },
+      {
+        "when": {
+          "Haltung": "glaubt, dass man Umwege bezahlen muss"
+        },
+        "say": "rechnet Umwege in Tagen, nicht in Kilometern"
+      },
+      {
+        "when": {
+          "Haltung": "will erst sehen, dann glauben"
+        },
+        "say": "glaubt keiner Erzählung, die nicht von dort kommt"
+      },
+      {
+        "when": {
+          "Haltung": "hält Geld für ein Werkzeug und nicht für ein Ziel"
+        },
+        "say": "gibt Geld aus, als wäre es Proviant"
+      },
+      {
+        "when": {
+          "Schwäche": "verliert die Geduld, wenn etwas erklärt wird"
+        },
+        "say": "unterbricht Erklärungen mit dem nächsten Schritt"
+      },
+      {
+        "when": {
+          "Schwäche": "kann Hilfe nur annehmen, wenn sie nicht so heißt"
+        },
+        "say": "nimmt Hilfe an und nennt es Tausch"
+      },
+      {
+        "when": {
+          "Schwäche": "hält an einem Plan fest, der schon Geschichte ist"
+        },
+        "say": "hält den Plan, auch als der Weg ihn längst widerlegt hat"
+      },
+      {
+        "when": {
+          "Zug": "prüft jeden Knoten zweimal"
+        },
+        "say": "knotet so, dass niemand es lösen muss"
+      },
+      {
+        "when": {
+          "Zug": "isst nur, wenn die anderen auch essen"
+        },
+        "say": "teilt jede Ration, ohne zu fragen"
       }
     ],
     "positions": [
