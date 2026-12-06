@@ -111,3 +111,32 @@ resume path is for plots that stopped with threads still open.
 - The deck's text for cards the plot did not visit.
 - Any rule (weights, forbidden transitions). The format has no slot for rules yet
   and the deck carries them.
+
+## The cast block (ghr.5)
+
+A file written with `-cast` carries the figures, their names and the setting:
+
+    "cast": {
+      "figures": [{"symbol": "A", "role": "die planende Person",
+                   "archetype": "...", "traits": [{"label": "Haltung", "value": "..."}],
+                   "scales": [...], "synthesis": ["..."], "position": "...",
+                   "bond": "...", "bond_other": "B"}],
+      "names": ["Tove Belz", "Ruf Falk"],
+      "background": {"scene": 4, "values": {"ZIEL": "das Siegel aus dem Nebenraum"}}
+    }
+
+- The block is optional. A plot drawn without `-cast` has none, and a file from
+  before this block existed loads with an empty one - the version stays
+  `plotgen-plot/1` for that reason.
+- `-from FILE` prints the stored figures. `-keep-cast` says so out loud, because an
+  explicit flag is easier to read in a script than a default; `-redraw-cast` draws
+  from the seed again. Both together are refused.
+- `-add 0` prints the plot as stored. `-add N` continues it.
+- The setting is stored as values, not as a file name: a plot keeps its place and its
+  prop even when the background file is edited or gone, and continuing a plot needs no
+  `-background` at all.
+
+The reason the block exists is the promise measured in `TestARedrawOnlyChangesTheCast`
+and `TestEditingTheCastLeavesThePlotAlone`: the cast and the chain draw from separate
+random sources, so changing a figure cannot move a card. On a real run the two prints
+of the same file differ in exactly one line - the edited trait.

@@ -76,25 +76,25 @@ type Archetype struct {
 // Figure is one drawn person: its letter, its archetype, one value per list, and
 // the lines the pack derives from them.
 type Figure struct {
-	Symbol    string
-	Role      string
-	Archetype string
-	Traits    []FigureTrait
-	Scales    []FigureTrait
+	Symbol    string        `json:"symbol"`
+	Role      string        `json:"role"`
+	Archetype string        `json:"archetype"`
+	Traits    []FigureTrait `json:"traits"`
+	Scales    []FigureTrait `json:"scales"`
 	// Synthesis holds the clauses the pack derives from the drawn values, in file
 	// order. Up to two: one contradiction and one consequence is the most a figure
 	// can carry without the dossier turning into a speech.
-	Synthesis []string
-	Position  string
-	Bond      string
+	Synthesis []string `json:"synthesis,omitempty"`
+	Position  string   `json:"position"`
+	Bond      string   `json:"bond"`
 	// BondOther is the symbol of the figure the bond names. The roster fills in
 	// the short name at print time.
-	BondOther string
+	BondOther string `json:"bond_other,omitempty"`
 }
 
 type FigureTrait struct {
-	Label string
-	Value string
+	Label string `json:"label"`
+	Value string `json:"value"`
 }
 
 // Roster puts the drawn names into the card texts, so nobody has to replace A and B

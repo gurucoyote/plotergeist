@@ -98,7 +98,7 @@ func NewResolver(bg *Background, rnd *rand.Rand) *Resolver {
 // stands at the start of a sentence is capitalised, because a background cannot
 // know where the deck puts it.
 func (r *Resolver) Text(s string) string {
-	if r == nil || r.bg == nil {
+	if r == nil {
 		return s
 	}
 	matches := tokenPattern.FindAllStringSubmatchIndex(s, -1)
@@ -290,4 +290,32 @@ func ValidateBackground(db *DB, bg *Background) (missing, unused []string) {
 	}
 	sort.Strings(unused)
 	return missing, unused
+}
+
+// Snapshot returns the scene a plot plays in and the value each token took, so a
+// plot file can carry the setting instead of pointing at a background file that may
+// have changed since.
+func (r *Resolver) Snapshot() (int, map[string]string) {
+	if r == nil {
+		return -1, nil
+	}
+	out := make(map[string]string, len(r.values))
+	for k, v := range r.values {
+		out[k] = v
+	}
+	// Scene is stored the way it is printed (1-based), so the file and the output
+	// cannot disagree about which scene a plot plays in.
+	return r.Scene(), out
+}
+
+// NewStoredResolver replays a snapshot: same scene, same values, and no drawing.
+// The background is optional - the values are the setting, so a resumed plot needs
+// no background file at all.
+func NewStoredResolver(bg *Background, scene int, values map[string]string) *Resolver {
+	// scene is 1-based, as printed; the resolver counts from 0.
+	dup := make(map[string]string, len(values))
+	for k, v := range values {
+		dup[k] = v
+	}
+	return &Resolver{bg: bg, values: dup, scene: scene - 1}
 }

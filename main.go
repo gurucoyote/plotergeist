@@ -101,7 +101,7 @@ plot flags:
   -cross         accept a background written for another genre
   -pin S:CARD    put CARD on step S, repeatable (-pin 3:crew5 -pin 4:zange5)
   -from FILE     continue the plot in FILE instead of drawing a new one
-  -add N         steps to add when -from is given (default 3)
+  -add N         steps to add when -from is given (0 prints the plot as stored) (default 3)
   -out FILE      write the plot to FILE and print from that file
   -force         overwrite an existing plot file
   -data PATH     corpus file (default data/plotto.json)
@@ -368,6 +368,8 @@ func runPlot(args []string) error {
 	from := fs.String("from", "", "continue the plot in FILE instead of drawing a new one")
 	add := fs.Int("add", 3, "steps to add when -from is given")
 	force := fs.Bool("force", false, "overwrite an existing plot file")
+	keepCast := fs.Bool("keep-cast", false, "print the figures stored in the plot file (the default for -from)")
+	redrawCast := fs.Bool("redraw-cast", false, "draw the figures from the seed again, ignoring the stored ones")
 	var pins pinList
 	fs.Var(&pins, "pin", "put a card on a step, STEP:CARDID; repeatable")
 	fs.Parse(args)
@@ -413,12 +415,13 @@ func runPlot(args []string) error {
 	gen := plotto.NewGenerator(db, rnd, *steps)
 	var chain plotto.Chain
 	var resumedFrom string
+	var storedCast *plotto.PlotCast
 	if err := gen.SetPins(pins.pins); err != nil {
 		return err
 	}
 	if *from != "" {
-		if *add <= 0 {
-			return fmt.Errorf("-from needs -add with a positive number, it is %d", *add)
+		if *add < 0 {
+			return fmt.Errorf("-add cannot be negative, it is %d", *add)
 		}
 		pf, err := plotto.LoadPlotFile(*from)
 		if err != nil {
@@ -438,12 +441,28 @@ func runPlot(args []string) error {
 			return fmt.Errorf("%s carries %d problem(s), nothing was printed:\n%s",
 				*from, len(problems), plotto.CheckLines(problems))
 		}
-		chain, err = gen.Resume(pf.Chain, *add)
-		if err != nil {
-			return fmt.Errorf("%s: %w", *from, err)
+		chain = pf.Chain
+		if *add > 0 {
+			chain, err = gen.Resume(pf.Chain, *add)
+			if err != nil {
+				return fmt.Errorf("%s: %w", *from, err)
+			}
 		}
 		*group = pf.Group
 		resumedFrom = *from
+		// The plot names its seed; a new one would make the same file print
+		// differently on every run, which is the opposite of what a saved plot is.
+		*seed = pf.Seed
+		storedCast = pf.Cast
+		// A plot keeps its setting: the file carries the values, so continuing it
+		// does not need the background file, and an edited background cannot move
+		// a plot that was already played.
+		if storedCast != nil && storedCast.Background != nil && *background == "" {
+			res = plotto.NewStoredResolver(nil, storedCast.Background.Scene, storedCast.Background.Values)
+			resolve = res.Text
+			fmt.Printf("setting from %s: scene %d, %d token(s)\n",
+				filepath.Base(*from), storedCast.Background.Scene, len(storedCast.Background.Values))
+		}
 	} else {
 		chain, err = gen.Chain(*group)
 		if err != nil {
@@ -460,23 +479,41 @@ func runPlot(args []string) error {
 	// names instead of the letters. Nobody should have to replace A and B by hand.
 	var figures []plotto.Figure
 	var drawn []string
+	if *keepCast && *redrawCast {
+		return fmt.Errorf("-keep-cast and -redraw-cast say the opposite; choose one")
+	}
 	if *cast {
-		if db.Cast == nil {
+		switch {
+		case storedCast != nil && len(storedCast.Figures) > 0 && !*redrawCast:
+			// Der gespeicherte Stand ist der Plot: eine von Hand geänderte Figur
+			// muss gedruckt werden, nicht überschrieben.
+			figures = storedCast.Figures
+			drawn = storedCast.Names
+		case db.Cast == nil:
 			return fmt.Errorf("this deck carries no cast, so -cast would draw nothing")
-		}
-		figures = plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3)))
-		if *nameFile != "" {
-			pack, err := names.Load(*nameFile)
-			if err != nil {
-				return err
+		default:
+			figures = plotto.DrawCast(db, rand.New(rand.NewPCG(*seed, *seed^0x68e31da4b0f2c1d3)))
+			if *nameFile != "" {
+				pack, err := names.Load(*nameFile)
+				if err != nil {
+					return err
+				}
+				drawn = pack.DrawMany(rand.New(rand.NewPCG(*seed, *seed^0x4f1bbcdc3b4c3b21)), len(figures))
 			}
-			drawn = pack.DrawMany(rand.New(rand.NewPCG(*seed, *seed^0x4f1bbcdc3b4c3b21)), len(figures))
 		}
 	} else if *nameFile != "" {
 		return fmt.Errorf("-names gives the figures their names, so it needs -cast")
 	}
 	roster := plotto.NewRoster(figures, drawn)
 	say := func(s string) string { return roster.Apply(resolve(s)) }
+
+	// Resolving up front fills the scene row, so the setting block shows what the
+	// whole plot uses before the first card names it - and the file below can carry
+	// the values it used.
+	resolve(chain.Climax.Text)
+	for _, s := range chain.Steps {
+		resolve(s.Text)
+	}
 
 	// A plot on disk is what a session keeps: it is written first and then read
 	// back, and everything below prints from the file. A field that does not
@@ -490,6 +527,7 @@ func runPlot(args []string) error {
 		if err != nil {
 			return err
 		}
+		pf.Cast = plotto.NewPlotCast(figures, drawn, res)
 		if err := pf.Write(*out); err != nil {
 			return err
 		}
@@ -507,13 +545,6 @@ func runPlot(args []string) error {
 		}
 	}
 
-	// Resolving up front fills the scene row, so the setting block shows what the
-	// whole plot uses before the first card names it.
-	resolve(chain.Climax.Text)
-	for _, s := range chain.Steps {
-		resolve(s.Text)
-	}
-
 	// The path line is what bookcraft's `plan session --path` reads: card ids in
 	// order, semicolons between them. It comes from the same chain that is
 	// printed below, so plot and path cannot disagree.
@@ -529,7 +560,11 @@ func runPlot(args []string) error {
 	if res != nil {
 		// Printed once, so a reader sees why the same prop or place comes back in a
 		// later card: the whole plot plays in one scene.
-		fmt.Printf("setting: %s, scene %d\n", *background, res.Scene())
+		quelle := *background
+		if quelle == "" && resumedFrom != "" {
+			quelle = "stored in " + filepath.Base(resumedFrom)
+		}
+		fmt.Printf("setting: %s, scene %d\n", quelle, res.Scene())
 		for _, v := range res.Values(db) {
 			fmt.Printf("  %s: %s\n", v.Token, v.Value)
 		}

@@ -30,6 +30,29 @@ type PlotFile struct {
 	Seed        uint64 `json:"seed"`
 	MaxSteps    int    `json:"max_steps"`
 	Chain       Chain  `json:"chain"`
+	// Cast is the figures, their names and the setting the chain was drawn for.
+	// It is optional on purpose: a plot drawn without -cast has none, and a file
+	// from before this block existed loads with an empty one.
+	Cast *PlotCast `json:"cast,omitempty"`
+}
+
+// PlotCast is what the cast block of a plot file holds: the drawn figures, the
+// names they were printed with, and the background values. The cast draws from its
+// own random source in the generator, so editing a figure never moves a plot -
+// storing both in one file is what makes that property visible and testable.
+type PlotCast struct {
+	Figures []Figure `json:"figures"`
+	Names   []string `json:"names,omitempty"`
+	// Background is the scene and the value each token took. Storing the values
+	// rather than a file name means a plot keeps its setting even when the
+	// background file is edited or gone.
+	Background *PlotBackground `json:"background,omitempty"`
+}
+
+// PlotBackground is one scene of a background, as a plot used it.
+type PlotBackground struct {
+	Scene  int               `json:"scene"`
+	Values map[string]string `json:"values"`
 }
 
 // NewPlotFile puts a generated chain into the file shape. deckPath is the file
@@ -50,6 +73,22 @@ func NewPlotFile(db *DB, chain Chain, deckPath, group string, seed uint64, maxSt
 		MaxSteps:    maxSteps,
 		Chain:       chain,
 	}, nil
+}
+
+// NewPlotCast puts the figures, the names and the setting into the file shape. A
+// resolver that never ran (no background) contributes no background block.
+func NewPlotCast(figures []Figure, names []string, res *Resolver) *PlotCast {
+	if len(figures) == 0 && len(names) == 0 && res == nil {
+		return nil
+	}
+	cast := &PlotCast{Figures: figures, Names: names}
+	if res != nil {
+		scene, values := res.Snapshot()
+		if len(values) > 0 {
+			cast.Background = &PlotBackground{Scene: scene, Values: values}
+		}
+	}
+	return cast
 }
 
 // Fingerprint is the digest of a corpus file. Same file, same value; an edit to
