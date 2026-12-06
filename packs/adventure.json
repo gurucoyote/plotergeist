@@ -130,7 +130,13 @@
           "to": "ab3"
         }
       ],
-      "subgroup": "Der Auftrag"
+      "subgroup": "Der Auftrag",
+      "heat": 1,
+      "cost": "der Auftrag ist größer als die Vorbereitung",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "auf2",
@@ -163,7 +169,13 @@
           "to": "ab4"
         }
       ],
-      "subgroup": "Die Absage"
+      "subgroup": "Die Absage",
+      "heat": 2,
+      "cost": "die Absage wird als Antwort verstanden",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "auf3",
@@ -195,7 +207,13 @@
           "to": "ab5"
         }
       ],
-      "subgroup": "Die Warnung"
+      "subgroup": "Die Warnung",
+      "heat": 2,
+      "cost": "die Warnung nimmt dem Weg seine Selbstverständlichkeit",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "auf4",
@@ -227,7 +245,14 @@
           "to": "ab6"
         }
       ],
-      "subgroup": "Das Ziel"
+      "subgroup": "Das Ziel",
+      "heat": 2,
+      "cost": "ein benanntes Ziel lässt sich verraten",
+      "sets": [
+        "geheimnis",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "auf5",
@@ -260,7 +285,13 @@
           "to": "ab7"
         }
       ],
-      "subgroup": "Die Begleitung"
+      "subgroup": "Die Begleitung",
+      "heat": 2,
+      "cost": "die Begleitung kostet einen Anteil, der nicht verhandelt wurde",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "auf6",
@@ -292,7 +323,13 @@
           "to": "ab7"
         }
       ],
-      "subgroup": "Das Versprechen"
+      "subgroup": "Das Versprechen",
+      "heat": 2,
+      "cost": "das Versprechen bindet an einen Ort, der weit weg ist",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "auf7",
@@ -324,7 +361,13 @@
           "to": "ab7"
         }
       ],
-      "subgroup": "Der letzte Abend"
+      "subgroup": "Der letzte Abend",
+      "heat": 1,
+      "cost": "der Abend geht von der Nacht ab, die gebraucht wird",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "ab1",
@@ -356,7 +399,13 @@
           "to": "hin3"
         }
       ],
-      "subgroup": "Der Anfang"
+      "subgroup": "Der Anfang",
+      "heat": 2,
+      "cost": "der Anfang kostet die ersten Reserven",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "ab2",
@@ -388,7 +437,14 @@
           "to": "hin4"
         }
       ],
-      "subgroup": "Der Weg"
+      "subgroup": "Der Weg",
+      "heat": 3,
+      "cost": "die Landschaft nimmt Tempo, das niemand zurückbekommt",
+      "sets": [
+        "gefahr",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "ab3",
@@ -420,7 +476,13 @@
           "to": "hin5"
         }
       ],
-      "subgroup": "Die Begegnung"
+      "subgroup": "Die Begegnung",
+      "heat": 3,
+      "cost": "die Begegnung hat ein Gedächtnis",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "ab4",
@@ -452,7 +514,13 @@
           "to": "hin6"
         }
       ],
-      "subgroup": "Der erste Preis"
+      "subgroup": "Der erste Preis",
+      "heat": 3,
+      "cost": "der erste Preis wird bezahlt, und niemand hat gefragt",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "ab5",
@@ -485,7 +553,13 @@
           "to": "hin7"
         }
       ],
-      "subgroup": "Der Riss"
+      "subgroup": "Der Riss",
+      "heat": 3,
+      "cost": "im Auftrag steckt ein Satz, der nicht stimmt",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "ab6",
@@ -518,7 +592,13 @@
           "to": "hin8"
         }
       ],
-      "subgroup": "Die Verletzung"
+      "subgroup": "Die Verletzung",
+      "heat": 4,
+      "cost": "die Verletzung macht den Weg länger",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "ab7",
@@ -550,7 +630,13 @@
           "to": "hin8"
         }
       ],
-      "subgroup": "In Sicht"
+      "subgroup": "In Sicht",
+      "heat": 4,
+      "cost": "das Ziel ist sichtbar und verschlossen zugleich",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "hin1",
@@ -582,7 +668,13 @@
           "to": "tat3"
         }
       ],
-      "subgroup": "Der Sperrweg"
+      "subgroup": "Der Sperrweg",
+      "heat": 3,
+      "cost": "der Umweg kostet einen ganzen Tag",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "hin2",
@@ -615,7 +707,13 @@
           "to": "tat4"
         }
       ],
-      "subgroup": "Die Forderung"
+      "subgroup": "Die Forderung",
+      "heat": 3,
+      "cost": "die Forderung wächst mit jedem Tag, an dem sie offen bleibt",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "hin3",
@@ -647,7 +745,13 @@
           "to": "tat5"
         }
       ],
-      "subgroup": "Die Regel"
+      "subgroup": "Die Regel",
+      "heat": 3,
+      "cost": "die Regel verlangt etwas, das niemand sagen will",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "hin4",
@@ -679,7 +783,13 @@
           "to": "tat6"
         }
       ],
-      "subgroup": "Das Geld"
+      "subgroup": "Das Geld",
+      "heat": 4,
+      "cost": "das Geld geht aus, bevor der Weg es erlaubt",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "hin5",
@@ -711,7 +821,14 @@
           "to": "tat7"
         }
       ],
-      "subgroup": "Das Wetter"
+      "subgroup": "Das Wetter",
+      "heat": 4,
+      "cost": "das Wetter nimmt die Zeit, die eingeplant war",
+      "sets": [
+        "zeit",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "hin6",
@@ -743,7 +860,13 @@
           "to": "tat8"
         }
       ],
-      "subgroup": "Die Auskunft"
+      "subgroup": "Die Auskunft",
+      "heat": 3,
+      "cost": "die Auskunft fehlt, und jede Lücke wird zum Verdacht",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "hin7",
@@ -775,7 +898,13 @@
           "to": "tat8"
         }
       ],
-      "subgroup": "Das Tier"
+      "subgroup": "Das Tier",
+      "heat": 3,
+      "cost": "das Tier hat keinen Respekt vor dem Plan",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "hin8",
@@ -808,7 +937,14 @@
           "to": "tat8"
         }
       ],
-      "subgroup": "Die falsche Spur"
+      "subgroup": "Die falsche Spur",
+      "heat": 3,
+      "cost": "die falsche Spur kostet einen Tag und einen Namen",
+      "sets": [
+        "zeit",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "tat1",
@@ -840,7 +976,13 @@
           "to": "ver3"
         }
       ],
-      "subgroup": "Der Lärm"
+      "subgroup": "Der Lärm",
+      "heat": 3,
+      "cost": "der Lärm ist schneller als die Erklärung",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "tat2",
@@ -872,7 +1014,14 @@
           "to": "ver4"
         }
       ],
-      "subgroup": "Das Fest"
+      "subgroup": "Das Fest",
+      "heat": 3,
+      "cost": "das Fest gibt Deckung und nimmt Stunden",
+      "sets": [
+        "zeit",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "tat3",
@@ -904,7 +1053,13 @@
           "to": "ver5"
         }
       ],
-      "subgroup": "Das Missverständnis"
+      "subgroup": "Das Missverständnis",
+      "heat": 4,
+      "cost": "das Missverständnis bekommt einen Namen",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "tat4",
@@ -936,7 +1091,13 @@
           "to": "ver6"
         }
       ],
-      "subgroup": "Der Gegenstand"
+      "subgroup": "Der Gegenstand",
+      "heat": 3,
+      "cost": "der Gegenstand wird gesucht, bevor jemand danach fragt",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "tat5",
@@ -969,7 +1130,13 @@
           "to": "ver7"
         }
       ],
-      "subgroup": "Das Lied"
+      "subgroup": "Das Lied",
+      "heat": 4,
+      "cost": "das Lied hängt über dem Weg und sagt zu viel",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "tat6",
@@ -1001,7 +1168,13 @@
           "to": "ver7"
         }
       ],
-      "subgroup": "Der Sprung"
+      "subgroup": "Der Sprung",
+      "heat": 4,
+      "cost": "der Sprung lässt etwas zurück, das nicht eingeplant war",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "tat7",
@@ -1033,7 +1206,13 @@
           "to": "ver7"
         }
       ],
-      "subgroup": "Der Trick"
+      "subgroup": "Der Trick",
+      "heat": 4,
+      "cost": "der Trick funktioniert, und jetzt weiß jemand davon",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "tat8",
@@ -1066,7 +1245,13 @@
           "to": "ver7"
         }
       ],
-      "subgroup": "Der Unfall"
+      "subgroup": "Der Unfall",
+      "heat": 4,
+      "cost": "der Unfall ändert die Richtung und den Plan",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "ver1",
@@ -1098,7 +1283,14 @@
           "to": "wid3"
         }
       ],
-      "subgroup": "Der neue Auftrag"
+      "subgroup": "Der neue Auftrag",
+      "heat": 4,
+      "cost": "der neue Auftrag macht den alten wertlos",
+      "sets": [
+        "schuld",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "ver2",
@@ -1131,7 +1323,13 @@
           "to": "wid4"
         }
       ],
-      "subgroup": "Die Geisel"
+      "subgroup": "Die Geisel",
+      "heat": 4,
+      "cost": "die Geisel ist ein Name, den alle jetzt kennen",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "ver3",
@@ -1164,7 +1362,13 @@
           "to": "wid5"
         }
       ],
-      "subgroup": "Das Bündnis"
+      "subgroup": "Das Bündnis",
+      "heat": 4,
+      "cost": "das Bündnis verlangt einen Platz, der fehlt",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "ver4",
@@ -1196,7 +1400,13 @@
           "to": "wid6"
         }
       ],
-      "subgroup": "Das Geheimnis"
+      "subgroup": "Das Geheimnis",
+      "heat": 4,
+      "cost": "das Geheimnis wird zu etwas, das getragen werden muss",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "ver5",
@@ -1228,7 +1438,13 @@
           "to": "wid7"
         }
       ],
-      "subgroup": "Der Rückweg"
+      "subgroup": "Der Rückweg",
+      "heat": 4,
+      "cost": "der Rückweg kostet den Vorsprung",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "ver6",
@@ -1260,7 +1476,13 @@
           "to": "wid7"
         }
       ],
-      "subgroup": "Der Tod"
+      "subgroup": "Der Tod",
+      "heat": 5,
+      "cost": "der Tod nimmt ein Gesicht aus dem Weg, und ein anderes wird wichtig",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "ver7",
@@ -1292,7 +1514,13 @@
           "to": "wid7"
         }
       ],
-      "subgroup": "Zwei Aufträge"
+      "subgroup": "Zwei Aufträge",
+      "heat": 4,
+      "cost": "zwei Aufträge lassen sich nicht beide halten",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "wid1",
@@ -1325,7 +1553,13 @@
           "to": "gef3"
         }
       ],
-      "subgroup": "Der erste Zug"
+      "subgroup": "Der erste Zug",
+      "heat": 4,
+      "cost": "der erste Zug ist gemacht, und der Nachzug fehlt",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "wid2",
@@ -1357,7 +1591,13 @@
           "to": "gef4"
         }
       ],
-      "subgroup": "Die Wache"
+      "subgroup": "Die Wache",
+      "heat": 4,
+      "cost": "der geschlossene Weg hat einen Grund",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "wid3",
@@ -1389,7 +1629,13 @@
           "to": "gef5"
         }
       ],
-      "subgroup": "Zu spät"
+      "subgroup": "Zu spät",
+      "heat": 5,
+      "cost": "der Vorsprung ist jetzt beim anderen",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "wid4",
@@ -1421,7 +1667,13 @@
           "to": "gef6"
         }
       ],
-      "subgroup": "Die Erpressung"
+      "subgroup": "Die Erpressung",
+      "heat": 4,
+      "cost": "die Erpressung verlangt, was der Fehler verrät",
+      "sets": [
+        "schuld"
+      ],
+      "pays": []
     },
     {
       "id": "wid5",
@@ -1454,7 +1706,13 @@
           "to": "gef7"
         }
       ],
-      "subgroup": "Der Bruch"
+      "subgroup": "Der Bruch",
+      "heat": 5,
+      "cost": "die Gruppe hält noch, aber nicht mehr für dasselbe",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "wid6",
@@ -1486,7 +1744,13 @@
           "to": "gef8"
         }
       ],
-      "subgroup": "Der Kauf"
+      "subgroup": "Der Kauf",
+      "heat": 4,
+      "cost": "das Geld kauft einen Menschen und einen Feind",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "wid7",
@@ -1518,7 +1782,13 @@
           "to": "gef8"
         }
       ],
-      "subgroup": "Der Gegenspieler"
+      "subgroup": "Der Gegenspieler",
+      "heat": 5,
+      "cost": "der Gegenspieler hat ein Gesicht, und das kostet Mut",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "gef1",
@@ -1550,7 +1820,13 @@
           "to": "wag3"
         }
       ],
-      "subgroup": "Der Sturz"
+      "subgroup": "Der Sturz",
+      "heat": 5,
+      "cost": "der Sturz kostet Zeit, die niemand hat",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "gef2",
@@ -1583,7 +1859,13 @@
           "to": "wag4"
         }
       ],
-      "subgroup": "Die Frist"
+      "subgroup": "Die Frist",
+      "heat": 5,
+      "cost": "die Frist ist keine Verhandlung mehr",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "gef3",
@@ -1615,7 +1897,13 @@
           "to": "wag5"
         }
       ],
-      "subgroup": "Der Schuss"
+      "subgroup": "Der Schuss",
+      "heat": 5,
+      "cost": "der Schuss verändert die Regeln für alle",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "gef4",
@@ -1647,7 +1935,14 @@
           "to": "wag6"
         }
       ],
-      "subgroup": "Dunkelheit"
+      "subgroup": "Dunkelheit",
+      "heat": 5,
+      "cost": "im Dunkeln muss der Plan ohne Augen auskommen",
+      "sets": [
+        "gefahr",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "gef5",
@@ -1679,7 +1974,13 @@
           "to": "wag7"
         }
       ],
-      "subgroup": "Die Falle"
+      "subgroup": "Die Falle",
+      "heat": 5,
+      "cost": "die Falle war für einen anderen gedacht",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "gef6",
@@ -1712,7 +2013,13 @@
           "to": "wag7"
         }
       ],
-      "subgroup": "Die Regel"
+      "subgroup": "Die Regel",
+      "heat": 5,
+      "cost": "gegen die eigenen Regeln zu handeln verändert den Ausgang",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "gef7",
@@ -1745,7 +2052,13 @@
           "to": "wag7"
         }
       ],
-      "subgroup": "Der Fehler"
+      "subgroup": "Der Fehler",
+      "heat": 4,
+      "cost": "der Fehler ist gemacht und lässt sich nicht verteilen",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "gef8",
@@ -1777,7 +2090,13 @@
           "to": "wag7"
         }
       ],
-      "subgroup": "Kein Weg zurück"
+      "subgroup": "Kein Weg zurück",
+      "heat": 5,
+      "cost": "der Weg zurück ist zu, und niemand hat es gemerkt",
+      "sets": [
+        "zeit"
+      ],
+      "pays": []
     },
     {
       "id": "wag1",
@@ -1809,7 +2128,14 @@
           "to": "hoe3"
         }
       ],
-      "subgroup": "Der Plan"
+      "subgroup": "Der Plan",
+      "heat": 5,
+      "cost": "der Plan erlaubt keinen zweiten Versuch",
+      "sets": [
+        "gefahr",
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "wag2",
@@ -1842,7 +2168,13 @@
           "to": "hoe4"
         }
       ],
-      "subgroup": "Die Kletterei"
+      "subgroup": "Die Kletterei",
+      "heat": 5,
+      "cost": "der Körper zahlt die Rechnung, nicht der Plan",
+      "sets": [
+        "gefahr"
+      ],
+      "pays": []
     },
     {
       "id": "wag3",
@@ -1874,7 +2206,13 @@
           "to": "hoe5"
         }
       ],
-      "subgroup": "Der Trick"
+      "subgroup": "Der Trick",
+      "heat": 5,
+      "cost": "der Trick ist jetzt verbraucht",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "wag4",
@@ -1906,7 +2244,13 @@
           "to": "hoe6"
         }
       ],
-      "subgroup": "Persönlich"
+      "subgroup": "Persönlich",
+      "heat": 5,
+      "cost": "der Gegenspieler ist jetzt beteiligt, nicht beauftragt",
+      "sets": [
+        "gegner"
+      ],
+      "pays": []
     },
     {
       "id": "wag5",
@@ -1938,7 +2282,13 @@
           "to": "hoe7"
         }
       ],
-      "subgroup": "Der Ort"
+      "subgroup": "Der Ort",
+      "heat": 5,
+      "cost": "der Ort merkt sich, wer zu lange bleibt",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "wag6",
@@ -1970,7 +2320,13 @@
           "to": "hoe8"
         }
       ],
-      "subgroup": "Das Versprechen"
+      "subgroup": "Das Versprechen",
+      "heat": 4,
+      "cost": "das eingelöste Versprechen bindet an das, was danach kommt",
+      "sets": [],
+      "pays": [
+        "schuld"
+      ]
     },
     {
       "id": "wag7",
@@ -2002,7 +2358,13 @@
           "to": "hoe8"
         }
       ],
-      "subgroup": "Das Opfer"
+      "subgroup": "Das Opfer",
+      "heat": 5,
+      "cost": "das Opfer wird niemandem erklären können, warum",
+      "sets": [
+        "verlust"
+      ],
+      "pays": []
     },
     {
       "id": "hoe1",
@@ -2023,7 +2385,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Die Bühne"
+      "subgroup": "Die Bühne",
+      "heat": 5,
+      "cost": "die Bühne gehört jetzt dem, der sie betritt",
+      "sets": [],
+      "pays": [
+        "gegner"
+      ]
     },
     {
       "id": "hoe2",
@@ -2044,7 +2412,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Am Ziel"
+      "subgroup": "Am Ziel",
+      "heat": 5,
+      "cost": "das Ziel ist besetzt",
+      "sets": [],
+      "pays": [
+        "gegner"
+      ]
     },
     {
       "id": "hoe3",
@@ -2065,7 +2439,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Das Angebot"
+      "subgroup": "Das Angebot",
+      "heat": 5,
+      "cost": "das Angebot nimmt beiden etwas",
+      "sets": [],
+      "pays": [
+        "schuld"
+      ]
     },
     {
       "id": "hoe4",
@@ -2087,7 +2467,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Das Opfer"
+      "subgroup": "Das Opfer",
+      "heat": 5,
+      "cost": "das Opfer ist gebracht und nicht verhandelt",
+      "sets": [],
+      "pays": [
+        "verlust"
+      ]
     },
     {
       "id": "hoe5",
@@ -2108,7 +2494,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Der Aufstieg"
+      "subgroup": "Der Aufstieg",
+      "heat": 5,
+      "cost": "der Weg nach oben führt in den Verlust des Wegs",
+      "sets": [],
+      "pays": [
+        "gefahr"
+      ]
     },
     {
       "id": "hoe6",
@@ -2129,7 +2521,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Die Erkenntnis"
+      "subgroup": "Die Erkenntnis",
+      "heat": 5,
+      "cost": "die Erkenntnis ändert das Ziel und lässt die Zeit stehen",
+      "sets": [],
+      "pays": [
+        "geheimnis"
+      ]
     },
     {
       "id": "hoe7",
@@ -2150,7 +2548,14 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Die Stille"
+      "subgroup": "Die Stille",
+      "heat": 4,
+      "cost": "die Stille nimmt dem Tag seine Eile",
+      "sets": [],
+      "pays": [
+        "zeit",
+        "verlust"
+      ]
     },
     {
       "id": "hoe8",
@@ -2171,7 +2576,13 @@
       ],
       "leadUps": [],
       "carryOns": [],
-      "subgroup": "Danach"
+      "subgroup": "Danach",
+      "heat": 4,
+      "cost": "das Danach ist kürzer als erwartet",
+      "sets": [],
+      "pays": [
+        "verlust"
+      ]
     }
   ],
   "endings": [
@@ -2181,6 +2592,9 @@
       "cards": [
         "hoe1",
         "hoe8"
+      ],
+      "requires": [
+        "verlust"
       ]
     },
     {
@@ -2189,6 +2603,9 @@
       "cards": [
         "hoe1",
         "hoe3"
+      ],
+      "requires": [
+        "gegner"
       ]
     },
     {
@@ -2197,6 +2614,9 @@
       "cards": [
         "hoe6",
         "hoe8"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     },
     {
@@ -2205,6 +2625,9 @@
       "cards": [
         "hoe6",
         "hoe4"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     },
     {
@@ -2213,6 +2636,9 @@
       "cards": [
         "hoe2",
         "hoe7"
+      ],
+      "requires": [
+        "gegner"
       ]
     },
     {
@@ -2221,6 +2647,9 @@
       "cards": [
         "hoe4",
         "hoe7"
+      ],
+      "requires": [
+        "verlust"
       ]
     },
     {
@@ -2229,6 +2658,9 @@
       "cards": [
         "hoe7",
         "hoe8"
+      ],
+      "requires": [
+        "zeit"
       ]
     },
     {
@@ -2237,6 +2669,9 @@
       "cards": [
         "hoe2",
         "hoe5"
+      ],
+      "requires": [
+        "gegner"
       ]
     },
     {
@@ -2245,6 +2680,9 @@
       "cards": [
         "hoe5",
         "hoe1"
+      ],
+      "requires": [
+        "gefahr"
       ]
     },
     {
@@ -2253,6 +2691,9 @@
       "cards": [
         "hoe8",
         "hoe3"
+      ],
+      "requires": [
+        "verlust"
       ]
     },
     {
@@ -2261,6 +2702,9 @@
       "cards": [
         "hoe3",
         "hoe5"
+      ],
+      "requires": [
+        "schuld"
       ]
     },
     {
@@ -2269,7 +2713,36 @@
       "cards": [
         "hoe4",
         "hoe6"
+      ],
+      "requires": [
+        "geheimnis"
       ]
+    }
+  ],
+  "bridges": [
+    {
+      "when": "gefahr",
+      "say": "Der Weg ist gefährlich, und alle wissen es jetzt."
+    },
+    {
+      "when": "verlust",
+      "say": "Etwas ist verloren, und der Plan hat dafür keine Zeile."
+    },
+    {
+      "when": "schuld",
+      "say": "Ein Versprechen steht offen, und niemand erinnert daran."
+    },
+    {
+      "when": "gegner",
+      "say": "Der Gegenspieler hat gehandelt, und nicht zum letzten Mal."
+    },
+    {
+      "when": "geheimnis",
+      "say": "Es gibt etwas, das nur noch wenige wissen dürfen."
+    },
+    {
+      "when": "zeit",
+      "say": "Die Zeit ist kürzer geworden, als der Plan erlaubt."
     }
   ]
 }

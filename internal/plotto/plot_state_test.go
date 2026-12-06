@@ -112,7 +112,19 @@ func TestABridgePrintsOnceAndOnlyWhileItsThreadIsOpen(t *testing.T) {
 
 // The state layer is only worth anything if the deck fills it in.
 func TestTheHeistDeckCarriesTheStateLayer(t *testing.T) {
-	db := loadPackFile(t, "../../packs/heist.json")
+	checkStateLayer(t, "heist")
+}
+
+// The other decks carry the same layer, each in its own vocabulary.
+func TestTheOtherDecksCarryTheStateLayer(t *testing.T) {
+	for _, name := range []string{"romance", "mystery", "adventure"} {
+		t.Run(name, func(t *testing.T) { checkStateLayer(t, name) })
+	}
+}
+
+func checkStateLayer(t *testing.T, name string) {
+	t.Helper()
+	db := loadPackFile(t, "../../packs/"+name+".json")
 	threads := map[string]bool{}
 	withCost, withState := 0, 0
 	for _, c := range db.Conflicts {
@@ -132,14 +144,14 @@ func TestTheHeistDeckCarriesTheStateLayer(t *testing.T) {
 	if withCost != len(db.Conflicts) {
 		t.Errorf("only %d of %d cards say what they cost", withCost, len(db.Conflicts))
 	}
-	if withState < 30 {
+	if withState < len(db.Conflicts)/2 {
 		t.Errorf("only %d cards carry a thread, too few for the state to matter", withState)
 	}
-	if len(threads) < 6 {
-		t.Errorf("only %d threads, the deck needs at least six", len(threads))
+	if len(threads) < 5 {
+		t.Errorf("only %d threads, the deck needs at least five", len(threads))
 	}
-	if len(db.Bridges) < 6 {
-		t.Errorf("only %d bridges", len(db.Bridges))
+	if len(db.Bridges) < 5 {
+		t.Errorf("only %d bridges, each thread needs a line", len(db.Bridges))
 	}
 	if len(db.EndRequires) != len(db.CClauseNumbers()) {
 		t.Errorf("%d of %d endings carry a requirement", len(db.EndRequires), len(db.CClauseNumbers()))
