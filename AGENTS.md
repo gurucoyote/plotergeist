@@ -258,13 +258,13 @@ the reference or the annotation has to be asserted, not observed once.
 ## Tickets
 
 The tracker is bd in `.beads/` with the prefix `plotergeist`. Every bd call runs with
-`--no-daemon`, because this repository has no daemon and no remote git.
+`--no-daemon`, because this repository has no daemon.
 
     bd --no-daemon list
     bd --no-daemon create --title "..." --body-file <path> --type task --priority 2
 
-- No remote git: no pull, no push, no sync to a server. A session ends with a clean
-  tree and a commit.
-- `.beads/beads.db` is gitignored, so run `bd --no-daemon export -o .beads/issues.jsonl`
-  before every commit and stage that file with the change.
+- `.beads/` is local and gitignored: the tracker never enters the tree, the export
+  never gets staged. Do not re-add it to the repository.
+- The repository is public. No pull, push or sync to a server without an order; a
+  session ends with a clean tree and a commit.
 - A ticket that closes names the commit that delivered it in its close reason.
