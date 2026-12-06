@@ -31,10 +31,10 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
 `plotto.txt`; the underlying text is public domain.
 
 - `packs/heist.json` is our own corpus: 54 cards, seven stage groups, twelve
-  endings, German text written for this project. It is MIT like the code (not a
-  third-party notice). Keep its links a single graph: every card reachable from
-  the first stage, every non-finale card with a way forward, or a chain dies
-  before its ending.
+  endings, German text written for this project. It is BSD 3-Clause like the
+  code (not a third-party notice). Keep its links a single graph: every card
+  reachable from the first stage, every non-finale card with a way forward, or
+  a chain dies before its ending.
 - `packs/names/*.json` are naming styles (`plotgen-names/1`): a `style` header in
   prose, a `mode` (full or given), and parts (prefix, stem, ending, or a fixed
   list). `plotergeist name` draws from them; `plot -cast -names PATH` names the
@@ -220,8 +220,8 @@ it honest:
 
 ## Licence
 
-- The code is MIT, Copyright (c) 2026 Guru Coyote (LICENSE). New files carry the
-  same terms, no per-file header needed.
+- The code is BSD 3-Clause, Copyright (c) 2026 Guru Coyote (LICENSE). New files
+  carry the same terms, no per-file header needed.
 - The corpus text is public domain (Cook 1928; U.S. term ran out on 1 January
   2024, the author died in 1933).
 - `data/plotto.json` is MIT licensed, from miguelur83/plotto-builder.

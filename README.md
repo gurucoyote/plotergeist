@@ -94,7 +94,7 @@ the flag.
 `packs/heist.json` is a corpus of our own: 54 cards in seven stages (Der Auftrag,
 Die Crew, Der Plan, Komplikation, Verrat, Die Zange, Finale), 108 wordings and
 twelve endings. Its text is written for this project, not taken from any book, so
-the pack is MIT like the code.
+the pack is BSD 3-Clause like the code.
 
 The places are not in the deck either: nineteen of the cards carry `{{ORT}}`,
 `{{ANLASS}}`, `{{ZIEL}}` and `{{DING}}`, and a background decides whether the job
@@ -221,7 +221,8 @@ the thrilling climax.
 
 `packs/mystery.json` is a German mystery deck: 53 cards in seven stages (Der Fund,
 Die Tat, Die Zeugen, Spuren, Verdacht, Der Haken, Auflösung), 106 wordings and
-twelve endings. It is written for this project, so it is MIT like the code.
+twelve endings. It is written for this project, so it is BSD 3-Clause like the
+code.
 
 Twenty-eight of its cards carry `{{ORT}}`, `{{ANLASS}}`, `{{DING}}` and `{{FUND}}`,
 and two settings ship with it (`mystery-grossstadt`, `mystery-kleinstadt`):
@@ -364,7 +365,8 @@ garykac/plotto's `plotto.txt`. The underlying text is public domain (Cook, 1928)
 
 ## Licence
 
-- The code of this repository: MIT, Copyright (c) 2026 Guru Coyote. See LICENSE.
+- The code of this repository: BSD 3-Clause, Copyright (c) 2026 Guru Coyote.
+  See LICENSE.
 - The text (Cook, 1928) is public domain: 1928 works entered the U.S. public
   domain on 1 January 2024, and the author died in 1933.
 - `data/plotto.json` comes from miguelur83/plotto-builder and is MIT licensed.
