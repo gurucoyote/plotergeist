@@ -73,9 +73,13 @@ Measured 2026-12-06, 100 seeds per deck, 12 steps against 6 plus 6:
 | deck | heads closed at 6 steps | continuable | equal to the uninterrupted run |
 | --- | --- | --- | --- |
 | heist | 36 | 64 | 64 |
-| romance | 69 | 31 | 31 |
+| romance | 71 | 29 | 29 |
 | mystery | 43 | 57 | 57 |
 | adventure | 0 | 100 | 100 |
+
+Measured again after the walk learned that a jump may not go back a stage (one
+romance plot in a hundred used to): romance moved from 69/31 to 71/29, the other
+three decks did not move.
 
 So the answer to the ticket's question is not the cheap one: a continuation is
 byte-identical to the uninterrupted plot, because the walk draws the same values

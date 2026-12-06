@@ -342,6 +342,7 @@ func runPlot(args []string) error {
 	out := fs.String("out", "", "write the plot to FILE (plotgen-plot/1) and print from that file")
 	from := fs.String("from", "", "continue the plot in FILE instead of drawing a new one")
 	add := fs.Int("add", 3, "steps to add when -from is given")
+	force := fs.Bool("force", false, "overwrite an existing plot file")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -400,6 +401,13 @@ func runPlot(args []string) error {
 		if *group != "Love and Courtship" && *group != pf.Group {
 			return fmt.Errorf("this plot started in %q, not in %q", pf.Group, *group)
 		}
+		// An edited plot is checked before anything is drawn from it: a card twice
+		// or a payment nobody opened is the sort of fault a hand edit makes, and it
+		// must not reach the table as if it were a plot.
+		if problems := pf.Chain.Check(db); len(problems) > 0 {
+			return fmt.Errorf("%s carries %d problem(s), nothing was printed:\n%s",
+				*from, len(problems), plotto.CheckLines(problems))
+		}
 		chain, err = gen.Resume(pf.Chain, *add)
 		if err != nil {
 			return fmt.Errorf("%s: %w", *from, err)
@@ -439,6 +447,10 @@ func runPlot(args []string) error {
 	// back, and everything below prints from the file. A field that does not
 	// survive the file therefore shows in the output, not two commands later.
 	if *out != "" {
+		if _, statErr := os.Stat(*out); statErr == nil && !*force {
+			return fmt.Errorf("%s exists; -force overwrites it (continuing in place is -from %s -out %s -force)",
+				*out, *out, *out)
+		}
 		pf, err := plotto.NewPlotFile(db, chain, *data, *group, *seed, *steps)
 		if err != nil {
 			return err
@@ -455,6 +467,9 @@ func runPlot(args []string) error {
 		}
 		chain = back.Chain
 		fmt.Printf("plot written to %s, %d step(s)\n", *out, len(chain.Steps))
+		if problems := chain.Check(db); len(problems) > 0 {
+			return fmt.Errorf("the plot just written does not hold:\n%s", plotto.CheckLines(problems))
+		}
 	}
 
 	// Resolving up front fills the scene row, so the setting block shows what the

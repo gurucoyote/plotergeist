@@ -388,7 +388,10 @@ func (g *Generator) follow(c *Conflict, p Permutation, t *trail, seen map[string
 				// not land on a card that goes nowhere, and it may not reach the last
 				// stage before the plot has body.
 				delta := g.stageOf(next.Group) - g.stageOf(c.Group)
-				if delta > 2 {
+				// A jump is a path, not a trampoline: two stages forward at most,
+				// and never back. Measured 2026-12-06: without the lower bound one
+				// romance plot in a hundred walked back from "Reibung" to "Nähe".
+				if delta > 2 || delta < 0 {
 					continue
 				}
 				// A same-stage detour is a second card of the same stage: fine once,
