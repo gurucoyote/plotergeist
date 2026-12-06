@@ -144,7 +144,14 @@
         {
           "to": "zeug1"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "der Ort lässt sich nicht mehr sauber betreten",
+      "sets": [
+        "spur",
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "fund2",
@@ -178,7 +185,13 @@
         {
           "to": "zeug2"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "die erste Erklärung wird geglaubt, bevor sie geprüft ist",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "fund3",
@@ -213,7 +226,13 @@
         {
           "to": "zeug3"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "das Schweigen hat einen Namen bekommen",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "fund4",
@@ -247,7 +266,14 @@
         {
           "to": "zeug4"
         }
-      ]
+      ],
+      "heat": 2,
+      "cost": "was der Ort erzählt, kann niemand zurücknehmen",
+      "sets": [
+        "spur",
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "fund5",
@@ -281,7 +307,13 @@
         {
           "to": "zeug5"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Uhrzeit steht jetzt in jedem Protokoll",
+      "sets": [
+        "widerspruch"
+      ],
+      "pays": []
     },
     {
       "id": "fund6",
@@ -315,7 +347,13 @@
         {
           "to": "zeug6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "was weg ist, war der einzige Beweis",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "fund7",
@@ -349,7 +387,13 @@
         {
           "to": "zeug7"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Person war vor der Ermittlung da und weiß es",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "tat1",
@@ -383,6 +427,12 @@
         {
           "to": "spur1"
         }
+      ],
+      "heat": 3,
+      "cost": "die einfache Erklärung nimmt allen die Frage",
+      "sets": [],
+      "pays": [
+        "verdacht"
       ]
     },
     {
@@ -418,7 +468,13 @@
         {
           "to": "spur2"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die zweite Erklärung braucht einen Schuldigen",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "tat3",
@@ -452,7 +508,13 @@
         {
           "to": "spur3"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Loch in der Zeitachse gehört jetzt zum Fall",
+      "sets": [
+        "widerspruch"
+      ],
+      "pays": []
     },
     {
       "id": "tat4",
@@ -486,7 +548,13 @@
         {
           "to": "spur4"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "was fehlt, fällt erst auf, wenn jemand danach fragt",
+      "sets": [
+        "spur"
+      ],
+      "pays": []
     },
     {
       "id": "tat5",
@@ -520,7 +588,13 @@
         {
           "to": "spur5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Tat verrät mehr über die Person als über den Plan",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "tat6",
@@ -554,7 +628,14 @@
         {
           "to": "spur6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Aufräumen hat Spuren hinterlassen, die es nicht geben dürfte",
+      "sets": [
+        "spur",
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "tat7",
@@ -588,7 +669,14 @@
         {
           "to": "spur7"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Muster verbindet den Fall mit einem zweiten",
+      "sets": [
+        "widerspruch",
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "zeug1",
@@ -623,7 +711,13 @@
         {
           "to": "verd1"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Aussage hat mehr gesagt als gefragt war",
+      "sets": [
+        "zeuge"
+      ],
+      "pays": []
     },
     {
       "id": "zeug2",
@@ -658,7 +752,14 @@
         {
           "to": "verd2"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "das Schweigen hat eine Stelle, an der es bricht",
+      "sets": [
+        "zeuge",
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "zeug3",
@@ -693,7 +794,14 @@
         {
           "to": "verd3"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "eine der beiden Aussagen muss falsch sein",
+      "sets": [
+        "widerspruch",
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "zeug4",
@@ -728,7 +836,13 @@
         {
           "to": "verd4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Umfeld wird zum Kreis der Verdächtigen",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "zeug5",
@@ -763,7 +877,13 @@
         {
           "to": "verd5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Schutz macht die geschützte Person interessant",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "zeug6",
@@ -798,7 +918,13 @@
         {
           "to": "verd6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Verschwinden zählt als Aussage",
+      "sets": [
+        "druck"
+      ],
+      "pays": []
     },
     {
       "id": "zeug7",
@@ -833,6 +959,12 @@
         {
           "to": "verd7"
         }
+      ],
+      "heat": 4,
+      "cost": "die Wahrheit ist jetzt bekannt und nützt nichts",
+      "sets": [],
+      "pays": [
+        "zeuge"
       ]
     },
     {
@@ -868,7 +1000,13 @@
         {
           "to": "verd7"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der Selbstbetrug hält länger als jede Lüge",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "spur1",
@@ -902,7 +1040,13 @@
         {
           "to": "hak1"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die saubere Spur zeigt auf jemanden, der sie gelegt hat",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "spur2",
@@ -936,7 +1080,14 @@
         {
           "to": "hak2"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Spur gehört zu einer anderen Nacht",
+      "sets": [
+        "widerspruch",
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "spur3",
@@ -971,7 +1122,13 @@
         {
           "to": "hak3"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "die Papiere widersprechen dem, was Menschen sagen",
+      "sets": [
+        "spur"
+      ],
+      "pays": []
     },
     {
       "id": "spur4",
@@ -1005,7 +1162,13 @@
         {
           "to": "hak4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "was der Körper zeigt, lässt sich nicht weglassen",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "spur5",
@@ -1040,7 +1203,14 @@
         {
           "to": "hak5"
         }
-      ]
+      ],
+      "heat": 3,
+      "cost": "der Gegenstand gehört niemandem und jedem",
+      "sets": [
+        "spur",
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "spur6",
@@ -1074,6 +1244,12 @@
         {
           "to": "hak6"
         }
+      ],
+      "heat": 3,
+      "cost": "der kurze Weg war die ganze Zeit bekannt",
+      "sets": [],
+      "pays": [
+        "spur"
       ]
     },
     {
@@ -1108,7 +1284,13 @@
         {
           "to": "hak7"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Spur führt aus dem Ort, und der Ort merkt es",
+      "sets": [
+        "druck"
+      ],
+      "pays": []
     },
     {
       "id": "spur8",
@@ -1142,7 +1324,13 @@
         {
           "to": "hak7"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Muster passt zu gut, um wahr zu sein",
+      "sets": [
+        "widerspruch"
+      ],
+      "pays": []
     },
     {
       "id": "verd1",
@@ -1177,7 +1365,13 @@
         {
           "to": "auf1"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Verdacht beschädigt jemanden, der nichts getan hat",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "verd2",
@@ -1212,7 +1406,13 @@
         {
           "to": "auf2"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "der Verdacht trifft jemanden, der zu nah steht",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "verd3",
@@ -1247,7 +1447,13 @@
         {
           "to": "auf3"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "was zerstört ist, lässt sich nicht ermitteln",
+      "sets": [
+        "druck"
+      ],
+      "pays": []
     },
     {
       "id": "verd4",
@@ -1282,7 +1488,13 @@
         {
           "to": "auf4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der Druck hat ein Ziel und ein Datum",
+      "sets": [
+        "druck"
+      ],
+      "pays": []
     },
     {
       "id": "verd5",
@@ -1316,7 +1528,13 @@
         {
           "to": "auf5"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Motiv lässt sich nicht festhalten",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "verd6",
@@ -1350,7 +1568,13 @@
         {
           "to": "auf6"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "die Öffentlichkeit hat eine Meinung, bevor der Fall geklärt ist",
+      "sets": [
+        "druck"
+      ],
+      "pays": []
     },
     {
       "id": "verd7",
@@ -1385,6 +1609,12 @@
         {
           "to": "auf7"
         }
+      ],
+      "heat": 5,
+      "cost": "das Geständnis nimmt allen die Suche ab",
+      "sets": [],
+      "pays": [
+        "verdacht"
       ]
     },
     {
@@ -1416,7 +1646,14 @@
         {
           "to": "hak2"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "das Detail lässt sich nicht wegerklären",
+      "sets": [
+        "widerspruch",
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "hak2",
@@ -1448,6 +1685,14 @@
         {
           "to": "hak3"
         }
+      ],
+      "heat": 5,
+      "cost": "die Aussage war der Boden, und der Boden ist weg",
+      "sets": [
+        "zeuge"
+      ],
+      "pays": [
+        "widerspruch"
       ]
     },
     {
@@ -1479,7 +1724,13 @@
         {
           "to": "hak4"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der stumme Zeuge braucht jemanden, der für ihn spricht",
+      "sets": [
+        "zeuge"
+      ],
+      "pays": []
     },
     {
       "id": "hak4",
@@ -1510,7 +1761,13 @@
         {
           "to": "hak5"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "die gelegte Spur zeigt auf den, der sie gelegt hat",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "hak5",
@@ -1542,6 +1799,12 @@
         {
           "to": "hak6"
         }
+      ],
+      "heat": 4,
+      "cost": "die Wahrheit ist kleiner als der Verdacht",
+      "sets": [],
+      "pays": [
+        "geheimnis"
       ]
     },
     {
@@ -1574,7 +1837,13 @@
         {
           "to": "hak7"
         }
-      ]
+      ],
+      "heat": 4,
+      "cost": "der alte Fall bekommt einen neuen Namen",
+      "sets": [
+        "geheimnis"
+      ],
+      "pays": []
     },
     {
       "id": "hak7",
@@ -1609,7 +1878,13 @@
         {
           "to": "auf9"
         }
-      ]
+      ],
+      "heat": 5,
+      "cost": "jemand hat mitgedacht, und das ist die schlechteste Nachricht",
+      "sets": [
+        "verdacht"
+      ],
+      "pays": []
     },
     {
       "id": "auf1",
@@ -1632,7 +1907,13 @@
       ],
       "subgroup": "Auflösung 1",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "die Lösung nimmt dem Umfeld die Unschuld",
+      "sets": [],
+      "pays": [
+        "verdacht"
+      ]
     },
     {
       "id": "auf2",
@@ -1655,7 +1936,13 @@
       ],
       "subgroup": "Auflösung 2",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "die Lösung öffnet den Fall nach außen",
+      "sets": [],
+      "pays": [
+        "verdacht"
+      ]
     },
     {
       "id": "auf3",
@@ -1678,7 +1965,13 @@
       ],
       "subgroup": "Auflösung 3",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "der Unfall wird zur Erklärung, die niemand prüfen will",
+      "sets": [],
+      "pays": [
+        "geheimnis"
+      ]
     },
     {
       "id": "auf4",
@@ -1701,7 +1994,13 @@
       ],
       "subgroup": "Auflösung 4",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "die Wahrheit ist jetzt gesagt und bleibt",
+      "sets": [],
+      "pays": [
+        "geheimnis"
+      ]
     },
     {
       "id": "auf5",
@@ -1724,7 +2023,13 @@
       ],
       "subgroup": "Auflösung 5",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "das Wissen teilt sich auf zwei Menschen",
+      "sets": [],
+      "pays": [
+        "verdacht"
+      ]
     },
     {
       "id": "auf6",
@@ -1747,7 +2052,14 @@
       ],
       "subgroup": "Auflösung 6",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "das Nachgeben beendet den Fall, nicht die Frage",
+      "sets": [],
+      "pays": [
+        "geheimnis",
+        "druck"
+      ]
     },
     {
       "id": "auf7",
@@ -1770,7 +2082,13 @@
       ],
       "subgroup": "Auflösung 7",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "die falsche Beschuldigung bleibt im Raum stehen",
+      "sets": [],
+      "pays": [
+        "verdacht"
+      ]
     },
     {
       "id": "auf8",
@@ -1793,7 +2111,13 @@
       ],
       "subgroup": "Auflösung 8",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 5,
+      "cost": "das Motiv macht die Tat menschlich und nicht kleiner",
+      "sets": [],
+      "pays": [
+        "geheimnis"
+      ]
     },
     {
       "id": "auf9",
@@ -1816,7 +2140,13 @@
       ],
       "subgroup": "Auflösung 9",
       "leadUps": [],
-      "carryOns": []
+      "carryOns": [],
+      "heat": 4,
+      "cost": "der Ort behält, was passiert ist",
+      "sets": [],
+      "pays": [
+        "spur"
+      ]
     }
   ],
   "endings": [
@@ -1826,6 +2156,9 @@
       "cards": [
         "auf1",
         "auf8"
+      ],
+      "requires": [
+        "verdacht"
       ]
     },
     {
@@ -1834,6 +2167,9 @@
       "cards": [
         "auf1",
         "auf5"
+      ],
+      "requires": [
+        "verdacht"
       ]
     },
     {
@@ -1842,6 +2178,9 @@
       "cards": [
         "auf4",
         "auf7"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     },
     {
@@ -1850,6 +2189,9 @@
       "cards": [
         "auf4",
         "auf9"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     },
     {
@@ -1858,6 +2200,9 @@
       "cards": [
         "auf7",
         "auf5"
+      ],
+      "requires": [
+        "verdacht"
       ]
     },
     {
@@ -1866,6 +2211,9 @@
       "cards": [
         "auf3",
         "auf6"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     },
     {
@@ -1874,6 +2222,9 @@
       "cards": [
         "auf6",
         "auf4"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     },
     {
@@ -1882,6 +2233,9 @@
       "cards": [
         "auf7",
         "auf9"
+      ],
+      "requires": [
+        "verdacht"
       ]
     },
     {
@@ -1890,6 +2244,9 @@
       "cards": [
         "auf5",
         "auf8"
+      ],
+      "requires": [
+        "verdacht"
       ]
     },
     {
@@ -1898,6 +2255,9 @@
       "cards": [
         "auf9",
         "auf2"
+      ],
+      "requires": [
+        "spur"
       ]
     },
     {
@@ -1906,6 +2266,9 @@
       "cards": [
         "auf2",
         "auf8"
+      ],
+      "requires": [
+        "verdacht"
       ]
     },
     {
@@ -1914,6 +2277,9 @@
       "cards": [
         "auf8",
         "auf3"
+      ],
+      "requires": [
+        "geheimnis"
       ]
     }
   ],
@@ -2135,6 +2501,32 @@
         "E"
       ],
       "text": "E schickt jemand anderen zum Fundort, bevor jemand sonst dort war."
+    }
+  ],
+  "bridges": [
+    {
+      "when": "verdacht",
+      "say": "Der Verdacht hat jetzt einen Namen, auch wenn er falsch ist."
+    },
+    {
+      "when": "widerspruch",
+      "say": "Zwei Aussagen stehen gegeneinander, und beide haben Zeugen."
+    },
+    {
+      "when": "spur",
+      "say": "Was am Ort liegt, ist mehr als ein Gegenstand."
+    },
+    {
+      "when": "zeuge",
+      "say": "Jemand weiß etwas und hat es noch nicht gesagt."
+    },
+    {
+      "when": "geheimnis",
+      "say": "Es gibt etwas, das alle Beteiligten lieber nicht wüssten."
+    },
+    {
+      "when": "druck",
+      "say": "Von außen wird eine Antwort verlangt, und zwar bald."
     }
   ]
 }
