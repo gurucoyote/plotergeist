@@ -126,6 +126,15 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
 - A deck without cast and without threads must plot: `TestADeckWithoutCastAndThreadsStillPlots`
   holds that path, which was untested before.
 
+## Pins
+
+- `plot -pin STEP:CARD` narrows the candidate set of that step to one card; every
+  guard of the walk still runs first, so a pin cannot force an impossible plot.
+- A refused pin returns an error naming the step and the reason, never a silently
+  different plot. `Generator.SetPins` validates the cheap cases, `follow` the ones
+  that only the walk knows.
+- A pin below the step count of a resumed plot is refused: it could no longer act.
+
 ## The plot file
 
 - `plot -out FILE` writes `plotgen-plot/1` and prints from that file, not from the

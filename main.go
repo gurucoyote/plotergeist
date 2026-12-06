@@ -3,11 +3,13 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"math/rand/v2"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -91,6 +93,11 @@ plot flags:
   -cast          print the figures, one archetype plus traits per role
   -names PATH    name file that names the figures (needs -cast)
   -cross         accept a background written for another genre
+  -pin S:CARD    put CARD on step S, repeatable (-pin 3:crew5 -pin 4:zange5)
+  -from FILE     continue the plot in FILE instead of drawing a new one
+  -add N         steps to add when -from is given (default 3)
+  -out FILE      write the plot to FILE and print from that file
+  -force         overwrite an existing plot file
   -data PATH     corpus file (default data/plotto.json)
 `)
 }
@@ -355,6 +362,8 @@ func runPlot(args []string) error {
 	from := fs.String("from", "", "continue the plot in FILE instead of drawing a new one")
 	add := fs.Int("add", 3, "steps to add when -from is given")
 	force := fs.Bool("force", false, "overwrite an existing plot file")
+	var pins pinList
+	fs.Var(&pins, "pin", "put a card on a step, STEP:CARDID; repeatable")
 	fs.Parse(args)
 
 	db, err := load(*data)
@@ -398,6 +407,9 @@ func runPlot(args []string) error {
 	gen := plotto.NewGenerator(db, rnd, *steps)
 	var chain plotto.Chain
 	var resumedFrom string
+	if err := gen.SetPins(pins.pins); err != nil {
+		return err
+	}
 	if *from != "" {
 		if *add <= 0 {
 			return fmt.Errorf("-from needs -add with a positive number, it is %d", *add)
@@ -429,7 +441,12 @@ func runPlot(args []string) error {
 	} else {
 		chain, err = gen.Chain(*group)
 		if err != nil {
-			return fmt.Errorf("%w (known: %s)", err, strings.Join(db.Groups(), ", "))
+			// Only an unknown group needs the list; a refused pin carries its own
+			// sentence and the list of groups would read like noise.
+			if errors.Is(err, plotto.ErrUnknownGroup) {
+				return fmt.Errorf("%w (known: %s)", err, strings.Join(db.Groups(), ", "))
+			}
+			return err
 		}
 	}
 
@@ -762,5 +779,25 @@ func runNew(args []string) error {
 	}
 	fmt.Printf("wrote %s: %d stages, %d cards, 12 endings, genre %s\n",
 		*out, *stages, *stages**cards, *genre)
+	return nil
+}
+
+// pinList collects -pin STEP:CARDID, which may be given more than once.
+type pinList struct {
+	pins []plotto.Pin
+}
+
+func (l *pinList) String() string { return "" }
+
+func (l *pinList) Set(value string) error {
+	stepText, card, ok := strings.Cut(value, ":")
+	if !ok {
+		return fmt.Errorf("-pin wants STEP:CARDID, %q has no colon", value)
+	}
+	step, err := strconv.Atoi(stepText)
+	if err != nil {
+		return fmt.Errorf("-pin wants a number before the colon, %q is not one", stepText)
+	}
+	l.pins = append(l.pins, plotto.Pin{Step: step, Card: card})
 	return nil
 }

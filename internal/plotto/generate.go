@@ -63,6 +63,13 @@ type Chain struct {
 	Paid     []string `json:"paid"`
 }
 
+// Pin fixes one card to one step, so a plot can be steered without editing the
+// file afterwards. Steps count from 1.
+type Pin struct {
+	Step int
+	Card string
+}
+
 // Generator draws plots from the corpus with a seeded source, so the same seed
 // always yields the same plot.
 type Generator struct {
@@ -71,6 +78,33 @@ type Generator struct {
 	maxSteps int
 	stages   map[string]int
 	lastRank int
+	pins     map[int]string
+	// pinErr holds the refusal of a pin, because the walk returns a chain and not
+	// an error: a pin that cannot be honoured has to stop the plot, never be
+	// skipped quietly.
+	pinErr error
+}
+
+// SetPins makes the walk put a card on a step. A pin that cannot be honoured is
+// refused with a sentence naming the step and the card, and no plot is printed.
+func (g *Generator) SetPins(pins []Pin) error {
+	if len(pins) == 0 {
+		return nil
+	}
+	g.pins = make(map[int]string, len(pins))
+	for _, p := range pins {
+		if p.Step < 1 {
+			return fmt.Errorf("a pin names a step from 1 upwards, %q is on step %d", p.Card, p.Step)
+		}
+		if _, ok := g.db.Conflict(p.Card); !ok {
+			return fmt.Errorf("pin on step %d: card %q is not in this deck", p.Step, p.Card)
+		}
+		if seen, da := g.pins[p.Step]; da {
+			return fmt.Errorf("step %d is pinned twice: %q and %q", p.Step, seen, p.Card)
+		}
+		g.pins[p.Step] = p.Card
+	}
+	return nil
 }
 
 // NewGenerator returns a generator for at most maxSteps conflicts per plot. Zero
@@ -145,7 +179,11 @@ func (g *Generator) Chain(group string) (Chain, error) {
 	}
 	current := pool[g.rnd.IntN(len(pool))]
 	perm := pickPermutation(g.rnd, current, nil)
-	return g.extend(Chain{}, current, perm, "start", map[string]bool{}, trail{}, ""), nil
+	chain := g.extend(Chain{}, current, perm, "start", map[string]bool{}, trail{}, "")
+	if g.pinErr != nil {
+		return Chain{}, g.pinErr
+	}
+	return chain, nil
 }
 
 // Resume continues a plot that already exists. The cards it already took are
@@ -177,6 +215,12 @@ func (g *Generator) Resume(prev Chain, add int) (Chain, error) {
 		// rather than pretend, and let the printed plot show the wording it uses.
 		perm = pickPermutation(g.rnd, current, nil)
 	}
+	for step := range g.pins {
+		if step <= len(prev.Steps) {
+			return Chain{}, fmt.Errorf("pin on step %d: the plot already has %d step(s), so that pin can no longer act",
+				step, len(prev.Steps))
+		}
+	}
 	seen := make(map[string]bool, len(prev.Steps))
 	for _, s := range prev.Steps {
 		seen[s.ConflictID] = true
@@ -185,7 +229,10 @@ func (g *Generator) Resume(prev Chain, add int) (Chain, error) {
 	chain := Chain{Steps: append([]Step(nil), prev.Steps...), Terminal: prev.Terminal}
 	g.maxSteps = len(prev.Steps) + add
 
-	next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps))
+	next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps), g.pins[len(chain.Steps)+1])
+	if !ok && g.pinErr != nil {
+		return Chain{}, g.pinErr
+	}
 	if !ok {
 		chain.Terminal = true
 		chain.Climax = g.climaxFor(last.ConflictID, &t)
@@ -252,7 +299,7 @@ func (g *Generator) extend(chain Chain, current *Conflict, perm Permutation, via
 			chain.Paid = t.paid
 			return chain
 		}
-		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps))
+		next, nextPerm, nextVia, transform, ok := g.follow(current, perm, &t, seen, len(chain.Steps), g.pins[len(chain.Steps)+1])
 		if !ok {
 			chain.Terminal = true
 			chain.Climax = g.climaxFor(chain.Steps[len(chain.Steps)-1].ConflictID, &t)
@@ -348,7 +395,7 @@ func (g *Generator) climaxFor(conflictID string, t *trail) Climax {
 // follow picks the next step. Weights do the work a preference order used to do:
 // closing an open thread counts double, and the tension may not drop by more than
 // one while a better candidate exists.
-func (g *Generator) follow(c *Conflict, p Permutation, t *trail, seen map[string]bool, taken int) (*Conflict, Permutation, string, string, bool) {
+func (g *Generator) follow(c *Conflict, p Permutation, t *trail, seen map[string]bool, taken int, pin string) (*Conflict, Permutation, string, string, bool) {
 	type candidate struct {
 		next      *Conflict
 		via       string
@@ -423,6 +470,21 @@ func (g *Generator) follow(c *Conflict, p Permutation, t *trail, seen map[string
 				transform: transformOf(l), weight: weight})
 		}
 	}
+	if pin != "" {
+		// A pin narrows the choice to that card. The guards above still ran, so a
+		// card that the walk would never take cannot be forced in.
+		var hinted []candidate
+		for _, k := range all {
+			if k.next.ID == pin {
+				hinted = append(hinted, k)
+			}
+		}
+		if len(hinted) == 0 {
+			g.pinErr = g.pinMissReason(c, pin, taken+1, seen)
+			return nil, Permutation{}, "", "", false
+		}
+		all = hinted
+	}
 	if len(all) == 0 {
 		return nil, Permutation{}, "", "", false
 	}
@@ -453,10 +515,34 @@ func (g *Generator) follow(c *Conflict, p Permutation, t *trail, seen map[string
 		chosen.transform, true
 }
 
+// pinMissReason says why a pin could not be honoured. The three cases a reader
+// can act on: the card is already in the plot, the card would put the finale
+// before the last stage, or the links simply do not reach it.
+func (g *Generator) pinMissReason(from *Conflict, pin string, step int, seen map[string]bool) error {
+	if seen[pin] {
+		return fmt.Errorf("pin on step %d: card %q is already in this plot", step, pin)
+	}
+	card, ok := g.db.Conflict(pin)
+	if !ok {
+		return fmt.Errorf("pin on step %d: card %q is not in this deck", step, pin)
+	}
+	if g.stageOf(card.Group) == g.lastStage() && g.stageOf(from.Group) < g.lastStage()-1 {
+		return fmt.Errorf("pin on step %d: card %q belongs to the finale, and step %d is not the last stage yet",
+			step, pin, step)
+	}
+	return fmt.Errorf("pin on step %d: card %q is not reachable from %q", step, pin, from.ID)
+}
+
 // stageOf ranks the group of a card by where the group first appears in the
 // corpus. Packs write their cards stage by stage, so this is the stage order
 // without a field for it; a corpus whose groups are not ordered gets arbitrary
 // but stable ranks, which is all the jump limits need.
+//
+// The rank is the index of the group's first card, not a stage number, and the
+// jump guard compares these ranks - see plotergeist-<ticket>: the two units differ,
+// so "at most two stages ahead" really means "at most two cards ahead". Fixing it
+// changes every plot and breaks the earned-ending measurement until the four decks
+// are retuned, so it is its own ticket.
 func (g *Generator) stageOf(group string) int {
 	if g.stages == nil {
 		g.stages = map[string]int{}

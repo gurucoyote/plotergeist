@@ -56,18 +56,21 @@ func TestAnEndingWithoutItsRequirementIsRefused(t *testing.T) {
 	// Ein Ende suchen, das Fäden verlangt.
 	var clause int
 	var needs []string
-	for n, requires := range db.EndRequires {
-		if len(requires) > 0 {
+	for n := 1; n <= 30 && clause == 0; n++ {
+		if requires, ok := db.EndRequires[n]; ok && len(requires) > 0 {
 			clause, needs = n, requires
-			break
 		}
 	}
 	if clause == 0 {
 		t.Fatal("this deck declares no ending with requirements")
 	}
 	chain := plotFor(t, db, "Der Auftrag", 3, 6)
-	// Die Schritte, die den verlangten Faden zahlen, entfernen wir aus dem Fadenbuch,
-	// indem wir die Kette nur bis dahin behalten und das Ende setzen.
+	// Kein Schritt dieser Kette öffnet oder zahlt noch etwas, also kann keine
+	// Bedingung erfüllt sein - unabhängig davon, was der Lauf gezogen hat.
+	for i := range chain.Steps {
+		chain.Steps[i].Sets = nil
+		chain.Steps[i].Pays = nil
+	}
 	chain.Climax = Climax{Clause: clause, Text: "gesetzt", Planned: true, Earned: true}
 	problems := chain.Check(db)
 	found := false

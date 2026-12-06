@@ -30,7 +30,15 @@ language, group, seed, step limit) and the chain with every step.
 
 `-from` continues a saved plot with its ledger instead of starting over; a plot
 that already earned its ending is refused, and the continuation equals the
-uninterrupted run (measured, 100 seeds per deck). A plot read
+uninterrupted run (measured, 100 seeds per deck).
+
+    ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -seed 8 -pin 3:komp5
+
+`-pin STEP:CARDID` fixes a card to a step, repeatable. The pin narrows the choice;
+it does not suspend the guards, so a pin that the walk would never take is refused
+with a sentence: the card is not in the deck, it is already in the plot, it belongs
+to the finale too early, it is not reachable from the step before, or, when
+continuing, the step is already in the file. A plot read
 against another deck is refused by name - see docs/design/plot-file.md for the
 field table.
 
