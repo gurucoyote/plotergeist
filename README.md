@@ -355,3 +355,37 @@ garykac/plotto's `plotto.txt`. The underlying text is public domain (Cook, 1928)
   racist descriptions of people. `-neutral` changes the gendering, nothing else.
 - One reference is broken in the source: conflict 214 points at 3633, the corpus
   ends at 1462.
+
+## Keeping a plot
+
+A plot becomes a file with `-out`, and from then on the file is the plot:
+
+    ./plotergeist plot -data packs/heist.json -group "Der Auftrag" -seed 42 -steps 3 \
+        -cast -names packs/names/kurz.json -background packs/backgrounds/heist-grossstadt.json \
+        -out plot.json
+    ./plotergeist plot -data packs/heist.json -from plot.json -add 0 -cast   # print as stored
+    ./plotergeist plot -data packs/heist.json -from plot.json -add 3 -cast   # continue
+
+Safe to edit by hand: any figure value (trait, archetype, position, bond), the printed
+names, the cost wording, the situation and wording of a card. Editing a figure cannot
+move the plot - the cast draws from its own random source, and the file stores both
+parts, so `-from` prints exactly what is in the file.
+
+Not safe: card ids, thread names in `sets`/`pays`, and the `lead_ups`/`carry_ons`
+links. Those are the plot's skeleton; a changed id makes the card unknown, and a
+payment nobody opened is refused before anything is printed (`Chain.Check`).
+
+Three rules the file keeps:
+
+- The fingerprint is of the deck file. Edit the deck and old plots are refused rather
+  than silently replayed against different cards.
+- `-add N` continues with the same seed and the same ledger, so the continuation equals
+  the uninterrupted run (measured over 100 seeds per deck). `-add 0` prints the plot as
+  stored.
+- A plot that earned its ending is refused for continuation; it is finished. A pin
+  (`-pin STEP:CARD`) can put a card on a step, and an impossible pin is refused with
+  its own sentence, never skipped.
+
+`examples/heist-plot.json` is a working example: three steps, a figure edited by hand,
+open enough to be continued. `TestTheExamplePlotStillLoads` loads it on every test run,
+so it cannot rot.

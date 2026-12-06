@@ -1,0 +1,346 @@
+{
+  "version": "plotgen-plot/1",
+  "deck": "heist.json",
+  "fingerprint": "dcc7ec711f7b7f8eee82b8c7f4ef91380d90817afbaa7554f216d9bb51023574",
+  "genre": "heist",
+  "language": "de",
+  "group": "Der Auftrag",
+  "seed": 42,
+  "max_steps": 3,
+  "chain": {
+    "steps": [
+      {
+        "conflict_id": "job3",
+        "group": "Der Auftrag",
+        "subgroup": "Das Ziel",
+        "b_clause": 0,
+        "b_clause_text": "Das Ziel ist ein Ort, an den A nicht darf.",
+        "permutation": "",
+        "text": "A soll {{ZIEL}} holen, und der einzige Zugang ist {{ANLASS}} zu.",
+        "via": "start",
+        "characters": [
+          "A",
+          "C"
+        ],
+        "transform": "",
+        "bridge": "",
+        "cost": "der Ort kennt A schon, und der Ort redet",
+        "sets": [
+          "gesehen"
+        ],
+        "pays": [],
+        "heat": 2
+      },
+      {
+        "conflict_id": "crew3",
+        "group": "Die Crew",
+        "subgroup": "Der Neue",
+        "b_clause": 0,
+        "b_clause_text": "Der Neue ist gut und weiß es.",
+        "permutation": "",
+        "text": "D redet in der ersten Stunde mehr als die anderen in einer Woche, und D hat recht.",
+        "via": "lead-up",
+        "characters": [
+          "A",
+          "D"
+        ],
+        "transform": "",
+        "bridge": "Seit jemand die Crew gesehen hat, arbeitet sie ohne Telefon.",
+        "cost": "der Neue will zeigen, dass er besser ist",
+        "sets": [
+          "verrat"
+        ],
+        "pays": [],
+        "heat": 2
+      },
+      {
+        "conflict_id": "komp3",
+        "group": "Komplikation",
+        "subgroup": "Personal",
+        "b_clause": 0,
+        "b_clause_text": "Ein Kollege kommt früher zur Arbeit.",
+        "permutation": "",
+        "text": "Der Fahrer der Geldtransporte steht schon {{ANLASS}} am Tor und raucht.",
+        "via": "carry-on",
+        "characters": [
+          "A",
+          "B"
+        ],
+        "transform": "",
+        "bridge": "Einer in der Crew rechnet seit gestern anders.",
+        "cost": "der Kollege hat ein Alibi, das nicht zu seinem Auto passt",
+        "sets": [
+          "gesehen"
+        ],
+        "pays": [],
+        "heat": 3
+      }
+    ],
+    "terminal": false,
+    "climax": {
+      "clause": 0,
+      "text": "",
+      "planned": false,
+      "earned": false
+    },
+    "open": [
+      "gesehen",
+      "verrat"
+    ],
+    "paid": null
+  },
+  "cast": {
+    "figures": [
+      {
+        "symbol": "A",
+        "role": "die planende Person",
+        "archetype": "die Person, die den Plan behält und nicht aufschreibt",
+        "traits": [
+          {
+            "label": "Haltung",
+            "value": "hält Absprachen für ein Gerücht"
+          },
+          {
+            "label": "Schwäche",
+            "value": "will immer das letzte Wort"
+          },
+          {
+            "label": "Zug",
+            "value": "sieht schlecht und sagt es niemandem"
+          },
+          {
+            "label": "Vorgeschichte",
+            "value": "hat einen Namen benutzt, der nicht der eigene war"
+          }
+        ],
+        "scales": [
+          {
+            "label": "Nähe",
+            "value": "sehr verschlossen"
+          },
+          {
+            "label": "Mut",
+            "value": "leicht waghalsig"
+          },
+          {
+            "label": "Ordnung",
+            "value": "sehr chaotisch"
+          },
+          {
+            "label": "Härte",
+            "value": "leicht weich"
+          }
+        ],
+        "position": "sitzt zum ersten Mal auf dieser Seite des Tisches",
+        "bond": "hat {other} das Handwerk beigebracht",
+        "bond_other": "B"
+      },
+      {
+        "symbol": "B",
+        "role": "die spezialisierte Person",
+        "archetype": "die Person mit dem eigenen Werkzeugkoffer",
+        "traits": [
+          {
+            "label": "Haltung",
+            "value": "will einmal im Leben bewundert werden"
+          },
+          {
+            "label": "Schwäche",
+            "value": "kann nicht zugeben, dass etwas schiefging"
+          },
+          {
+            "label": "Zug",
+            "value": "raucht nur, wenn es ernst wird"
+          },
+          {
+            "label": "Vorgeschichte",
+            "value": "kommt aus einer Familie, die jeden Schritt erklärte"
+          }
+        ],
+        "scales": [
+          {
+            "label": "Nähe",
+            "value": "mäßig verschlossen"
+          },
+          {
+            "label": "Mut",
+            "value": "mäßig vorsichtig"
+          },
+          {
+            "label": "Ordnung",
+            "value": "mäßig ordentlich"
+          },
+          {
+            "label": "Härte",
+            "value": "mäßig hart"
+          }
+        ],
+        "synthesis": [
+          "übt den Moment, in dem alle schauen, seit Jahren im Kopf",
+          "erzählt die Geschichte um, bis sie passt"
+        ],
+        "position": "braucht das Geld für etwas, das niemand wissen darf",
+        "bond": "misstraut {other}, seit ein Auftrag platzte",
+        "bond_other": "E"
+      },
+      {
+        "symbol": "C",
+        "role": "die auftraggebende Person",
+        "archetype": "das Gesicht, das den Auftrag gibt und nicht mitkommt",
+        "traits": [
+          {
+            "label": "Haltung",
+            "value": "hält Schweigen für eine Antwort"
+          },
+          {
+            "label": "Schwäche",
+            "value": "kann nicht nein sagen, wenn jemand bittet"
+          },
+          {
+            "label": "Zug",
+            "value": "legt das Geld vor dem Zählen in eine Reihe"
+          },
+          {
+            "label": "Vorgeschichte",
+            "value": "hat als Kind die Kasse eines Ladens gezählt"
+          }
+        ],
+        "scales": [
+          {
+            "label": "Nähe",
+            "value": "sehr offen"
+          },
+          {
+            "label": "Mut",
+            "value": "sehr waghalsig"
+          },
+          {
+            "label": "Ordnung",
+            "value": "mäßig chaotisch"
+          },
+          {
+            "label": "Härte",
+            "value": "mäßig weich"
+          }
+        ],
+        "synthesis": [
+          "sagt ja und sucht danach den Ausweg",
+          "zählt heute noch alles, was über den Tisch geht"
+        ],
+        "position": "will beweisen, dass die alte Methode noch trägt",
+        "bond": "wurde von {other} einmal sitzen gelassen",
+        "bond_other": "D"
+      },
+      {
+        "symbol": "D",
+        "role": "die Konkurrenz",
+        "archetype": "die Person mit denselben Kontakten",
+        "traits": [
+          {
+            "label": "Haltung",
+            "value": "hält Absprachen für heilig"
+          },
+          {
+            "label": "Schwäche",
+            "value": "verliert die Nerven, wenn es still wird"
+          },
+          {
+            "label": "Zug",
+            "value": "sagt bei jedem Abschied dasselbe Wort"
+          },
+          {
+            "label": "Vorgeschichte",
+            "value": "hat eine Ausbildung angefangen und nie beendet"
+          }
+        ],
+        "scales": [
+          {
+            "label": "Nähe",
+            "value": "leicht offen"
+          },
+          {
+            "label": "Mut",
+            "value": "leicht vorsichtig"
+          },
+          {
+            "label": "Ordnung",
+            "value": "sehr ordentlich"
+          },
+          {
+            "label": "Härte",
+            "value": "leicht hart"
+          }
+        ],
+        "synthesis": [
+          "hat einmal eine Absprache gehalten, als es alles kostete",
+          "füllt jede Pause mit einer Frage"
+        ],
+        "position": "braucht einen Grund, morgen früh aufzustehen",
+        "bond": "hat {other} einmal aus einer Zelle geholt",
+        "bond_other": "A"
+      },
+      {
+        "symbol": "E",
+        "role": "die ermittelnde Person",
+        "archetype": "die Person, die den Fall längst gelöst hat",
+        "traits": [
+          {
+            "label": "Haltung",
+            "value": "misstraut allen, die zu schnell ja sagen"
+          },
+          {
+            "label": "Schwäche",
+            "value": "glaubt jeder guten Geschichte"
+          },
+          {
+            "label": "Zug",
+            "value": "zählt beim Warten die Fliesen"
+          },
+          {
+            "label": "Vorgeschichte",
+            "value": "hat einmal jemanden gedeckt und es nie bereut"
+          }
+        ],
+        "scales": [
+          {
+            "label": "Nähe",
+            "value": "leicht verschlossen"
+          },
+          {
+            "label": "Mut",
+            "value": "mäßig waghalsig"
+          },
+          {
+            "label": "Ordnung",
+            "value": "leicht chaotisch"
+          },
+          {
+            "label": "Härte",
+            "value": "sehr hart"
+          }
+        ],
+        "synthesis": [
+          "fragt zweimal nach, und beim zweiten Mal anders",
+          "glaubt der falschen Geschichte zuerst"
+        ],
+        "position": "will aus dem Auftrag heraus, bevor jemand den Namen kennt",
+        "bond": "hat {other} nie verziehen, dass geschwiegen wurde",
+        "bond_other": "C"
+      }
+    ],
+    "names": [
+      "Ben Deit",
+      "Nils Kürs",
+      "Kai Falk",
+      "Oda Wiek",
+      "Tove Halm"
+    ],
+    "background": {
+      "scene": 2,
+      "values": {
+        "ANLASS": "an einem Sonntag, an dem niemand kontrolliert",
+        "ZIEL": "das Gemälde aus der zweiten Reihe"
+      }
+    }
+  }
+}

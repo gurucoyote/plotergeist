@@ -140,3 +140,40 @@ The reason the block exists is the promise measured in `TestARedrawOnlyChangesTh
 and `TestEditingTheCastLeavesThePlotAlone`: the cast and the chain draw from separate
 random sources, so changing a figure cannot move a card. On a real run the two prints
 of the same file differ in exactly one line - the edited trait.
+
+## The fields
+
+| field | what it holds | why it is in the file |
+| --- | --- | --- |
+| `version` | `plotgen-plot/1` | a reader refuses another version instead of guessing |
+| `deck` | the deck's file name | a person opening the file knows which corpus it belongs to |
+| `fingerprint` | SHA-256 of the deck file | the cards named in the file must still be the cards of that file |
+| `genre`, `language` | from the deck | a plot cannot be played in a background of another genre |
+| `group` | the stage it started in | `-group` would contradict a saved plot; the file wins |
+| `seed` | the seed it was drawn with | `-add` continues with the same source, `-redraw-cast` reuses it |
+| `max_steps` | the limit it was drawn with | `0` means "until the corpus ends" |
+| `chain.steps[]` | step, card id, rank, kind, via, text, characters, transform, bridge, cost, sets, pays, heat | the plot itself |
+| `chain.terminal` | whether the deck had no way on | says why a chain ended early |
+| `chain.climax` | clause, text, planned, earned | the ending, and whether the plot earned it |
+| `chain.open`, `chain.paid` | thread ledgers | an edited plot is checked against them |
+| `cast.figures[]` | symbol, role, archetype, traits, scales, synthesis, position, bond, bond_other | the figures as printed |
+| `cast.names` | the names the figures were printed with | a name is part of the plot a session played |
+| `cast.background` | scene, token to value | the setting survives an edited background file |
+
+`cast` is optional: a plot drawn without `-cast` carries none, and a file written
+before the block existed loads with an empty one. Everything else is required.
+
+## Pins
+
+`-pin STEP:CARD` puts a named card on a step. The pin narrows the candidate set inside
+the walk, so every guard keeps running - a pin cannot buy a plot around a rule:
+
+- a card that is not in the deck,
+- a card already in the plot,
+- a finale card before the last stage,
+- a card that the step before cannot reach,
+- a step below a resumed plot's step count
+
+are five separate refusals, each with its own sentence and exit code 1. A pin never
+skips an ending requirement: the ending is still computed from the ledger after the
+pinned step, which is why `TestAPinDoesNotBreakTheLedger` exists.
