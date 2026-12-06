@@ -2105,7 +2105,9 @@
         "geld"
       ],
       "pays": [
-        "verrat"
+        "verrat",
+        "gesehen",
+        "geld"
       ]
     },
     {
@@ -2135,7 +2137,8 @@
       "sets": [],
       "pays": [
         "geld",
-        "schuld"
+        "schuld",
+        "gesehen"
       ]
     },
     {
@@ -2165,7 +2168,9 @@
       "sets": [],
       "pays": [
         "geld",
-        "blut"
+        "blut",
+        "gesehen",
+        "beweis"
       ]
     },
     {
@@ -2196,7 +2201,8 @@
       "cost": "der Verrat wird offen, und jeder hört ihn",
       "sets": [],
       "pays": [
-        "verrat"
+        "verrat",
+        "geld"
       ]
     },
     {
@@ -2225,7 +2231,9 @@
       "cost": "die Menge macht aus jedem Schritt ein Gedächtnis",
       "sets": [],
       "pays": [
-        "gesehen"
+        "gesehen",
+        "blut",
+        "beweis"
       ]
     },
     {
@@ -2253,7 +2261,9 @@
       "cost": "der Zeuge entscheidet, und niemand kann ihn zwingen",
       "sets": [],
       "pays": [
-        "beweis"
+        "beweis",
+        "geld",
+        "verrat"
       ]
     },
     {
@@ -2283,7 +2293,9 @@
       "sets": [],
       "pays": [
         "gesehen",
-        "blut"
+        "blut",
+        "geld",
+        "verrat"
       ]
     },
     {
@@ -2312,7 +2324,8 @@
       "cost": "das Geld liegt da, und jede Ausgabe davon wird nachverfolgt",
       "sets": [],
       "pays": [
-        "geld"
+        "geld",
+        "blut"
       ]
     }
   ],

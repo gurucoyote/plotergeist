@@ -2095,7 +2095,8 @@
       "cost": "die Lösung öffnet den Fall nach außen",
       "sets": [],
       "pays": [
-        "verdacht"
+        "verdacht",
+        "spur"
       ]
     },
     {
@@ -2241,7 +2242,8 @@
       "cost": "die falsche Beschuldigung bleibt im Raum stehen",
       "sets": [],
       "pays": [
-        "verdacht"
+        "verdacht",
+        "geheimnis"
       ]
     },
     {
@@ -2270,7 +2272,8 @@
       "cost": "das Motiv macht die Tat menschlich und nicht kleiner",
       "sets": [],
       "pays": [
-        "geheimnis"
+        "geheimnis",
+        "verdacht"
       ]
     },
     {
@@ -2299,7 +2302,9 @@
       "cost": "der Ort behält, was passiert ist",
       "sets": [],
       "pays": [
-        "spur"
+        "spur",
+        "geheimnis",
+        "verdacht"
       ]
     }
   ],

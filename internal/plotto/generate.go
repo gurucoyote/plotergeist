@@ -136,6 +136,16 @@ func (t *trail) holds(thread string) bool {
 	return false
 }
 
+// paidAlready says whether a thread is already in the ledger as paid.
+func (t *trail) paysDone(thread string) bool {
+	for _, p := range t.paid {
+		if p == thread {
+			return true
+		}
+	}
+	return false
+}
+
 // touch applies a step: it opens what the card opens, closes what it closes, and
 // remembers the loudest step. A thread that is closed and opened again later is a
 // new thread with the same name, which is how a plot gets a second betrayal.
@@ -152,12 +162,19 @@ func (t *trail) apply(sets, pays []string, heat int) {
 		}
 	}
 	for _, p := range pays {
+		// A card that closes a thread closes it even when this plot never opened it:
+		// the decks are written that way (a finale card resolves "the proof is gone"
+		// whether or not a card said the proof existed). Before, such a payment
+		// vanished silently - measured 2026-12-06: 65 of 100 heist plots paid a
+		// thread no earlier step opened, and every one of those payments did nothing.
 		for i, o := range t.open {
 			if o == p {
 				t.open = append(t.open[:i], t.open[i+1:]...)
-				t.paid = append(t.paid, p)
 				break
 			}
+		}
+		if !t.paysDone(p) {
+			t.paid = append(t.paid, p)
 		}
 	}
 	if heat > t.heat {
@@ -538,17 +555,21 @@ func (g *Generator) pinMissReason(from *Conflict, pin string, step int, seen map
 // without a field for it; a corpus whose groups are not ordered gets arbitrary
 // but stable ranks, which is all the jump limits need.
 //
-// The rank is the index of the group's first card, not a stage number, and the
-// jump guard compares these ranks - see plotergeist-8ub: the two units differ,
-// so "at most two stages ahead" really means "at most two cards ahead". Fixing it
-// changes every plot and breaks the earned-ending measurement until the four decks
-// are retuned, so it is its own ticket.
+// The rank is a stage number, counted in the order the stages appear, so the jump
+// guard's "at most two stages ahead" means stages (plotergeist-8ub: it used to be the
+// index of the group's first card, which is a different unit and made a carry-on
+// into another stage nearly impossible).
 func (g *Generator) stageOf(group string) int {
 	if g.stages == nil {
 		g.stages = map[string]int{}
-		for i, c := range g.db.Conflicts {
+		next := 0
+		for _, c := range g.db.Conflicts {
+			if c.Group == "" {
+				continue
+			}
 			if _, ok := g.stages[c.Group]; !ok {
-				g.stages[c.Group] = i
+				g.stages[c.Group] = next
+				next++
 			}
 		}
 	}

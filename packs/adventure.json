@@ -2544,7 +2544,9 @@
       "cost": "die Bühne gehört jetzt dem, der sie betritt",
       "sets": [],
       "pays": [
-        "gegner"
+        "gegner",
+        "verlust",
+        "gefahr"
       ]
     },
     {
@@ -2598,7 +2600,9 @@
       "cost": "das Angebot nimmt beiden etwas",
       "sets": [],
       "pays": [
-        "schuld"
+        "schuld",
+        "gegner",
+        "verlust"
       ]
     },
     {
@@ -2626,7 +2630,8 @@
       "cost": "das Opfer ist gebracht und nicht verhandelt",
       "sets": [],
       "pays": [
-        "verlust"
+        "verlust",
+        "geheimnis"
       ]
     },
     {
@@ -2653,7 +2658,9 @@
       "cost": "der Weg nach oben führt in den Verlust des Wegs",
       "sets": [],
       "pays": [
-        "gefahr"
+        "gefahr",
+        "gegner",
+        "schuld"
       ]
     },
     {
@@ -2708,7 +2715,8 @@
       "sets": [],
       "pays": [
         "zeit",
-        "verlust"
+        "verlust",
+        "gegner"
       ]
     },
     {
@@ -2735,7 +2743,9 @@
       "cost": "das Danach ist kürzer als erwartet",
       "sets": [],
       "pays": [
-        "verlust"
+        "verlust",
+        "geheimnis",
+        "zeit"
       ]
     }
   ],

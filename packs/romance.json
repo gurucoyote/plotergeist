@@ -1930,7 +1930,8 @@
       "cost": "der Anfang verlangt eine Antwort auf morgen",
       "sets": [],
       "pays": [
-        "naehe"
+        "naehe",
+        "schweigen"
       ]
     },
     {
@@ -1963,7 +1964,8 @@
       "cost": "beide Argumente bleiben stehen",
       "sets": [],
       "pays": [
-        "zweifel"
+        "zweifel",
+        "schweigen"
       ]
     },
     {
@@ -1996,7 +1998,8 @@
       "cost": "das Gesagte lässt sich nicht ungesagt machen",
       "sets": [],
       "pays": [
-        "schweigen"
+        "schweigen",
+        "altes"
       ]
     },
     {
@@ -2029,7 +2032,9 @@
       "cost": "der Verzicht nimmt beiden etwas weg",
       "sets": [],
       "pays": [
-        "naehe"
+        "naehe",
+        "zweifel",
+        "altes"
       ]
     },
     {
@@ -2096,7 +2101,9 @@
       "cost": "der Abschied nimmt beiden etwas weg",
       "sets": [],
       "pays": [
-        "schweigen"
+        "schweigen",
+        "zweifel",
+        "naehe"
       ]
     },
     {
@@ -2129,7 +2136,9 @@
       "cost": "die späte Gelegenheit ist nur einmal da",
       "sets": [],
       "pays": [
-        "altes"
+        "altes",
+        "zweifel",
+        "dritte"
       ]
     },
     {
@@ -2162,7 +2171,8 @@
       "cost": "der neue Zustand hat keinen Namen",
       "sets": [],
       "pays": [
-        "zweifel"
+        "zweifel",
+        "naehe"
       ]
     },
     {
@@ -2195,7 +2205,8 @@
       "cost": "die Geschichte bleibt offen, und das kostet Geduld",
       "sets": [],
       "pays": [
-        "dritte"
+        "dritte",
+        "schweigen"
       ]
     }
   ],

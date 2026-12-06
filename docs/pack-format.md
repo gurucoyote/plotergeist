@@ -290,7 +290,13 @@ The parts:
   card.
 - `sets` opens a thread, `pays` closes one. A thread is a name the deck makes up
   ("gesehen", "schuld", "geld", "verrat", "beweis", "blut"), and a plot carries
-  the open ones from card to card.
+  the open ones from card to card. A payment closes the thread and counts as paid
+  even when the plot never opened it: a finale card that says "the proof is gone"
+  resolves the question whether or not a card said the proof existed. That was not
+  true before 2026-12-06 - such payments vanished - and it is why the decks read
+  "requires": the finale cards pay what their own endings demand.
+- A card that files an ending pays the threads that ending requires. The four decks
+  keep that invariant, and `TestEveryEndingCardPaysWhatItRequires` holds it.
 - `heat` says how loud the step is, 1 quiet to 5 loud. The walk avoids a candidate
   that drops the tension by more than one while another candidate exists, so a
   plot climbs instead of wandering.

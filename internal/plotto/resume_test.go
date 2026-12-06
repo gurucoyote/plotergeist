@@ -92,12 +92,16 @@ func TestResumeKeepsTheLedger(t *testing.T) {
 			}
 		}
 		for _, p := range s.Pays {
+			// Dieselbe Regel wie im Lauf: eine Zahlung schließt den Faden, auch wenn
+			// der Plot ihn nicht selbst geöffnet hat, und wird einmal vermerkt.
 			for i, o := range offen {
 				if o == p {
 					offen = append(offen[:i], offen[i+1:]...)
-					bezahlt = append(bezahlt, p)
 					break
 				}
+			}
+			if !hat(bezahlt, p) {
+				bezahlt = append(bezahlt, p)
 			}
 		}
 	}
@@ -107,8 +111,10 @@ func TestResumeKeepsTheLedger(t *testing.T) {
 	if !sameStrings(chain.Paid, bezahlt) {
 		t.Errorf("paid after resume is %v, the steps say %v", chain.Paid, bezahlt)
 	}
-	if len(chain.Steps) != len(head.Steps)+4 {
-		t.Errorf("%d steps after adding 4 to %d", len(chain.Steps), len(head.Steps))
+	// Die Grenze ist eine Obergrenze: ein Lauf, der keine Anschlüsse mehr findet,
+	// endet früher und sagt das mit Terminal.
+	if n := len(chain.Steps); n <= len(head.Steps) || n > len(head.Steps)+4 {
+		t.Errorf("%d steps after adding up to 4 to %d", n, len(head.Steps))
 	}
 }
 

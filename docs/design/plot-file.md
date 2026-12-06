@@ -72,14 +72,17 @@ Measured 2026-12-06, 100 seeds per deck, 12 steps against 6 plus 6:
 
 | deck | heads closed at 6 steps | continuable | equal to the uninterrupted run |
 | --- | --- | --- | --- |
-| heist | 36 | 64 | 64 |
-| romance | 71 | 29 | 29 |
-| mystery | 43 | 57 | 57 |
+| heist | 94 | 6 | 6 |
+| romance | 86 | 14 | 14 |
+| mystery | 83 | 17 | 17 |
 | adventure | 0 | 100 | 100 |
 
-Measured again after the walk learned that a jump may not go back a stage (one
-romance plot in a hundred used to): romance moved from 69/31 to 71/29, the other
-three decks did not move.
+Measured again after the walk learned that a jump may not go back a stage, that a
+stage is counted as a stage, and that a payment closes a thread even when the plot
+did not open it (plotergeist-8ub). All three changes make endings easier to earn,
+so fewer plots stop with an open ending: heist went from 36 to 94 closed heads of
+100. That is the feature's real limit - a plot that earned its ending cannot be
+continued - and it is why resume is for plots cut short with a thread still open.
 
 So the answer to the ticket's question is not the cheap one: a continuation is
 byte-identical to the uninterrupted plot, because the walk draws the same values
