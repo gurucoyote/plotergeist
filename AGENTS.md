@@ -43,10 +43,18 @@ miguelur83/plotto-builder (`public/plotto.json`), parsed from garykac/plotto's
   cards with the given names when `-cast -names` is given, then the cast list with
   full names. A situation line is suppressed when it only paraphrases its card
   (word overlap above 70%).
-- Every deck carries a `cast`: one archetype list per character symbol plus trait
-  columns, drawn per figure and without repetition inside a column. `-cast` prints
-  the figures. Traits are printed as labelled lines on purpose - a sentence built
-  from list values breaks on German declension.
+- Every deck carries a `cast`: an archetype per character symbol, trait columns,
+  bipolar scales drawn with a strength, synthesis rules, positions and bonds. Every
+  list is drawn per figure and without repetition inside a list. `-cast` prints a
+  dossier per figure.
+- Every cast value is a predicate, never a noun phrase: traits, positions, bonds
+  and synthesis clauses are third-person verb phrases without a subject, scale
+  values are predicate adjectives without an article. The printer puts the name as
+  the heading and prints fragments under it, so no verb has to agree with a gender
+  and no noun has to be declined. A value that starts with "er" or "sie" breaks it.
+- `synthesis` is the stand-in for DiversePerspectives' essay: a rule fires when its
+  named values were actually drawn, and the pack puts contradictions first, because
+  file order decides which clauses a figure gets (at most two).
 - Every deck and every background declares a `genre` (`heist`, `romance`,
   `mystery`, `adventure`); a mismatch is refused and `-cross` overrides it. The
   guard matters because heist and adventure ask for identical placeholders.
@@ -176,3 +184,17 @@ it honest:
 
 A finding about the corpus is a statement only with a test behind it: the count,
 the reference or the annotation has to be asserted, not observed once.
+
+## Tickets
+
+The tracker is bd in `.beads/` with the prefix `plotergeist`. Every bd call runs with
+`--no-daemon`, because this repository has no daemon and no remote git.
+
+    bd --no-daemon list
+    bd --no-daemon create --title "..." --body-file <path> --type task --priority 2
+
+- No remote git: no pull, no push, no sync to a server. A session ends with a clean
+  tree and a commit.
+- `.beads/beads.db` is gitignored, so run `bd --no-daemon export -o .beads/issues.jsonl`
+  before every commit and stage that file with the change.
+- A ticket that closes names the commit that delivered it in its close reason.
